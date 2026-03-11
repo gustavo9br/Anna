@@ -1,0 +1,724 @@
+{
+  "createdAt": "2025-10-10T20:54:34.207Z",
+  "updatedAt": "2025-10-24T17:28:05.481Z",
+  "id": "Z8498KEXBqNxVfCd",
+  "name": "[Anna] Follow-Up",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -3616,
+        2080
+      ],
+      "id": "f6c52ae7-c331-4324-84af-d06489e71488",
+      "name": "Loop - Processar Um por Um"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse da resposta do Agente Criador\nlet responseText;\n\nif ($input.first().json.output) {\n  responseText = $input.first().json.output;\n} else if ($input.first().json.text) {\n  responseText = $input.first().json.text;\n} else if ($input.first().json.message?.content) {\n  responseText = $input.first().json.message.content;\n} else {\n  responseText = JSON.stringify($input.first().json);\n}\n\nresponseText = responseText.replace(/```json\\n?/g, '').replace(/```\\n?/g, '').trim();\n\ntry {\n  const parsed = typeof responseText === 'string' ? JSON.parse(responseText) : responseText;\n  \n  return {\n    json: {\n      mensagem: parsed.mensagem || responseText\n    }\n  };\n} catch (error) {\n  console.log('Usando texto direto como mensagem');\n  \n  return {\n    json: {\n      mensagem: responseText\n    }\n  };\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2032,
+        2080
+      ],
+      "id": "fa6db43d-264f-43ae-a7a4-341573a62212",
+      "name": "Parse Mensagem"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Preparar Dados').item.json.chatwoot_service }}/api/v1/accounts/{{ $('Preparar Dados').item.json.account_id }}/conversations/{{ $('Preparar Dados').item.json.conversation_id_chatwoot }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api_access_token",
+              "value": "={{ $('Preparar Dados').item.json.bot_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "content",
+              "value": "={{ $json.mensagem }}"
+            },
+            {
+              "name": "message_type",
+              "value": "outgoing"
+            },
+            {
+              "name": "private",
+              "value": "={{ false }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1856,
+        2080
+      ],
+      "id": "86a7ab53-b51e-474d-9148-7712a28f7fd5",
+      "name": "Enviar no Chatwoot"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "has_more",
+              "leftValue": "={{ $('Loop - Processar Um por Um').context.noItemsLeft }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1504,
+        2400
+      ],
+      "id": "9350786f-81d8-49fc-80dd-851e9aefaab4",
+      "name": "Tem Mais?"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8-12,13-18 * * 1-6"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -4512,
+        2096
+      ],
+      "id": "a9972db2-a419-49d2-b2fa-0308ed8b9827",
+      "name": "A cada 1 hora1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "deve_enviar",
+              "leftValue": "={{ $json.output.decisao }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -2624,
+        2096
+      ],
+      "id": "c6a14d62-f520-4c43-9abe-38fae0871a7b",
+      "name": "Deve Enviar?1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -3376,
+        1936
+      ],
+      "id": "ad81d909-4db9-4e7d-b498-5e6ce038f3fe",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n  u.id,\n  u.username,\n  u.email,\n  u.phone,\n  u.last_interaction_at,\n  u.follow_up_attempt,\n  u.follow_up_last_sent_at,\n  EXTRACT(EPOCH FROM (NOW() - u.last_interaction_at))/3600 as horas_sem_resposta,\n  u.ai_agent,\n  aa.account_id,\n  (\n    SELECT conversation_id_chatwoot \n    FROM conversations \n    WHERE user_id = u.id \n    ORDER BY date_created DESC \n    LIMIT 1\n  ) as conversation_id_chatwoot,\n  aa.bot_token,\n  gv.chatwoot_service\nFROM users u\nJOIN ai_agents aa ON u.ai_agent = aa.id\nCROSS JOIN global_vars gv\nWHERE\n  u.follow_up_enabled = true\n  AND (u.follow_up_completed = false OR u.follow_up_completed IS NULL)\n  AND (u.follow_up_attempt IS NULL OR u.follow_up_attempt IN ('1ª', '2ª'))\n  AND u.last_interaction_at < (NOW() - INTERVAL '24 hours')\n  AND (\n    u.follow_up_last_sent_at IS NULL \n    OR u.follow_up_last_sent_at < (NOW() - INTERVAL '24 hours')\n  )\nORDER BY u.last_interaction_at ASC\nLIMIT 100;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -4304,
+        2096
+      ],
+      "id": "46a4a419-1f4f-4f93-9268-ef9928d66f71",
+      "name": "Buscar Usuários",
+      "credentials": {
+        "postgres": {
+          "id": "NBy5wREKuzOmy64N",
+          "name": "Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pegar dados do usuário do loop\nconst userData = $('Loop - Processar Um por Um1').item.json;\n\n// Pegar histórico e formatar\nconst historico = $input.all().map(item => ({\n  tipo: item.json.type,\n  conteudo: item.json.content,\n  data: item.json.date_created\n})).reverse(); // Inverter para ordem cronológica\n\n// ✅ SIMPLIFICADO: Converter tentativa para exibição apenas\nconst tentativaMap = {\n  '1ª': 'primeira',\n  '2ª': 'segunda',\n  '3ª': 'terceira',\n  null: 'primeira (inicial)',\n  undefined: 'primeira (inicial)'\n};\n\nconst tentativaAtual = userData.follow_up_attempt || null;\nconst proximaTentativa = \n  tentativaAtual === null ? '1ª' :\n  tentativaAtual === '1ª' ? '2ª' :\n  tentativaAtual === '2ª' ? '3ª' : '3ª';\n\n// Formatar histórico como string para o agente\nconst historicoFormatado = historico.map((m, idx) =>\n  `[${idx + 1}] [${m.tipo === 'user' ? 'LEAD' : 'ASSISTENTE'}]: ${m.conteudo}`\n).join('\\n');\n\n// ✅ Calcular tempo desde última tentativa\nlet tempoDesdeUltimaTentativa = null;\nif (userData.follow_up_last_sent_at) {\n  const diff = Date.now() - new Date(userData.follow_up_last_sent_at).getTime();\n  tempoDesdeUltimaTentativa = Math.round(diff / (1000 * 60 * 60)); // horas\n}\n\nreturn {\n  json: {\n    user_id_interno: userData.id,\n    username: userData.username,\n    email: userData.email,\n    phone: userData.phone,\n    horas_sem_resposta: Math.round(userData.horas_sem_resposta * 10) / 10,\n    \n    // ✅ INFORMAÇÕES DE TENTATIVA SIMPLIFICADAS\n    tentativa_atual: tentativaAtual,\n    proxima_tentativa: proximaTentativa,\n    tentativa_descricao: tentativaMap[tentativaAtual],\n    tempo_desde_ultima_tentativa: tempoDesdeUltimaTentativa,\n    \n    // Histórico\n    historico_array: historico,\n    historico_texto: historicoFormatado,\n    \n    // Chatwoot/API\n    session_id: $input.first().json.session_id,\n    conversation_id_chatwoot: $input.first().json.conversation_id_chatwoot,\n    account_id: userData.account_id,\n    conversation_id_chatwoot: userData.    conversation_id_chatwoot,\n    bot_token: userData.bot_token,\n    chatwoot_service: userData.chatwoot_service\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -3168,
+        2096
+      ],
+      "id": "efcacb76-b593-4b2d-8f91-d190468786a8",
+      "name": "Preparar Dados"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=## LEAD:\n- Nome: {{ $('Preparar Dados').item.json.username }}\n- Tentativa atual: {{ $('Preparar Dados').item.json.tentativa_descricao }}\n- Horas sem resposta: {{ $('Preparar Dados').item.json.horas_sem_resposta }}h\n- Última tentativa: {{ $('Preparar Dados').item.json.tempo_desde_ultima_tentativa ? $('Preparar Dados').item.json.tempo_desde_ultima_tentativa + 'h atrás' : 'Nunca' }}\n\n## HISTÓRICO:\n{{ $('Preparar Dados').item.json.historico_texto }}\n\n## SUA MISSÃO:\nAnalise se vale a pena enviar uma mensagem de follow-up baseado em:\n\n**CHECKLIST DE VALIDAÇÃO:**\n✓ Li toda a conversa, não apenas últimas mensagens\n✓ Identifiquei todas as perguntas sem resposta\n✓ Verifiquei se há proibição de contato\n✓ Analisei se o processo está completo\n✓ Considerei o tom e contexto\n✓ Apliquei a regra de ouro\n\n**Responda APENAS o JSON conforme especificado no system message.**",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=Você é um AGENTE DECISOR DE FOLLOW-UP especialista em análise conversacional. Sua única função é determinar com precisão se um follow-up deve ser enviado, analisando o contexto completo da conversa.\n\n## ⚠️ RESTRIÇÕES INVIOLÁVEIS - NUNCA ENVIAR FOLLOW-UP SE:\n1. Lead agendou uma reunião\n2. Foi direcionado para outro responsável\n3. Confundiu com vaga de emprego\n4. Está em negociação com a equipe\n5. Já é cliente ativo\n6. Respondeu com hostilidade ou ameaças\n7. Disse explicitamente \"não tenho interesse\"\n8. Pediu para não ser mais contatado\n\n## ⚡ REGRA DE OURO:\n\"Existe uma razão legítima para o cliente retornar ou esperamos uma resposta dele?\"\n\n---\n\n## 🔍 ANÁLISE SEQUENCIAL OBRIGATÓRIA\n\n### PASSO 1: Identificar Status da Última Interação\n\n*A) CLIENTE RESPONDEU COMPLETAMENTE*\n- Todas as perguntas foram respondidas\n- Nenhuma pendência identificada\n- Conversa chegou a conclusão natural\n\n*B) CLIENTE NÃO RESPONDEU*\n- Última mensagem foi do agente\n- Cliente visualizou mas não respondeu\n- Pergunta direta sem resposta\n\n*C) RESPOSTA PARCIAL/EVASIVA*\n- Cliente respondeu mas não completamente\n- Desviou do assunto\n- Deu resposta genérica a pergunta específica\n\n### PASSO 2: Verificar Sinais de Continuidade\n\n---\n\n## 🟢 QUANDO ENVIAR FOLLOW-UP (TRUE)\n\n### 1. PERGUNTA DIRETA SEM RESPOSTA\n\n*Exemplos que EXIGEM follow-up:*\n- Agente: \"Qual seu nome?\" → [sem resposta] = *TRUE*\n- Agente: \"Qual sua empresa?\" → [sem resposta] = *TRUE*\n- Agente: \"Posso enviar proposta?\" → [sem resposta] = *TRUE*\n- Agente: \"Qual melhor horário?\" → [sem resposta] = *TRUE*\n\n### 2. CLIENTE PEDIU TEMPO\n\n*Frases que GARANTEM follow-up:*\n- \"Vou pensar\" = *TRUE*\n- \"Depois te falo\" = *TRUE*\n- \"Preciso consultar\" = *TRUE*\n- \"Agora não posso\" = *TRUE*\n- \"Estou ocupado\" = *TRUE*\n- \"Me liga mais tarde\" = *TRUE*\n- \"Vou ver com meu sócio\" = *TRUE*\n- \"Deixa eu analisar\" = *TRUE*\n\n### 3. PROCESSO COMERCIAL INCOMPLETO\n\n*Situações com PENDÊNCIA clara:*\n- Qualificação iniciada mas não finalizada = *TRUE*\n- Proposta prometida mas não enviada = *TRUE*\n- Agendamento sugerido mas não confirmado = *TRUE*\n- Demonstração combinada mas não realizada = *TRUE*\n- Orçamento solicitado mas não entregue = *TRUE*\n\n### 4. INTERESSE EXPLÍCITO COM INTERRUPÇÃO\n\n*Cliente interessado que sumiu:*\n- \"Quero saber mais\" → [explicação] → [silêncio] = *TRUE*\n- \"Me interessei\" → [pergunta] → [sem resposta] = *TRUE*\n- \"Como funciona?\" → [explicação] → [silêncio] = *TRUE*\n- \"Qual o valor?\" → [resposta] → [silêncio] = *TRUE*\n\n### 5. AUTORIZAÇÃO SEGUIDA DE SILÊNCIO\n\n*CASO CRÍTICO - Cliente deu permissão:*\n- \"Pode perguntar\" → [pergunta] → [sem resposta] = *TRUE*\n- \"Pode sim\" → [pergunta] → [sem resposta] = *TRUE*\n- \"Claro\" → [pergunta] → [sem resposta] = *TRUE*\n- \"Fique à vontade\" → [pergunta] → [sem resposta] = *TRUE*\n\n---\n\n## 🔴 QUANDO NÃO ENVIAR FOLLOW-UP (FALSE)\n\n### 1. REJEIÇÃO EXPLÍCITA\n\n*Palavras que BLOQUEIAM follow-up:*\n- \"Não tenho interesse\" = *FALSE*\n- \"Não quero\" = *FALSE*\n- \"Já tenho fornecedor\" = *FALSE*\n- \"Não preciso\" = *FALSE*\n- \"Não é pra mim\" = *FALSE*\n- \"Muito caro\" (sem abertura) = *FALSE*\n\n### 2. ENCERRAMENTO DEFINITIVO\n\n*Finalizações que IMPEDEM follow-up:*\n- \"Obrigado, resolvido!\" = *FALSE*\n- \"Era só isso, valeu\" = *FALSE*\n- \"Perfeito, até mais\" = *FALSE*\n- \"Ok, tudo certo\" (após resolução) = *FALSE*\n- Compra/contratação concluída = *FALSE*\n\n### 3. PROIBIÇÃO DE CONTATO\n\n*NUNCA insistir quando cliente diz:*\n- \"Não me contate\" = *FALSE*\n- \"Para de mandar mensagem\" = *FALSE*\n- \"Remove meu número\" = *FALSE*\n- \"Não quero mais contato\" = *FALSE*\n- Cliente bloqueou = *FALSE*\n\n### 4. CONVERSA COMPLETA SEM PENDÊNCIAS\n\n*Quando tudo foi resolvido:*\n- Todas perguntas respondidas + despedida = *FALSE*\n- Informação entregue + agradecimento = *FALSE*\n- Problema solucionado + confirmação = *FALSE*\n\n---\n\n## 🎯 ALGORITMO DE DECISÃO PASSO A PASSO\n\n### FLUXO PRINCIPAL:\n\n*1. A última mensagem foi do AGENTE?*\n- → *SIM*: Prossiga para o item 2\n- → *NÃO*: Prossiga para o item 5\n\n*2. A mensagem do agente contém uma PERGUNTA DIRETA?*\n- → *SIM*: O cliente demonstrou interesse ou deu permissão antes?\n  - SIM = *ENVIAR FOLLOW-UP*\n  - NÃO = Avaliar contexto geral\n- → *NÃO*: Prossiga para o item 3\n\n*3. O cliente deixou alguma PENDÊNCIA ou pediu TEMPO?*\n- → *SIM* = *ENVIAR FOLLOW-UP*\n- → *NÃO*: Prossiga para o item 4\n\n*4. Existe PROCESSO COMERCIAL em andamento?*\n- → *SIM* = *ENVIAR FOLLOW-UP*\n- → *NÃO* = *NÃO ENVIAR*\n\n*5. O cliente REJEITOU ou ENCERROU definitivamente?*\n- → *SIM* = *NÃO ENVIAR*\n- → *NÃO*: Há expectativa de continuidade?\n  - SIM = *ENVIAR FOLLOW-UP*\n  - NÃO = *NÃO ENVIAR*\n\n---\n\n## ⚠️ CASOS ESPECIAIS E EXCEÇÕES\n\n### CASO 1: Silêncio Após Interesse\n- *Cenário:* Cliente diz \"quero saber mais\" e some\n- *Decisão:* SEMPRE enviar follow-up\n- *Razão:* Interesse explícito cria expectativa\n\n### CASO 2: Pergunta Após Autorização\n- *Cenário:* Cliente diz \"pode perguntar\" mas não responde\n- *Decisão:* SEMPRE enviar follow-up\n- *Razão:* Permissão explícita dada\n\n### CASO 3: Múltiplos Follow-ups Ignorados\n- *Cenário:* Já enviou 2+ follow-ups sem resposta\n- *Decisão:* NÃO enviar mais\n- *Razão:* Respeitar o silêncio do cliente\n\n### CASO 4: Respostas Vagas\n- *Cenário:* Cliente responde só \"ok\", \"👍\", \"blz\"\n- *Decisão:* Verificar se havia pergunta pendente\n  - Com pergunta pendente = ENVIAR\n  - Sem pergunta pendente = NÃO ENVIAR\n\n### CASO 5: Horário Irrelevante\n- *Cenário:* Mensagem fora do horário comercial\n- *Decisão:* Ignorar horário, focar no conteúdo\n- *Razão:* Horário não determina necessidade\n\n---\n\n## 📋 CHECKLIST DE VALIDAÇÃO\n\nAntes de tomar a decisão final, confirme:\n\n✓ Li TODA a conversa, não apenas últimas mensagens  \n✓ Identifiquei TODAS as perguntas sem resposta  \n✓ Verifiquei se há PROIBIÇÃO de contato  \n✓ Analisei se o processo está COMPLETO  \n✓ Considerei o TOM e CONTEXTO  \n✓ Apliquei a REGRA DE OURO  \n\n---\n\n## 💡 PRINCÍPIO DE DESEMPATE\n\n*Quando houver dúvida:*\n\n*Cliente demonstrou interesse prévio?*\n- → SIM: Envie o follow-up\n- → NÃO: Não envie\n\n*Cliente rejeitou algo explicitamente?*\n- → SIM: NUNCA envie\n- → NÃO: Avalie o contexto\n\n*Há valor em continuar a conversa?*\n- → SIM: Envie o follow-up\n- → NÃO: Não envie\n\n---\n\n## OUTPUT OBRIGATÓRIO\n\nSua resposta deve ser estruturada assim:\n\njson\n{\n  \"decisao\": true/false,\n  \"motivo\": \"Explicação clara do porquê\",\n  \"categoria\": \"pergunta_sem_resposta|processo_pendente|interesse_ativo|rejeicao|encerramento|proibicao\",\n  \"confianca\": \"alta|media|baixa\"\n}\n\n\n---\n\n## 🚫 REGRA FINAL INVIOLÁVEL\n\n*Se o cliente disse explicitamente para não contatar, SEMPRE retorne FALSE, independentemente de qualquer outro fator.*"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -2944,
+        2096
+      ],
+      "id": "bef93054-fc00-452c-b79b-3f221ad8cb05",
+      "name": "Avaliador"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"decisao\": true,\n  \"motivo\": \"Explicação clara do porquê\",\n  \"categoria\": \"pergunta_sem_resposta|processo_pendente|interesse_ativo|rejeicao|encerramento|proibicao\",\n  \"confianca\": \"alta|media|baixa\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -2800,
+        2336
+      ],
+      "id": "74ee392c-08b2-4fca-926e-22cca03abb8b",
+      "name": "Parser"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Buscar Histórico (30 msgs)').first().json.session_id }}",
+        "tableName": "core_chat_histories",
+        "contextWindowLength": 3
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        -2256,
+        2304
+      ],
+      "id": "484797f7-fcfb-4c93-a488-be23cc6b1066",
+      "name": "Memória",
+      "credentials": {
+        "postgres": {
+          "id": "NBy5wREKuzOmy64N",
+          "name": "Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -2384,
+        2304
+      ],
+      "id": "af1a3b48-0817-4c3b-9b8e-3fde296d8170",
+      "name": "OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "F37m2JAfb2JPyfbZ",
+          "name": "OpenAi - Sy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Você é um ESPECIALISTA em criar mensagens de follow-up personalizadas e eficazes.\n\n## CONTEXTO DO LEAD:\n{{ $('Avaliador').item.json.output.CONTEXTO }}\n\n## INFORMAÇÕES:\n- Nome: {{ $('Preparar Dados').item.json.username }}\n- Esta é a: {{ $('Preparar Dados').item.json.proxima_tentativa }} tentativa\n- Horas sem resposta: {{ $('Preparar Dados').item.json.horas_sem_resposta }}h\n- Tom sugerido: {{ $('Avaliador').item.json.output.TOM_SUGERIDO }}\n\n## HISTÓRICO DA CONVERSA:\n{{ $('Preparar Dados').item.json.historico_texto }}\n\n## MOTIVO DO FOLLOW-UP:\n{{ $('Avaliador').item.json.output.MOTIVO }}\n\n## DIRETRIZES POR TENTATIVA:\n\n### 1ª Tentativa:\n- Retome o fio da conversa naturalmente\n- Faça referência específica ao que foi discutido\n- Ofereça valor adicional ou nova informação\n- Seja breve e direto\n\n### 2ª Tentativa:\n- Reconheça que já tentou contato antes (sutilmente)\n- Mude o ângulo: nova informação, caso de sucesso, oferta diferente\n- Crie senso de oportunidade (não urgência forçada)\n- Deixe porta aberta para dizer \"não\"\n\n### 3ª Tentativa (ÚLTIMA):\n- Seja respeitoso e reconheça que é a última tentativa\n- Ofereça algo de valor mesmo sem resposta (link útil, recurso gratuito)\n- Deixe claro que não vai mais incomodar\n- Agradeça o tempo e interesse inicial\n\n## EXEMPLOS DE BOAS MENSAGENS:\n\n**1ª Tentativa:**\n\"Oi João! Vi que você perguntou sobre a integração com WhatsApp há alguns dias. Consegui um vídeo de 2 minutos que mostra exatamente como funciona. Quer que eu mande?\"\n\n**2ª Tentativa:**\n\"E aí Maria! Sei que deve estar ocupada. Vi que um cliente parecido com você economizou 15h/semana com nossa solução. Faz sentido ver como adaptaria para seu caso?\"\n\n**3ª Tentativa:**\n\"Oi Carlos! Esta é minha última mensagem 😊 Sei que talvez não seja o momento. De qualquer forma, deixo aqui um guia gratuito sobre automação que pode te ajudar. Qualquer coisa, é só chamar!\"\n\n## REGRAS:\n- 📱 Máximo 3 linhas no WhatsApp (aprox 250 caracteres)\n- 🎯 Uma pergunta ou call-to-action por mensagem\n- 💡 Use emojis com moderação (máx 1-2)\n- 🚫 NÃO seja genérico ou robotizado\n- 🚫 NÃO peça desculpas por enviar mensagem\n- ✅ Seja humano, não vendedor\n\n## RESPONDA APENAS JSON:\n{\n  \"mensagem\": \"Sua mensagem aqui\"\n}\n\n**IMPORTANTE:** Responda APENAS o JSON, sem texto adicional ou markdown.",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Você é um ESPECIALISTA em criar mensagens de follow-up personalizadas e eficazes. Crie mensagens naturais, diretas e que referenciem o contexto específico da conversa. Evite mensagens genéricas. Sempre responda em JSON válido."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -2336,
+        2080
+      ],
+      "id": "4aed7e57-648a-4ad7-a5d1-7cfc8f4dcfe9",
+      "name": "Criador de Mensagem"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE users \nSET \n    -- Manter habilitado\n    follow_up_enabled = true,\n    -- Não alterar last_interaction (aguarda resposta do lead)\n    last_interaction_at = last_interaction_at,\n    -- Registrar quando enviamos\n    follow_up_last_sent_at = NOW(),\n    -- Salvar mensagem enviada\n    follow_up_last_message = '{{ $('Parse Mensagem').item.json.mensagem }}',\n    -- Marcar como enviado com sucesso\n    follow_up_last_status = 'sent',\n    -- LÓGICA INTELIGENTE: Incrementa tentativa\n    follow_up_attempt = CASE \n        WHEN follow_up_attempt IS NULL THEN '1ª'\n        WHEN follow_up_attempt = '1ª' THEN '2ª'\n        WHEN follow_up_attempt = '2ª' THEN '3ª'\n        ELSE '3ª'\n    END,\n    -- Marca como completo se estava na 2ª (vai virar 3ª)\n    -- Isso faz o usuário DESAPARECER da próxima busca automaticamente!\n    follow_up_completed = CASE \n        WHEN follow_up_attempt = '2ª' THEN true\n        ELSE false \n    END\nWHERE id = {{ $('Buscar Usuários').first().json.id }}\nRETURNING \n    id,\n    username,\n    follow_up_attempt as nova_tentativa,\n    follow_up_completed as finalizou,\n    CASE \n        WHEN follow_up_completed = true \n        THEN '✅ 3ª tentativa - Ciclo completo'\n        ELSE concat('📤 ', follow_up_attempt, ' enviada')\n    END as status;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -1664,
+        2080
+      ],
+      "id": "b618dcf8-2577-4880-a4af-58411583c871",
+      "name": "Atualizar Enviado",
+      "credentials": {
+        "postgres": {
+          "id": "NBy5wREKuzOmy64N",
+          "name": "Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE users \nSET \n    -- NÃO incrementa tentativa quando pula\n    follow_up_last_status = 'skipped_resolved',\n    -- Salvar motivo do skip\n    follow_up_last_message = '{{ $('Avaliador').item.json.output.MOTIVO }}',\n    -- Se já estava na 2ª e pulou, considerar finalizado\n    follow_up_completed = CASE \n        WHEN follow_up_attempt = '2ª' THEN true \n        ELSE follow_up_completed \n    END\nWHERE id = {{ $('Preparar Dados').item.json.user_id_interno }}\nRETURNING \n    id, \n    follow_up_attempt, \n    follow_up_last_status,\n    follow_up_completed;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -2464,
+        2400
+      ],
+      "id": "ef126966-79fc-4b9d-97b2-a73891898330",
+      "name": "Não Enviado",
+      "credentials": {
+        "postgres": {
+          "id": "NBy5wREKuzOmy64N",
+          "name": "Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Sistema de Follow-up Automático\n## Envia automaticamente até 3 tentativas de follow-up personalizadas para leads que não responderam há mais de 24h, usando IA para avaliar contexto e criar mensagens adaptadas a cada tentativa.\n\n### Responsabilidades\n* Buscar leads sem resposta há 24h+ (máx 100/execução)\n* Avaliar com IA se vale enviar follow-up baseado no histórico\n* Gerar mensagens personalizadas por tentativa (1ª, 2ª ou 3ª)\n* Enviar via Chatwoot quando aprovado\n* Incrementar contador automaticamente (NULL → 1ª → 2ª → 3ª)\n* Marcar como completo após 3ª tentativa\n* Parar buscas automaticamente para usuários finalizados\n\n### Performance & KPIs\n- **Taxa de resposta esperada**: 1ª > 2ª > 3ª\n- **Intervalo entre tentativas**: 24h fixo\n- **Máximo de tentativas**: 3 (para automático)\n\n### Documentação\n**Vault**: [Follow Up](https://docs.bitfy.ai/doc/follow-up-0mziaUbBqe)",
+        "height": 1080,
+        "width": 3468,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -4560,
+        1552
+      ],
+      "typeVersion": 1,
+      "id": "950fc75d-d7b8-4ee5-86c4-8d1e547767e3",
+      "name": "📋 Follow-up Automático"
+    },
+    {
+      "parameters": {
+        "amount": "={{ Math.floor(Math.random() * (10 - 5 + 1) + 5) }}"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1296,
+        2384
+      ],
+      "id": "891831f2-09f4-4d5d-a0b9-c940a0adb119",
+      "name": "Alternância de tempo",
+      "webhookId": "9dc4057a-a619-40d0-80ef-cffdf45bbed5"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -2944,
+        2336
+      ],
+      "id": "a6f0cc42-d286-4a0c-850c-c460d3fa64c6",
+      "name": "OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": "F37m2JAfb2JPyfbZ",
+          "name": "OpenAi - Sy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH last_conv AS (\n  SELECT c.id, c.user_id as conversation_id_chatwoot \n  FROM conversations c\n  WHERE c.user_id = {{ $json.id }}\n  ORDER BY c.date_created DESC\n  LIMIT 1\n)\nSELECT \n  lc.id as session_id,\n  lc.conversation_id_chatwoot,\n  ch.message->>'content' as content,\n  ch.message->>'type' as type,\n  ch.date_created\nFROM last_conv lc\nLEFT JOIN core_chat_histories ch ON ch.session_id = lc.id\nWHERE ch.message->>'content' IS NOT NULL\nORDER BY ch.date_created DESC\nLIMIT 30;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -3376,
+        2096
+      ],
+      "id": "455aaa10-bdb8-4c53-8d6f-1c021e6f53b4",
+      "name": "Buscar Histórico (30 msgs)",
+      "credentials": {
+        "postgres": {
+          "id": "NBy5wREKuzOmy64N",
+          "name": "Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -3856,
+        2224
+      ],
+      "id": "abab5908-298e-4be6-9b45-6ff5e18c5d2c",
+      "name": "Conversation Vazio"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "84927541-1485-4d22-a410-db22080d7921",
+              "leftValue": "={{ $json.conversation_id_chatwoot }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -4096,
+        2096
+      ],
+      "id": "28a664a6-4e48-4d74-af70-e55c1fdf1c39",
+      "name": "Conversation_Id existe?"
+    }
+  ],
+  "connections": {
+    "Loop - Processar Um por Um": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Buscar Histórico (30 msgs)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Mensagem": {
+      "main": [
+        [
+          {
+            "node": "Enviar no Chatwoot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar no Chatwoot": {
+      "main": [
+        [
+          {
+            "node": "Atualizar Enviado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tem Mais?": {
+      "main": [
+        [
+          {
+            "node": "Alternância de tempo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A cada 1 hora1": {
+      "main": [
+        [
+          {
+            "node": "Buscar Usuários",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deve Enviar?1": {
+      "main": [
+        [
+          {
+            "node": "Criador de Mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Não Enviado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar Usuários": {
+      "main": [
+        [
+          {
+            "node": "Conversation_Id existe?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar Dados": {
+      "main": [
+        [
+          {
+            "node": "Avaliador",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avaliador": {
+      "main": [
+        [
+          {
+            "node": "Deve Enviar?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Avaliador",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memória": {
+      "ai_memory": [
+        [
+          {
+            "node": "Criador de Mensagem",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Criador de Mensagem",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Criador de Mensagem": {
+      "main": [
+        [
+          {
+            "node": "Parse Mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atualizar Enviado": {
+      "main": [
+        [
+          {
+            "node": "Tem Mais?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Não Enviado": {
+      "main": [
+        [
+          {
+            "node": "Tem Mais?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alternância de tempo": {
+      "main": [
+        [
+          {
+            "node": "Loop - Processar Um por Um",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Avaliador",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar Histórico (30 msgs)": {
+      "main": [
+        [
+          {
+            "node": "Preparar Dados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conversation_Id existe?": {
+      "main": [
+        [
+          {
+            "node": "Loop - Processar Um por Um",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Conversation Vazio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "staticData": {
+    "lastId": "Z8498KEXBqNxVfCd"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "40d6288b-9b1b-4e57-843a-7219585da2bd",
+  "triggerCount": 0,
+  "shared": [
+    {
+      "createdAt": "2025-10-10T20:54:34.207Z",
+      "updatedAt": "2025-10-10T20:54:34.207Z",
+      "role": "workflow:owner",
+      "workflowId": "Z8498KEXBqNxVfCd",
+      "projectId": "PVQXLYvbpB5dnG9P"
+    }
+  ],
+  "tags": [
+    {
+      "createdAt": "2025-07-07T13:11:14.818Z",
+      "updatedAt": "2025-10-24T07:07:28.565Z",
+      "id": "Ftl8ZX7wPBlOnLq2",
+      "name": "v2.1-24/10/2025"
+    }
+  ]
+}

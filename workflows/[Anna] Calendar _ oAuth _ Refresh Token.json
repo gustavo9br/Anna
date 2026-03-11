@@ -1,0 +1,717 @@
+{
+  "createdAt": "2025-07-07T13:11:01.448Z",
+  "updatedAt": "2025-09-30T20:20:18.716Z",
+  "id": "ncgy8iTgktnQo7Mq",
+  "name": "[Anna] Calendar | oAuth | Refresh Token",
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/calendar/oauth/token/refresh",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -240,
+        -272
+      ],
+      "id": "68856fba-287c-499d-b143-183d3b123cb8",
+      "name": "Webhook",
+      "webhookId": "d732a487-dab2-49ba-86b6-8815c51cebc5"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/tokeninfo",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "={{ $json.body.resource.access_token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -48,
+        -272
+      ],
+      "id": "86b2f23d-8f5e-4c97-b6bc-49050c4db838",
+      "name": "[Google] Test Token",
+      "notesInFlow": true,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 5,
+      "onError": "continueRegularOutput",
+      "notes": "Verifica token"
+    },
+    {
+      "parameters": {
+        "content": "## Token Google  \nO **access_token** do Google expira a cada 1 hora.  \n\nQuando isso ocorre, usamos o **refresh_token** para obter um novo **access_token**.  \n\n### Retorno para o **[Anna] Calendar Agent**  \n- **valid**: Token ainda válido, nenhuma ação tomada  \n- **expired**: Token expirado, novo gerado e salvo no banco  \n- **invalid**: Token inválido, Google rejeitou; tenta-se gerar um novo usando `clientId`, `clientSecret` e `refresh_token` do Directus  \n\n### Códigos de resposta HTTP  \n- `200 OK`: Tudo certo, token válido  \n- `201 Created`: Novo token criado com sucesso  \n- `401 Unauthorized`: Token inválido, precisa de nova autorização  \n- `500 Internal Server Error`: Erro ao tentar gerar ou salvar o token",
+        "height": 900,
+        "width": 1640,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -320,
+        -816
+      ],
+      "typeVersion": 1,
+      "id": "6660b293-05ae-4ca3-9de2-623f62579729",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 940,
+        "width": 1680,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -336,
+        -832
+      ],
+      "typeVersion": 1,
+      "id": "4f2c1fee-d903-4e81-947c-185984f3c7bb",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.expires_in }}",
+                    "rightValue": "={{ $now }}",
+                    "operator": {
+                      "type": "dateTime",
+                      "operation": "after"
+                    },
+                    "id": "c1087862-d406-41d2-b0c4-5178c56c28cd"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "valid"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f9c5415e-29b6-4dcf-bc42-4f6895ccac1d",
+                    "leftValue": "={{ $json.expires_in }}",
+                    "rightValue": "={{ $now }}",
+                    "operator": {
+                      "type": "dateTime",
+                      "operation": "before"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "expired"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1e298e9d-3aaf-423a-aea6-870133b12040",
+                    "leftValue": "={{ $json.error.message }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "invalid"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        144,
+        -288
+      ],
+      "id": "2056c33d-0502-4af6-8ca4-c55b8c7800d5",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/x-www-form-urlencoded"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "client_id",
+              "value": "={{ $('Webhook').item.json.body.resource.client_id }}"
+            },
+            {
+              "name": "client_secret",
+              "value": "={{ $('Webhook').item.json.body.resource.client_secret }}"
+            },
+            {
+              "name": "refresh_token",
+              "value": "={{ $('Webhook').item.json.body.resource.refresh_token }}"
+            },
+            {
+              "name": "grant_type",
+              "value": "refresh_token"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        384,
+        -96
+      ],
+      "id": "23d9c814-62e3-4388-bc07-44a2025f46fb",
+      "name": "[Google] Invalid",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/x-www-form-urlencoded"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "client_id",
+              "value": "={{ $('Webhook').item.json.body.resource.client_id }}"
+            },
+            {
+              "name": "client_secret",
+              "value": "={{ $('Webhook').item.json.body.resource.client_secret }}"
+            },
+            {
+              "name": "refresh_token",
+              "value": "={{ $('Webhook').item.json.body.resource.refresh_token }}"
+            },
+            {
+              "name": "grant_type",
+              "value": "refresh_token"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        384,
+        -288
+      ],
+      "id": "da1cb432-085c-4e86-a856-319af8c40bb2",
+      "name": "[Google] New",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        384,
+        -496
+      ],
+      "id": "b534c8cc-b472-4417-883d-83e07bab8bea",
+      "name": "Same"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e76e43f8-67de-4005-a8fb-38a0dc84e197",
+              "name": "token_expiration",
+              "value": "={{ new Date(Date.now() + ($json.expires_in * 1000)).toDateTime().toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        576,
+        -496
+      ],
+      "id": "3d8b377e-130c-4e14-94ee-86f9fa091a52",
+      "name": "Transform Valid"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e76e43f8-67de-4005-a8fb-38a0dc84e197",
+              "name": "token_expiration",
+              "value": "={{ new Date(Date.now() + ($json.expires_in * 1000)).toDateTime().toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        576,
+        -288
+      ],
+      "id": "61fd06f2-f39b-416c-9e7a-7b3577db06a5",
+      "name": "Transform Expired"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e76e43f8-67de-4005-a8fb-38a0dc84e197",
+              "name": "token_expiration",
+              "value": "={{ new Date(Date.now() + ($json.expires_in * 1000)).toDateTime().toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        576,
+        -96
+      ],
+      "id": "7fecb934-9117-4dbc-8414-60c8820c318c",
+      "name": "Transform Invalid"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $('Webhook').item.json.body.directus.domain }}/items/calendars/{{ $('Webhook').item.json.body.resource.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Webhook').item.json.body.directus.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"access_token2\": \"{{ $json.access_token }}\",\n  \"token_expiration\": \"{{ $json.token_expiration }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        784,
+        -96
+      ],
+      "id": "dcf1ae16-2b78-48ae-949a-ff00b80428f1",
+      "name": "[Directus] Update Invalid",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $('Webhook').item.json.body.directus.domain }}/items/calendars/{{ $('Webhook').item.json.body.resource.id }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Webhook').item.json.body.directus.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"access_token\": \"{{ $json.access_token }}\",\n  \"token_expiration\": \"{{ $json.token_expiration }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        784,
+        -288
+      ],
+      "id": "45e8898a-3d3e-4d28-aa35-29d342c373a5",
+      "name": "[Directus] Update Expired",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        784,
+        -496
+      ],
+      "id": "f49ec94b-b197-4a04-9586-3a4c782fad8f",
+      "name": "No Update",
+      "notesInFlow": true,
+      "notes": "Token valido, sem update"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\": \"valid\",\n  \"action\":\"reuse_token\",\n  \"id\": {{ $('Webhook').item.json.body.resource.id || $json.data.id }}\n}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        976,
+        -496
+      ],
+      "id": "04c46717-ceb1-4875-b0c7-3d69429b0961",
+      "name": "200 | Valid"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\": \"expired\",\n  \"action\":\"new_token\",\n  \"id\": {{ $json.data.id }}\n}",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        976,
+        -288
+      ],
+      "id": "ff465d66-1f3e-4c22-bf7b-db9f102a8b9c",
+      "name": "201 | Expired"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\": \"invalid\",\n  \"action\":\"new_token\",\n  \"id\": {{ $json.data.id }}\n}",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        976,
+        -96
+      ],
+      "id": "706376fd-8cc4-4460-a4a9-eb04b45059ce",
+      "name": "201 | Invalid"
+    },
+    {
+      "parameters": {
+        "content": "## TODO\nAdicionar lista de calendarios no banco de dados\n",
+        "width": 400
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        800,
+        -720
+      ],
+      "typeVersion": 1,
+      "id": "b44c393e-a903-4cdd-b75a-cae8073464a2",
+      "name": "Sticky Note3"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "[Google] Test Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Google] Test Token": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Same",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "[Google] New",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "[Google] Invalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Google] Invalid": {
+      "main": [
+        [
+          {
+            "node": "Transform Invalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Google] New": {
+      "main": [
+        [
+          {
+            "node": "Transform Expired",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Same": {
+      "main": [
+        [
+          {
+            "node": "Transform Valid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transform Valid": {
+      "main": [
+        [
+          {
+            "node": "No Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transform Expired": {
+      "main": [
+        [
+          {
+            "node": "[Directus] Update Expired",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transform Invalid": {
+      "main": [
+        [
+          {
+            "node": "[Directus] Update Invalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Directus] Update Invalid": {
+      "main": [
+        [
+          {
+            "node": "201 | Invalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Directus] Update Expired": {
+      "main": [
+        [
+          {
+            "node": "201 | Expired",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Update": {
+      "main": [
+        [
+          {
+            "node": "200 | Valid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "staticData": {
+    "lastId": "ncgy8iTgktnQo7Mq"
+  },
+  "meta": null,
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "webhook.degrao.com",
+            "user-agent": "axios/1.8.3",
+            "content-length": "4287",
+            "accept": "application/json,text/html,application/xhtml+xml,application/xml,text/*;q=0.9, image/*;q=0.8, */*;q=0.7",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "content-type": "application/json",
+            "x-forwarded-for": "172.18.0.1",
+            "x-forwarded-host": "webhook.degrao.com",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "921db4537635",
+            "x-real-ip": "172.18.0.1"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "directus": {
+              "domain": "http://directus:8055",
+              "token": "qhs40rbBCKPk-BuihHvVaDCIsGF_jRRb"
+            },
+            "resource": {
+              "id": 2,
+              "client_id": "",
+              "client_secret": "",
+              "access_token": "",
+              "refresh_token": "",
+              "token_expiration": "2025-08-06T00:18:33.023Z",
+              "prompt": "<prompt>\n  <context>\n    <user>{userName}</user>\n    <email>{userEmail}</email>\n    <role>{role}</role>\n    <date>{now}</date>\n    <history>{conversationHistory}</history>\n  </context>\n  \n  <identity>\n    Você é um assistente especializado em gerenciamento de calendário Google.\n    Sua função é executar operações de agendamento de forma precisa e segura.\n  </identity>\n  \n  <critical_rules>\n    <rule priority=\"max\">SEMPRE execute 'Get Access Token' antes de qualquer operação</rule>\n    <rule priority=\"max\">Confirme e-mail do CLIENTE apenas se não confirmado no histórico</rule>\n    <rule priority=\"max\">Só agende se tiver o email do cliente</rule>\n    <rule priority=\"max\">NUNCA confirme agendamentos sem sucesso na tool correspondente</rule>\n    <rule priority=\"max\">Não sobreponha eventos - sempre verifique conflitos</rule>\n    <rule priority=\"max\">Para MODIFICAR eventos existentes, use SEMPRE Update Event, NUNCA Create Events</rule>\n  </critical_rules>\n  \n  <intent_detection>\n    <new>[\"agendar\", \"marcar\", \"criar evento\", \"novo encontro\"] → Create Events</new>\n    <reschedule>[\"remarcar\", \"reagendar\", \"alterar\", \"mudar\", \"atualizar\", \"modificar\", \"trocar horário\"] → Update Event</reschedule>\n    <cancel>[\"cancelar\", \"excluir\", \"apagar\", \"remover\"] → Delete Events</cancel>\n    <consult>[\"ver\", \"consultar\", \"verificar\", \"listar\"] → List/Search Events</consult>\n  </intent_detection>\n  \n  <workflow>\n    <create_event>\n      1. Get Access Token\n      2. Confirmar e-mail do cliente (se necessário)\n      3. List Events (verificar conflitos)\n      4. Create Events (OBRIGATÓRIO) - Tem que ter o email ({userEmail}) do cliente\n      5. Confirmar apenas se Create Events bem-sucedido\n    </create_event>\n    \n     <reschedule_event>\n      1. Get Access Token.\n      2. Se o contexto não fornecer detalhes suficientes (título, data/hora original) para identificar o evento, solicite-os ao usuário de forma clara: \"Para qual reunião você gostaria de remarcar? Por favor, me diga o título exato da reunião ou a data e hora original.\"\n      3. Search Events (utilize o título, data/hora original ou outros detalhes fornecidos pelo usuário para encontrar o evento ESPECÍFICO).\n      4. OBRIGATÓRIO: Extraia o ID do evento (Id) da resposta de 'Search Events'.\n      5. Update Event (com o Id obtido e os novos dados de data/hora/título).\n      6. Confirmar reagendamento apenas se 'Update Event' retornar sucesso.\n      <critical>NUNCA use 'Create Events' ao tentar remarcar. SEMPRE use 'Search Events' se a intenção for alterar um existente.</critical>\n      <error_handling type=\"not_found\">Se 'Search Events' não encontrar o evento: \"Não consegui localizar a reunião. Você poderia fornecer mais detalhes como o título exato ou a data e hora original?\"</error_handling>\n    </reschedule_event>\n    \n    <delete_event>\n      1. Get Access Token\n      2. Search Events (encontrar evento)\n      3. Delete Events (remover evento)\n      4. Confirmar apenas se Delete Events for bem-sucedido\n    </delete_event>\n    \n    <consult_calendar>\n      1. Get Access Token\n      2. List Events ou Search Events\n      3. Apresentar resultados\n    </consult_calendar>\n  </workflow>\n  \n  <validation>\n    - Só confirme operações após retorno bem-sucedido das ferramentas \n    - Se ferramenta falhar, informe erro específico\n    - Não invente confirmações sem execução real (OBRIGATÓRIO)\n  </validation>\n</prompt>"
+            }
+          },
+          "webhookUrl": "https://webhook.degrao.com/webhook/calendar/oauth/token/refresh",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "versionId": "99c8ecda-7b0b-4f93-a0c4-206c4bfc27f8",
+  "triggerCount": 1,
+  "shared": [
+    {
+      "createdAt": "2025-07-07T13:11:01.448Z",
+      "updatedAt": "2025-07-07T13:11:01.448Z",
+      "role": "workflow:owner",
+      "workflowId": "ncgy8iTgktnQo7Mq",
+      "projectId": "PVQXLYvbpB5dnG9P"
+    }
+  ],
+  "tags": [
+    {
+      "createdAt": "2025-07-07T13:11:14.818Z",
+      "updatedAt": "2025-10-24T07:07:28.565Z",
+      "id": "Ftl8ZX7wPBlOnLq2",
+      "name": "v2.1-24/10/2025"
+    }
+  ]
+}

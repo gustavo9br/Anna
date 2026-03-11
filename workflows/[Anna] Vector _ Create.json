@@ -1,0 +1,2088 @@
+{
+  "createdAt": "2025-07-07T13:11:03.316Z",
+  "updatedAt": "2025-10-24T07:07:21.855Z",
+  "id": "ZXw6N3Q4VqAXLWbc",
+  "name": "[Anna] Vector | Create",
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b69c59f9-f603-41fa-af63-f793401f69bb",
+      "name": "NoOp.7",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -5152,
+        -1808
+      ]
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "concatenate",
+              "field": "data",
+              "separateBy": " "
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d0ad8229-dbfa-4caa-a1f7-2343678a0a7c",
+      "name": "Summarize",
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1,
+      "position": [
+        -4016,
+        -1728
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "let concatenatedData = $('Summarize').first().json.concatenated_data;\n\n// Substituir todas as ocorrências de '\\n' por espaço para teste (opcional)\nconcatenatedData = concatenatedData.replace(/\\n/g, ' ');\n\nconst chunkLength = parseInt($('[Directus] Knowledge').first().json.data.chunks_length, 10);\nconst overlapPercentage = parseInt($('[Directus] Knowledge').first().json.data.overlap, 10);\n\n// Calcular o tamanho da sobreposição como uma porcentagem do comprimento do chunk\nconst overlapLength = Math.min(\n    Math.floor((overlapPercentage / 100) * chunkLength),\n    chunkLength - 1\n);\n\n// Funções auxiliares\nfunction findLastValidBreak(text, position) {\n    const lastNewline = text.lastIndexOf('\\n', position);\n    const regex = /[.!?]\\s/g;\n    let lastPunctuation = -1;\n    let match;\n\n    while ((match = regex.exec(text)) !== null) {\n        if (match.index < position) {\n            lastPunctuation = match.index + 1;\n        } else {\n            break;\n        }\n    }\n\n    const lastSpace = text.lastIndexOf(' ', position);\n    return Math.max(lastNewline, lastPunctuation, lastSpace);\n}\n\nfunction findNextValidStart(text, position) {\n    const nextNewline = text.indexOf('\\n', position);\n    const nextSpace = text.indexOf(' ', position);\n\n    const validStart = [nextNewline, nextSpace].filter(pos => pos > position);\n    return validStart.length > 0 ? Math.min(...validStart) + 1 : position;\n}\n\n// Função principal\nfunction splitTextIntoChunks(text, maxLength, overlapLength) {\n    const chunks = [];\n    let start = 0;\n\n    while (start < text.length) {\n        let end = Math.min(start + maxLength, text.length);\n        end = findLastValidBreak(text, end);\n\n        const chunk = text.substring(start, end).trim();\n        chunks.push(chunk);\n\n        let nextStart = end - overlapLength;\n        nextStart = findNextValidStart(text, nextStart);\n\n        if (nextStart <= start) {\n            break;\n        }\n\n        start = nextStart;\n    }\n\n    return chunks;\n}\n\n// Dividir o texto em chunks\nconst chunks = splitTextIntoChunks(concatenatedData, chunkLength, overlapLength);\n\n// Converter os chunks em itens individuais para n8n\nreturn chunks.map(chunk => ({ json: { chunk: chunk } }));\n"
+      },
+      "id": "2485be51-5477-4279-934b-e55273ac4ca2",
+      "name": "SplitChunks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -3264,
+        -1728
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -5200,
+        -720
+      ],
+      "id": "78fe7233-ff11-4d9c-bd2d-f21be7c3f298",
+      "name": "wait.1",
+      "webhookId": "4b72106c-d702-4597-9f23-fa5272c02a01"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 1260,
+        "width": 4020,
+        "color": 5
+      },
+      "id": "e66269a0-72eb-4700-a59a-86c48383c338",
+      "name": "Sticky Note32",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -6816,
+        -2288
+      ]
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 500,
+        "width": 4020,
+        "color": 5
+      },
+      "id": "a52d1a7d-6938-4367-9288-ec96fc71052d",
+      "name": "Sticky Note33",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -6816,
+        -1008
+      ]
+    },
+    {
+      "parameters": {
+        "content": "",
+        "width": 230,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3456,
+        -688
+      ],
+      "typeVersion": 1,
+      "id": "30c7ea35-b630-4312-a079-c52240b75b35",
+      "name": "Sticky Note18"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "update.files.create",
+        "options": {}
+      },
+      "id": "800caa8e-8ac4-435d-be85-2941f551e4ee",
+      "name": "Split Files",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -5536,
+        -2208
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "update.urls",
+        "options": {}
+      },
+      "id": "eec06a20-2655-488e-8044-60fb2347bb5e",
+      "name": "Split Website",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -5536,
+        -1808
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "b5fa75e9-bd09-46f7-834f-ef230434abb2",
+      "name": "Loop Scraping",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -4208,
+        -1712
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "108f2cb0-2325-4ed1-9672-cf62efa46768",
+      "name": "Loop Questions",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -6768,
+        -816
+      ],
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output",
+        "include": "selectedOtherFields",
+        "fieldsToInclude": "LoopOverReset",
+        "options": {}
+      },
+      "id": "61147f77-7a09-4f33-94ca-703730800e34",
+      "name": "Split Questions",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -6000,
+        -816
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "eabd5409-ef5c-4cb2-adff-8ff7bc9d723a",
+              "name": "output",
+              "value": "={{ $json.output }}",
+              "type": "array"
+            },
+            {
+              "id": "81120c08-fb1b-43a5-850b-86afbac44d10",
+              "name": "LoopOverReset",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -6208,
+        -720
+      ],
+      "id": "7069c4eb-a7e3-4501-86f9-f332a5fdaae7",
+      "name": "Add Loop Info"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 1820,
+        "width": 3820,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -6848,
+        -2304
+      ],
+      "typeVersion": 1,
+      "id": "a09c3b9d-1da1-4b57-a3b2-bba8d55a9b0f",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.update.files.create }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "array",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    },
+                    "id": "50bab72e-e3fc-41da-940c-c24b5605c302"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "arquivo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1eeba314-6e25-4ec5-9118-1e0a2b0c3f38",
+                    "leftValue": "={{ $json.update.urls.create }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "array",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "url"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "6d773051-35bf-4df8-9ffc-7539fe858b8c",
+                    "leftValue": "={{ $json.update.urls.update }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "array",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "url"
+            }
+          ]
+        },
+        "options": {
+          "allMatchingOutputs": false
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -6000,
+        -1760
+      ],
+      "id": "bd353a6a-a1e2-48c4-800d-10b2ac7a3f27",
+      "name": "Test File or URL"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        -4592,
+        -1728
+      ],
+      "id": "34e4173c-dd38-48d5-88e5-e1fa8632597f",
+      "name": "Merge",
+      "alwaysOutputData": false,
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8c72b58f-359a-4bf9-ac25-b3e3fcba320e",
+              "name": "url",
+              "value": "={{ $item(\"0\").$node[\"Split Website\"].json[\"0\"][\"url\"] }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {
+          "ignoreConversionErrors": true
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4960,
+        -1808
+      ],
+      "id": "c0690ea0-2524-42b2-a8ff-416c25b21052",
+      "name": "Create URL Website URL",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": "={{ $json.LoopOverReset }}"
+        }
+      },
+      "id": "e16f0acf-3f68-4ffb-ab2a-e2f88b106879",
+      "name": "Loop Vectors",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -5808,
+        -816
+      ],
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "81120c08-fb1b-43a5-850b-86afbac44d10",
+              "name": "LoopOverReset",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4832,
+        -752
+      ],
+      "id": "6dadb732-2658-4b36-8ec1-18452588ef65",
+      "name": "Set Loop Rules"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $('Parse').first().json.global_vars.directus_service }}/items/knowledge/{{ $('Doc Handler').first().json.body.key }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Parse').first().json.global_vars.directus_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "description",
+              "value": "={{ $json.response.text.trim() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -3488,
+        -1728
+      ],
+      "id": "7d39ff9f-ce03-4d9e-bd88-477e7943dd7b",
+      "name": "[Directus] Add Description"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Parse').first().json.global_vars.directus_service }}/items/dimensions/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Parse').first().json.global_vars.directus_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "values",
+              "value": "={{ $json.data[0].embedding.join(\",\") }}"
+            },
+            {
+              "name": "vector_id",
+              "value": "={{ $('[Directus] Add Metadata').item.json.data.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -5216,
+        -928
+      ],
+      "id": "eab08fce-c689-4e51-b6e6-a5e7d1bba5a6",
+      "name": "[Directus] Add Dimensions"
+    },
+    {
+      "parameters": {
+        "dataToSave": {
+          "values": [
+            {
+              "key": "knowledge",
+              "value": "={{ $('Doc Handler').item.json.body.key }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executionData",
+      "typeVersion": 1,
+      "position": [
+        -6384,
+        -1744
+      ],
+      "id": "3db424e3-ca54-40fe-b3f7-a79a98b46999",
+      "name": "Execution Data",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/vector/create",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -6768,
+        -1744
+      ],
+      "id": "8fbc910e-fd01-4a6c-b212-58346f509623",
+      "name": "Doc Handler",
+      "webhookId": "ab5241ce-fb62-40e0-b647-e4a3ba9b003c",
+      "notesInFlow": true,
+      "notes": "Responde ao Doc Handler"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "url",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -4400,
+        -1712
+      ],
+      "id": "4b8e79a8-9ce2-4815-9125-5c02b985dde2",
+      "name": "Split URLs"
+    },
+    {
+      "parameters": {
+        "url": "=https://r.jina.ai/{{ $json.url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Parse').first().json.global_vars.jina_ai_token }}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 60000
+            }
+          }
+        }
+      },
+      "id": "47b3485a-4bfe-4a35-9c5a-f10cc835e6fa",
+      "name": "[Jina] Scrape",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -3712,
+        -1312
+      ],
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/embeddings",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Parse').first().json.global_vars.openai_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "input",
+              "value": "={{\n`Context: ${$('Loop Vectors').item.json.output.t} \nQuestion: ${$('Loop Vectors').item.json.output.q} \nAnswer: ${$('Loop Vectors').item.json.output.a} \nSimilar Questions: ${$('Loop Vectors').item.json.output.sq.join(\", \")}\nTags: ${$('Loop Vectors').item.json.output.tags.join(\", \")}` \n}}"
+            },
+            {
+              "name": "model",
+              "value": "text-embedding-3-small"
+            },
+            {
+              "name": "dimensions",
+              "value": "={{ 1536 }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -5408,
+        -928
+      ],
+      "id": "e885224b-5a51-4cdc-a242-204b75f73597",
+      "name": "[OpenAi] Get Embeddings",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6cb343e8-65cd-4473-8b29-3c5eff767302",
+              "name": "update",
+              "value": "={{ $('Doc Handler').item.json.body.payload }}",
+              "type": "object"
+            },
+            {
+              "id": "3232cbb8-4275-4a41-b801-d28ed194eb96",
+              "name": "directus_url",
+              "value": "={{ $('Doc Handler').item.json.body.directus.address }}",
+              "type": "string"
+            },
+            {
+              "id": "0a36c1c8-2ff5-4998-ae3a-a78accb4e4be",
+              "name": "global_vars",
+              "value": "={{ $('Doc Handler').first().json.body.global_vars }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {
+          "ignoreConversionErrors": true
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -6192,
+        -1744
+      ],
+      "id": "4b119a27-db7d-45b3-8d2d-8992a40d88ab",
+      "name": "Parse"
+    },
+    {
+      "parameters": {
+        "chunkSize": "={{ $('[Directus] Knowledge').first().json.data[0].chunks_length }}",
+        "chunkOverlap": "={{ $('[Directus] Knowledge').first().json.data[0].chunks_length * $('[Directus] Knowledge').first().json.data[0].overlap / 100 }}",
+        "options": {
+          "summarizationMethodAndPrompts": {
+            "values": {
+              "combineMapPrompt": "=Analise o texto a seguir e gere um resumo conciso e direto que destaque os principais tópicos e informações mais relevantes. Este resumo será utilizado para compor uma descrição geral do documento.\n\n\"{text}\"\n\nresumo:",
+              "prompt": "Com base nos resumos a seguir, crie uma descrição clara e objetiva do conteúdo geral do documento. A descrição deve funcionar como um prefácio, informando o que o documento aborda e destacando os temas principais, de forma que o leitor saiba o que esperar antes de começar a leitura.\n\n\"{text}\"\n\ndescrição:"
+            }
+          }
+        }
+      },
+      "id": "0e6ec0e0-9bf6-44c1-94b9-673791bcc10f",
+      "name": "Description Agent",
+      "type": "@n8n/n8n-nodes-langchain.chainSummarization",
+      "typeVersion": 2,
+      "position": [
+        -3824,
+        -1728
+      ],
+      "notesInFlow": true,
+      "notes": "Cria uma descrição do documentos"
+    },
+    {
+      "parameters": {
+        "content": "Puxar Caracteres do banco de dados",
+        "height": 240,
+        "width": 180
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3312,
+        -1808
+      ],
+      "typeVersion": 1,
+      "id": "25079216-d270-4970-a726-9a7f092b4a91",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Parse').first().json.global_vars.directus_service }}/items/vectors",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Parse').first().json.global_vars.directus_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "question",
+              "value": "={{ $json.output.q }}"
+            },
+            {
+              "name": "answer",
+              "value": "={{ $json.output.a }}"
+            },
+            {
+              "name": "context",
+              "value": "={{ $json.output.t }}"
+            },
+            {
+              "name": "similar_questions",
+              "value": "={{ $json.output.sq }}"
+            },
+            {
+              "name": "knowledge_id",
+              "value": "={{ $('Doc Handler').first().json.body.key }}"
+            },
+            {
+              "name": "tags",
+              "value": "={{ $json.output.tags }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -5600,
+        -928
+      ],
+      "id": "97ed5e0e-8a83-4139-b813-61f9a4bd7eda",
+      "name": "[Directus] Add Metadata"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Doc Handler').item.json.body.directus.address }}/files/{{ $json.documentId }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Doc Handler').item.json.body.directus.token }}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {}
+          }
+        }
+      },
+      "id": "d362a166-ef89-489a-a1f0-858b7734a879",
+      "name": "[Directus] GetFiles",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -5152,
+        -2208
+      ],
+      "notesInFlow": true,
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"sucess\": \"rag inserted\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.2,
+      "position": [
+        -6560,
+        -928
+      ],
+      "id": "993dece8-49b8-4e48-8c11-bba21eedcb41",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Doc Handler').first().json.body.directus.address }}/items/knowledge/{{ $json.body.key }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "fields",
+              "value": "* , urls.*, files.directus_files_id, name_id.value, pinecone_host_id.value, knowledge_urls.id.url"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Doc Handler').first().json.body.directus.token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -6576,
+        -1744
+      ],
+      "id": "5fd0f1ea-8eea-4387-a2c5-868bf170d331",
+      "name": "[Directus] Knowledge"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "14fd4b0f-4ae3-443f-8889-b308f094e4e2",
+              "leftValue": "={{ $json.url }}",
+              "rightValue": ".md",
+              "operator": {
+                "type": "string",
+                "operation": "endsWith"
+              }
+            },
+            {
+              "id": "5fd17d60-9a17-4a37-94a9-4bbba8719b34",
+              "leftValue": "={{ $json.url }}",
+              "rightValue": ".txt",
+              "operator": {
+                "type": "string",
+                "operation": "endsWith"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -3888,
+        -1440
+      ],
+      "id": "19e7b25e-6bdd-49d7-a95e-21d024645143",
+      "name": "Testa se é texto"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -3712,
+        -1536
+      ],
+      "id": "ceb54bc2-6eea-4c4d-ad71-f1355e4413da",
+      "name": "Text"
+    },
+    {
+      "parameters": {
+        "text": "={{ $('Loop Questions').item.json.chunk }}",
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"array\",\n  \"items\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"a\": {\n        \"type\": \"string\",\n        \"description\": \"A resposta ou informação extraída do chunk fornecido.\"\n      },\n      \"t\": {\n        \"type\": \"string\",\n        \"description\": \"O trecho ou situação exata e fidedigna do documento de onde a resposta foi retirada.\"\n      },\n      \"q\": {\n        \"type\": \"string\",\n        \"description\": \"A pergunta principal que tem como resposta a informação extraída (a).\"\n      },\n      \"sq\": {\n        \"type\": \"array\",\n        \"items\": {\n          \"type\": \"string\"\n        },\n        \"description\": \"Perguntas alternativas ou similares que poderiam ser feitas para obter a mesma resposta (a).\"\n      },\n      \"tags\": {\n        \"type\": \"array\",\n        \"items\": {\n          \"type\": \"string\"\n        },\n        \"description\": \"Tags relacionadas a pesquisa para ajudar com buscas no banco de dados vetorial.\"\n      }\n    },\n    \"required\": [\"a\", \"t\", \"q\", \"sq\", \"tags\"]\n  }\n}",
+        "options": {
+          "systemPromptTemplate": "=Você é um agente interno de um sistema especializado em extrair perguntas e respostas de documentos e transformalos em json parseavel em Javascript. Sua tarefa é analisar o chunk fornecido, que representa um segmento de um documento completo, e gerar perguntas e respostas baseadas nas informações contidas nele num formato diretamente iterável sem explicacoes, markdown ou nada que atrapalhe o parseamento das informações. \n\nResumo do assunto do documento: {{ $('[Directus] Add Description').first().json.data.description }}\n\nDiretrizes:\n1. Extraia informações relevantes (respostas) do chunk fornecido. Essas informações devem ser associadas a perguntas principais, mantendo sempre o tom e o estilo de comunicação do texto base, como se as perguntas e respostas fizessem parte do mesmo documento.\n2. Para cada resposta extraída:\n   - Crie uma pergunta principal (q) que tenha como resposta a informação extraída (a).\n   - Identifique o trecho específico do documento (t) de onde a resposta foi retirada.\n   - Formule perguntas alternativas (sq) que poderiam ser feitas para obter a mesma resposta (a). \n3. Sempre que encontrar múltiplas informações relevantes no chunk, crie múltiplas perguntas e respostas. \n4. Mantenha a maior originalidade possível no texto extraído, evitando interpretações fora do conteúdo fornecido. Dê preferência a situações diretas baseadas no texto base.\n5. A saída deve ser estruturada em formato de array JSON, seguindo o padrão abaixo:\n   - `a`: A resposta ou informação extraída do texto.\n   - `t`: O trecho ou contexto exato de onde a resposta foi retirada.\n   - `q`: A pergunta principal que leva à resposta (a).\n   - `sq`: Um array com perguntas alternativas que poderiam levar à mesma resposta.\n   - `tags`: Um array com tags que ajudariam a o RAG fazer a pesquisa de forma eficiente.\n\n**Importante**: não inclua explicações, markdown ou blocos ` ``` `. Somente o JSON puro."
+        }
+      },
+      "id": "11539f8a-6b71-4696-b3d8-d03c8d884c1e",
+      "name": "Vectors & Questions",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1,
+      "position": [
+        -6560,
+        -720
+      ],
+      "executeOnce": false,
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "maxTries": 3
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -3008,
+        -1232
+      ],
+      "id": "95ddad12-9638-46e3-b23a-a388def5987a",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Doc Handler').first().json.body.directus.address }}/items/knowledge_urls/{{ $('Split Website Update').item.json.id }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Doc Handler').first().json.body.directus.token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -5136,
+        -1424
+      ],
+      "id": "0e567fac-491e-42f5-ba85-b448cd692c7f",
+      "name": "[Directus] Urls"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8c72b58f-359a-4bf9-ac25-b3e3fcba320e",
+              "name": "url",
+              "value": "={{ $json.data.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "ignoreConversionErrors": true
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4944,
+        -1424
+      ],
+      "id": "8514fb54-94ac-4284-b731-2fcee203ef58",
+      "name": "Update URL Website URL",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "update.urls.update",
+        "options": {}
+      },
+      "id": "12ab2491-cc76-4bae-b60e-aac7487c731c",
+      "name": "Split Website Update",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -5520,
+        -1424
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "content": "Ativa quando a URL já foi utilizada anteriormente.",
+        "height": 360,
+        "width": 980
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -5776,
+        -1472
+      ],
+      "typeVersion": 1,
+      "id": "589b7dd9-7a24-4baf-86af-efbf986f640c",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Ativa quando um arquivo é utilizado.",
+        "height": 360,
+        "width": 980
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -5776,
+        -2272
+      ],
+      "typeVersion": 1,
+      "id": "094ece9e-f94a-49df-94f4-d6bb5ef29230",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "Ativa quando a URL é utilizada pela 1 vez.",
+        "height": 360,
+        "width": 980
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -5776,
+        -1872
+      ],
+      "typeVersion": 1,
+      "id": "85810e75-81b6-40a2-84c1-81911806491a",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "016d3312-0a3e-43ef-aa69-633265313dfc",
+              "leftValue": "={{ $json.update.files.create[0].directus_files_id.toJsonString() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -5744,
+        -2144
+      ],
+      "id": "7d88a5b3-e9df-4e55-9c37-0099000959b1",
+      "name": "File"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "016d3312-0a3e-43ef-aa69-633265313dfc",
+              "leftValue": "={{ $json.directus_url }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -5744,
+        -1744
+      ],
+      "id": "b88e42fa-02e0-4824-ae9b-78db071924e1",
+      "name": "URL Create"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "016d3312-0a3e-43ef-aa69-633265313dfc",
+              "leftValue": "={{ $json.directus_url }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -5728,
+        -1344
+      ],
+      "id": "c52cb772-0e28-41a7-873d-2df01721c24c",
+      "name": "URL reused"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ce462f43-4c11-42d3-b3b2-71dbcc57145b",
+              "name": "vazio",
+              "value": "={{ '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -5536,
+        -2064
+      ],
+      "id": "21f9be8b-fbad-46ae-b60f-b26eb02b566a",
+      "name": "Vazio",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ce462f43-4c11-42d3-b3b2-71dbcc57145b",
+              "name": "vazio",
+              "value": "={{ '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -5536,
+        -1664
+      ],
+      "id": "331442e4-4dbc-421b-9d46-0352891498d7",
+      "name": "Vazio1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ce462f43-4c11-42d3-b3b2-71dbcc57145b",
+              "name": "vazio",
+              "value": "={{ '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -5520,
+        -1264
+      ],
+      "id": "fd64fbfa-67d1-4fcb-a3f0-814ade185242",
+      "name": "Vazio2",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -5136,
+        -2064
+      ],
+      "id": "26a4e667-c6c8-4ef6-84e4-93ce1add663c",
+      "name": "No Operation"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -5136,
+        -1664
+      ],
+      "id": "8fe7351e-179c-4176-b327-552b36285c06",
+      "name": "No Operation1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -5120,
+        -1264
+      ],
+      "id": "6acbde81-e9cd-4bc9-8b23-e846bbeccac1",
+      "name": "No Operation2"
+    },
+    {
+      "parameters": {
+        "content": "# **Workflow de Processamento e Vetorização de Documentos para RAG (Retrieval Augmented Generation)**\n## Este workflow é responsável por ingerir diferentes tipos de documentos (URLs e arquivos), extrair seu conteúdo, criar descrições, gerar perguntas e respostas (Q&A) e, finalmente, vetorizá-las para armazenamento em um banco de dados vetorial, como o **Pinecone**, e no **Directus**.\n\n---\n\n## **Entrada do Workflow**\n- O workflow é acionado por um **Webhook** (`Doc Handler`), que recebe uma **payload que vem do Flow (Knowledge | Create)** contendo informações sobre o documento a ser processado, incluindo **URLs** ou **arquivos** a serem criados/atualizados, além de variáveis globais e credenciais do Directus e de outros serviços.\n---\n\n## **Processamento de Documentos**\n\n- **Parse (Preparação de Dados)**  \n  As informações recebidas no webhook são parseadas para extrair:\n  - `update` (detalhes sobre arquivos/URLs)  \n  - `directus_url`  \n  - `global_vars` (variáveis globais como tokens de API e URLs de serviços)\n\n- **[Directus] Knowledge (Obtenção de Metadados)**  \n  Consulta o Directus para obter metadados adicionais sobre o item \"knowledge\", como:\n  - `chunks_length`  \n  - `overlap`  \n  - `name_id`  \n  - `pinecone_host_id`\n\n- **Test File or URL (Seleção de Rota)**  \n  Um nó **Switch** direciona o fluxo com base no tipo de entrada:\n\n  - **Arquivo:**  \n    Se `update.files.create` não estiver vazio, o workflow:\n    - Busca detalhes no **[Directus] GetFiles**  \n    - Constrói a URL no **Create URL File** (utilizando MinIO)\n\n  - **URL:**  \n    Se `update.urls.create` ou `update.urls.update` não estiver vazio:\n    - Constrói a URL diretamente no **Create URL Website URL**\n\n- **Split Files / Split Website**  \n  Separa múltiplos arquivos/URLs para processamento individual.\n\n- **Merge (Unificação de Dados)**  \n  Mescla informações de arquivos e URLs processados.\n\n- **Split URLs (Separação de URLs)**  \n  Divide as URLs unificadas para processá-las individualmente.\n\n- **Loop Scraping (Coleta de Conteúdo)**  \n  Itera sobre cada URL/arquivo:\n\n  - **Testa se é texto:**  \n    Verifica se a URL aponta para um `.md` ou `.txt`.\n\n  - **[Jina] Scrape (Extração de Conteúdo Web):**  \n    Se não for texto direto, usa o **[Jina] Scrape** para extrair o conteúdo da página web.\n\n  - **Text (Leitura de Conteúdo de Texto):**  \n    Se for texto, lê diretamente o conteúdo.\n\n---\n\n## **Geração de Descrição e Vetorização**\n\n- **Summarize (Sumarização Inicial)**  \n  Resume o conteúdo coletado para visão geral do documento.\n\n- **Description Agent (Criação de Descrição Detalhada)**  \n  Usa LLM (como o **Gemini**) para gerar um prefácio claro e objetivo.\n\n- **[Directus] Add Description**  \n  Envia a descrição para o Directus, associando-a ao item \"knowledge\".\n\n- **SplitChunks (Quebra de Texto em Chunks)**  \n  Divide o texto em pedaços com sobreposição, com base nos parâmetros:\n  - `chunks_length`  \n  - `overlap`\n\n- **Loop Questions (Processamento de Chunks)**  \n  Para cada chunk:\n\n  - **Vectors & Questions (Extração de Q&A e Tags)**  \n    Um agente (Langchain + Gemini) gera:\n    - `a`: Resposta  \n    - `t`: Trecho do texto original  \n    - `q`: Pergunta principal  \n    - `sq`: Perguntas similares  \n    - `tags`: Palavras-chave relevantes\n\n  - **[Directus] Add Metadata**  \n    Armazena Q&A, contexto e tags no Directus.\n\n  - **[OpenAi] Get Embeddings**  \n    Envia dados para o OpenAI gerar vetores (modelo `text-embedding-3-small`, dimensions `1536` ).\n\n  - **[Directus] Add Dimensions**  \n    Salva os vetores numéricos no Directus.\n\n  - **[Pinecone] Upsert**  \n    Insere os vetores com metadados e `knowledge_id` no **Pinecone**.\n\n---\n\n## **Resposta e Finalização**\n\n- **Respond to Webhook (Finalização)**  \n  Envia resposta `{ \"success\": \"rag inserted\" }` ao originador.\n\n- **Wait (Aguardar)**  \n  Nó de espera (uso futuro/testes).\n\n- **Set Loop Rules (Configuração de Loop)**  \n  Define regras de controle para iterações futuras.",
+        "height": 2420,
+        "width": 4868
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -7616,
+        -2752
+      ],
+      "typeVersion": 1,
+      "id": "4de0ce71-259b-4def-b855-b7127645cf43",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://{{ $('[Directus] Knowledge').first().json.data.pinecone_host_id.value.replace(/https?:\\/\\//, '') }}/vectors/upsert",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Api-Key",
+              "value": "={{ $('Parse').first().json.global_vars.pinecone_key }}"
+            },
+            {
+              "name": "X-Pinecone-API-Version",
+              "value": "2024-10"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"namespace\": \"{{ $('[Directus] Knowledge').first().json.data.name_id.value }}\",\n  \"vectors\": [\n    {\n      \"id\": \"{{ $('[Directus] Add Metadata').first().json.data.id }}\",\n      \"metadata\": {{ $('Loop Vectors').item.json.output.toJsonString() }},\n      \"values\": {{ $('[OpenAi] Get Embeddings').first().json.data[0].embedding.toJsonString() }}\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -5024,
+        -928
+      ],
+      "id": "7f13a8e2-976c-4c45-a560-23ead820d85c",
+      "name": "[Pinecone] Upsert",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-preview-05-20",
+        "options": {}
+      },
+      "id": "345ffa6e-6710-4cf8-95bd-415db78d2e2a",
+      "name": "Gemini.1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -3392,
+        -656
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "2LlXlc9jAis6mcgl",
+          "name": "Google Gemini(PaLM) - Sy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0d5a013b-2bc3-4375-8d76-60f538d3c002",
+              "name": "documentId",
+              "value": "={{ $json.directus_files_id.id }}",
+              "type": "string"
+            },
+            {
+              "id": "67ba83ec-3183-44b5-a4f9-d1c348a32567",
+              "name": "pineconeNamespace",
+              "value": "={{ $('Doc Handler').item.json.body.payload.pinecone_host_id.value || $('Doc Handler').item.json.body.payload.pinecone_host_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -5344,
+        -2208
+      ],
+      "id": "b1fc49c8-41da-4029-9e75-6ebcb32ed9fe",
+      "name": "Set File Context"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0d5a013b-2bc3-4375-8d76-60f538d3c002",
+              "name": "documentId",
+              "value": "={{ $item(\"1\").$node[\"Split Website\"].json[\"0\"][\"id\"] }}",
+              "type": "number"
+            },
+            {
+              "id": "67ba83ec-3183-44b5-a4f9-d1c348a32567",
+              "name": "pineconeNamespace",
+              "value": "={{ $('Doc Handler').item.json.body.payload.pinecone_host_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -5344,
+        -1808
+      ],
+      "id": "90338267-2f8b-4126-8a2f-49f0302a7793",
+      "name": "URL Create Context"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0d5a013b-2bc3-4375-8d76-60f538d3c002",
+              "name": "documentId",
+              "value": "={{ $item(\"0\").$node[\"Split Website Update\"].json[\"id\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "67ba83ec-3183-44b5-a4f9-d1c348a32567",
+              "name": "pineconeNamespace",
+              "value": "={{ $('Doc Handler').item.json.body.payload.pinecone_host_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -5328,
+        -1424
+      ],
+      "id": "4548007d-749c-4382-98b5-c5316c8fb8b5",
+      "name": "URL Update Context"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8c72b58f-359a-4bf9-ac25-b3e3fcba320e",
+              "name": "url",
+              "value": "={{\n  $('[Directus] GetFiles').all()\n    .map(urlDoc =>\n`${$('Parse').first().json.global_vars.s3_url}/${$('Parse').first().json.global_vars.bucket}/${$json.data.filename_disk}`\n    )\n}}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {
+          "ignoreConversionErrors": true
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4960,
+        -2208
+      ],
+      "id": "527da0f3-233a-4b31-be94-2950f60c5be7",
+      "name": "Create URL File",
+      "executeOnce": true
+    }
+  ],
+  "connections": {
+    "NoOp.7": {
+      "main": [
+        [
+          {
+            "node": "Create URL Website URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize": {
+      "main": [
+        [
+          {
+            "node": "Description Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SplitChunks": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "wait.1": {
+      "main": [
+        [
+          {
+            "node": "Loop Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Files": {
+      "main": [
+        [
+          {
+            "node": "Set File Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Website": {
+      "main": [
+        [
+          {
+            "node": "URL Create Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Scraping": {
+      "main": [
+        [
+          {
+            "node": "Summarize",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Testa se é texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Questions": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Vectors & Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Questions": {
+      "main": [
+        [
+          {
+            "node": "Loop Vectors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Loop Info": {
+      "main": [
+        [
+          {
+            "node": "Split Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test File or URL": {
+      "main": [
+        [
+          {
+            "node": "File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "URL Create",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "URL reused",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Split URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create URL Website URL": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Loop Vectors": {
+      "main": [
+        [
+          {
+            "node": "wait.1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "[Directus] Add Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Loop Rules": {
+      "main": [
+        [
+          {
+            "node": "Loop Vectors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Directus] Add Description": {
+      "main": [
+        [
+          {
+            "node": "SplitChunks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Directus] Add Dimensions": {
+      "main": [
+        [
+          {
+            "node": "[Pinecone] Upsert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execution Data": {
+      "main": [
+        [
+          {
+            "node": "Parse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc Handler": {
+      "main": [
+        [
+          {
+            "node": "[Directus] Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split URLs": {
+      "main": [
+        [
+          {
+            "node": "Loop Scraping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Jina] Scrape": {
+      "main": [
+        [
+          {
+            "node": "Loop Scraping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[OpenAi] Get Embeddings": {
+      "main": [
+        [
+          {
+            "node": "[Directus] Add Dimensions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse": {
+      "main": [
+        [
+          {
+            "node": "Test File or URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Description Agent": {
+      "main": [
+        [
+          {
+            "node": "[Directus] Add Description",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Directus] Add Metadata": {
+      "main": [
+        [
+          {
+            "node": "[OpenAi] Get Embeddings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Directus] GetFiles": {
+      "main": [
+        [
+          {
+            "node": "Create URL File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Directus] Knowledge": {
+      "main": [
+        [
+          {
+            "node": "Execution Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Testa se é texto": {
+      "main": [
+        [
+          {
+            "node": "Text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "[Jina] Scrape",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text": {
+      "main": [
+        [
+          {
+            "node": "Loop Scraping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vectors & Questions": {
+      "main": [
+        [
+          {
+            "node": "Add Loop Info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing": {
+      "main": [
+        [
+          {
+            "node": "Loop Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Directus] Urls": {
+      "main": [
+        [
+          {
+            "node": "Update URL Website URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update URL Website URL": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Split Website Update": {
+      "main": [
+        [
+          {
+            "node": "URL Update Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "File": {
+      "main": [
+        [
+          {
+            "node": "Split Files",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Vazio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "URL Create": {
+      "main": [
+        [
+          {
+            "node": "Split Website",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Vazio1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "URL reused": {
+      "main": [
+        [
+          {
+            "node": "Split Website Update",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Vazio2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vazio": {
+      "main": [
+        [
+          {
+            "node": "No Operation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vazio1": {
+      "main": [
+        [
+          {
+            "node": "No Operation1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vazio2": {
+      "main": [
+        [
+          {
+            "node": "No Operation2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "No Operation2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "[Pinecone] Upsert": {
+      "main": [
+        [
+          {
+            "node": "Set Loop Rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini.1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Vectors & Questions",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Description Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set File Context": {
+      "main": [
+        [
+          {
+            "node": "[Directus] GetFiles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "URL Create Context": {
+      "main": [
+        [
+          {
+            "node": "NoOp.7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "URL Update Context": {
+      "main": [
+        [
+          {
+            "node": "[Directus] Urls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create URL File": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "staticData": {
+    "lastId": "ZXw6N3Q4VqAXLWbc"
+  },
+  "meta": null,
+  "pinData": {
+    "Doc Handler": [
+      {
+        "json": {
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "content-type": "application/json",
+            "user-agent": "axios/1.8.4",
+            "content-length": "863",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "host": "n8n_webhook:5678",
+            "connection": "close"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "event": "knowledge.items.create",
+            "payload": {
+              "pinecone_host_id": 3,
+              "name_id": 4,
+              "dimensions": 1536,
+              "embedding_model": "text-embedding-3-small"
+            },
+            "key": 15,
+            "collection": "knowledge",
+            "directus": {
+              "address": "http://directus:8055",
+              "token": "qhs40rbBCKPk-BuihHvVaDCIsGF_jRRb"
+            },
+            "global_vars": {
+              "s3_url": "https://test.s3.bitfy.ai",
+              "bucket": "directus",
+              "directus_service": "http://directus:8055",
+              "n8n_webhook_service": "http://n8n_webhook:5678/webhook",
+              "directus_token": "",
+              "openai_key": "",
+              "pinecone_key": "",
+              "jina_ai_token": ""
+            },
+            "origin": "automatic"
+          },
+          "webhookUrl": "https://test.webhook.bitfy.ai/webhook/vector/create",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "versionId": "45cc5bc8-a31f-42fd-bfa1-c8e658bffa89",
+  "triggerCount": 1,
+  "shared": [
+    {
+      "createdAt": "2025-07-07T13:11:03.316Z",
+      "updatedAt": "2025-07-07T13:11:03.316Z",
+      "role": "workflow:owner",
+      "workflowId": "ZXw6N3Q4VqAXLWbc",
+      "projectId": "PVQXLYvbpB5dnG9P"
+    }
+  ],
+  "tags": [
+    {
+      "createdAt": "2025-07-07T13:11:14.818Z",
+      "updatedAt": "2025-10-24T07:07:28.565Z",
+      "id": "Ftl8ZX7wPBlOnLq2",
+      "name": "v2.1-24/10/2025"
+    }
+  ]
+}

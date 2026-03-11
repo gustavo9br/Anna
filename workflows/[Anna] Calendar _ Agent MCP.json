@@ -1,0 +1,409 @@
+{
+  "createdAt": "2025-07-07T13:11:01.586Z",
+  "updatedAt": "2025-09-30T20:20:24.289Z",
+  "id": "dd8hKIZmvksixDMO",
+  "name": "[Anna] Calendar | Agent MCP",
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Config de credencial\nTela de consentimento\nCode (valido uma vez) \nCode é usado no **Request Refrensh Token With Code** para gerar um **refesh_token** que é guardado no nosso Directus e na mesma requisição é gerado o primeiro **access_token** que expira em 60 minutos\n\n## Uso da credencial\nPara chamar o Google precisamos de um access_token que é usado da seguinte forma em cada requisição:\n```json\n{\n  \"headers\": {\n    \"Authorization\": \"Bearer access_token\"\n  }\n}\n```\n## Fluxo de renovacao\nPara poder não ter que ficar manualmente gerando token usamos uma função (fluxo) middleware antes de ser chamado efetivamente o Calendar o nome desse fluxo é **[Calendar] Auth Handler**\n\nEle é chamado toda vez que iremos fazer uma requisição como \"meio de campo\" para efetivamente chamar o Google Calendar checando pra gente se o token ta expirado meu chapa.\n\n## Chamando o MCP\nChamamos o MCP com o token renovado pra nao da xabu.\n\n### Problema\nCredenciais nos nós oficiais do n8n não são variaveis, ou seja, teriamos que duplicar cada um dos fluxos para cada cliente, imagina o inferno?\n\n### Por que usamos HTTP ao contrario do nó do google calendar\nPor que podemos passar credenciais personalizadas via HTTP node\n\n\n",
+        "height": 1175,
+        "width": 1786
+      },
+      "id": "3fb385b3-7250-40b6-9c5e-ab9167dea2ce",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -208,
+        96
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "toolDescription": "Deleta os eventos do calendário, necessário id do evento, pode usar a ferramenta 'Search Events' para buscar eventos com uma query e obter o id do evento a ser excluído.",
+        "method": "DELETE",
+        "url": "=https://www.googleapis.com/calendar/v3/calendars/primary/events/{{ $fromAI('eventId','Id do evento a ser excluido do calendario, obtido usado a ferramenta Search events','string') }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "sendNotifications",
+              "value": "true"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $fromAI(\n  'access_token',\n  `Obtido usando a tool 'Get Access Token'`,\n  'string')\n}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        1008,
+        1024
+      ],
+      "id": "e4403f67-c99a-491c-97d4-e665adad0d92",
+      "name": "Delete Events",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "toolDescription": "Atualiza|reagenda os eventos do calendário, necessário id do evento, pode usar a ferramenta 'Search Events' para buscar eventos com uma query e obter o id do evento a ser atualizado.",
+        "method": "PUT",
+        "url": "=https://www.googleapis.com/calendar/v3/calendars/primary/events/{{ $fromAI('eventId','Id do evento a ser atualizado no calendario','string') }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "sendNotifications",
+              "value": "true"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $fromAI(\n  'access_token',\n  `Obtido usando a tool 'Get Access Token'`,\n  'string')\n}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"summary\": \"{{ $fromAI('summary', 'Summary do evento', 'string') }}\",\n  \"description\": \"{{ $fromAI('description', 'Descrição do evento', 'string') }}\", \n  \"start\": {\n    \"dateTime\": \"{{ $fromAI('start','Horario de inicio', 'string') }}\"\n  },\n  \"end\": {\n    \"dateTime\": \"{{ $fromAI('end', 'Horario de encerramento', 'string') }}\"\n  },\n\"organizer\": {\n    \"email\": \"{{ $fromAI('organizer', 'Email do organizador do evento', 'string') }}\"\n  },\n  \"attendees\": {{ $fromAI('attendees', 'Emails dos participantes do evento, retorne SOMENTE um array JSON no formato [{\"email\":\"@ex.com\"}]. Use [] se não houver e-mails.', 'string') }},\n  \"sendUpdates\": \"all\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        848,
+        1024
+      ],
+      "id": "b65ebd1b-6076-4f79-bbc4-3acb77a12202",
+      "name": "Update Event",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "path": "calendar"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 1,
+      "position": [
+        448,
+        784
+      ],
+      "id": "53cd139d-1643-4011-9bb1-635ec9fcaef5",
+      "name": "MCP Agenda",
+      "webhookId": "69372ee4-7dba-4767-b36f-a0fd8dd7fed2"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Request the calendars list",
+        "url": "https://www.googleapis.com/calendar/v3/users/me/calendarList",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $fromAI(\n  'access_token',\n  `Google calendar API Access Token`,\n  'string')\n}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        1408,
+        1056
+      ],
+      "id": "80ba73de-5221-4a98-98e5-32db08f3595a",
+      "name": "Calendar list",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "toolDescription": "Cria um evento no calendário.",
+        "method": "POST",
+        "url": "=https://www.googleapis.com/calendar/v3/calendars/primary/events",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "conferenceDataVersion",
+              "value": "1"
+            },
+            {
+              "name": "sendNotifications",
+              "value": "true"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $fromAI(\n  'access_token',\n  `Obtido usando a tool 'Get Access Token'`,\n  'string')\n}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"summary\": \"{{ $fromAI('summary', 'Summary do evento', 'string') }}\",\n  \"description\": \"{{ $fromAI('description', 'Descrição do evento', 'string') }}\", \n  \"start\": {\n    \"dateTime\": \"{{ $fromAI('start','Horario de inicio', 'string') }}\"\n  },\n  \"end\": {\n    \"dateTime\": \"{{ $fromAI('end', 'Horario de encerramento', 'string') }}\"\n  },\n\"organizer\": {\n    \"email\": \"{{ $fromAI('organizer', 'Email do organizador do evento', 'string') }}\"\n  },\n  \"attendees\": {{ $fromAI('attendees', 'Emails dos participantes do evento, retorne SOMENTE um array JSON no formato [{\"email\":\"@ex.com\"}]. Use [] se não houver e-mails.', 'string') }},\n  \"conferenceData\": {\n    \"createRequest\": {\n      \"requestId\": \"{{ $now.toISO() }}\", \n      \"conferenceSolutionKey\": {\n        \"type\": \"hangoutsMeet\"\n      }\n    }\n  },\n  \"sendUpdates\": \"all\"\n}",
+        "options": {
+          "response": {
+            "response": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        688,
+        1024
+      ],
+      "id": "4b3fd881-c6a9-47e0-9b6f-6eae33c8ceb6",
+      "name": "Create Events",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "toolDescription": "Lista os eventos disponíveis em uma janela de tempo. Usado para checagem de conflitos ou consulta retornando response.items[] aonde dentro de item ficam os eventos do Google Calendar, se vazio, horário está disponível.",
+        "url": "https://www.googleapis.com/calendar/v3/calendars/primary/events",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "={\n  \"singleEvents\": true,\n  \"orderBy\": \"startTime\",\n  \"timeMin\": \"{{ $fromAI(\n    'timeMin', \n    'Data inicio da pesquisa do google calendar', \n    'string'\n  )}}\",\n  \"timeMax\": \"{{ $fromAI(\n    'timeMax', \n    'Data limite da pesquisa do Google Calendar, minimo de 30 minutos a mais que o timeMin', \n    'string'\n  )}}\"\n}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $fromAI(\n  'access_token',\n  `Obtido usando a tool 'Get Access Token'`,\n  'string').trim()\n}}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        368,
+        1024
+      ],
+      "id": "3581a5b9-1035-4278-a1c9-7784222930ec",
+      "name": "List Events",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "calendars",
+          "mode": "list",
+          "cachedResultName": "calendars"
+        },
+        "where": {
+          "values": [
+            {
+              "column": "id",
+              "value": "={{ \n  $fromAI(\n    'calendarId', \n    'Id do calendário para obter access_token', \n    'string') }}"
+            }
+          ]
+        },
+        "options": {
+          "outputColumns": [
+            "access_token"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.postgresTool",
+      "typeVersion": 2.6,
+      "position": [
+        208,
+        1024
+      ],
+      "id": "71efb31e-f20d-4e58-a250-4023a89ffda0",
+      "name": "Get Access Token",
+      "credentials": {
+        "postgres": {
+          "id": "NBy5wREKuzOmy64N",
+          "name": "Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Faz uma busca dos eventos criados usando o parâmetro 'q' com uma chamada no Google Calendar.",
+        "url": "https://www.googleapis.com/calendar/v3/calendars/primary/events",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "={\n  \"singleEvents\": true,\n  \"q\": \"{{ $fromAI('q','Conteudo do parametro q usado na chamada http para buscar eventos no google calendar','string')}}\",\n  \"orderBy\": \"startTime\",\n  \"timeMin\": \"{{ $fromAI(\n    'timeMin', \n    'Data inicio da pesquisa do google calendar', \n    'string'\n  )}}\",\n  \"timeMax\": \"{{ $fromAI(\n    'timeMax', \n    'Data limite da pesquisa do Google Calendar, minimo de 30 minutos a mais que o timeMin', \n    'string'\n  )}}\"\n}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $fromAI(\n  'access_token',\n  `Obtido usando a tool 'Get Access Token'`,\n  'string').trim()\n}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        528,
+        1024
+      ],
+      "id": "142339c9-d1e1-4553-9cff-61a65aedc371",
+      "name": "Search Events",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "content": "## TODO\n- Parametrizar a janela de horarios padrao de eventos\n- Adicionar lista de calendarios no database\n- Adicionar logica de como selecionar o calendario certo no prompt do Calendar Agent\n- Ativar o node tool de List Calendars",
+        "width": 660,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        624
+      ],
+      "typeVersion": 1,
+      "id": "d7581c19-0ba3-4bb6-870a-bacbcc22c21a",
+      "name": "Sticky Note1"
+    }
+  ],
+  "connections": {
+    "Delete Events": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Agenda",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Event": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Agenda",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calendar list": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Create Events": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Agenda",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Events": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Agenda",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Access Token": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Agenda",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Events": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Agenda",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "staticData": {
+    "lastId": "dd8hKIZmvksixDMO"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "cf575f28-8c9d-428c-8ff1-91dc90e2ea67",
+  "triggerCount": 1,
+  "shared": [
+    {
+      "createdAt": "2025-07-07T13:11:01.586Z",
+      "updatedAt": "2025-07-07T13:11:01.586Z",
+      "role": "workflow:owner",
+      "workflowId": "dd8hKIZmvksixDMO",
+      "projectId": "PVQXLYvbpB5dnG9P"
+    }
+  ],
+  "tags": [
+    {
+      "createdAt": "2025-07-07T13:11:14.818Z",
+      "updatedAt": "2025-10-24T07:07:28.565Z",
+      "id": "Ftl8ZX7wPBlOnLq2",
+      "name": "v2.1-24/10/2025"
+    }
+  ]
+}

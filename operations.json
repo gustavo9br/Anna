@@ -1,0 +1,389 @@
+{
+  "data": [
+    {
+      "id": "05e2b9f3-283c-48a6-84f6-947ae39e1f22",
+      "name": "Notificacao",
+      "key": "notificacao",
+      "type": "notification",
+      "position_x": 61,
+      "position_y": 18,
+      "options": {
+        "permissions": "$trigger",
+        "subject": "Erro ao inserir documento nos vetores",
+        "collection": "knowledge",
+        "item": "{{ $trigger.key }}",
+        "message": "Erro ao inserir documento.",
+        "recipient": "{{ $accountability.user }}"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "cbba889d-945b-41ac-9be6-88fd14c2cdf5",
+      "date_created": "2025-07-07T13:10:51.390Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "06ec7972-79c8-4faa-8ba1-46e8029c17bb",
+      "name": "Notificacao",
+      "key": "notificacao_fvtgd",
+      "type": "notification",
+      "position_x": 61,
+      "position_y": 1,
+      "options": {
+        "permissions": "$trigger",
+        "subject": "Erro ao inserir documento nos vetores",
+        "collection": "knowledge",
+        "item": "{{ $trigger.key }}",
+        "message": "Sucesso ao inserir documento {{ get_knowledge.directus_files_id.filename_download }}.",
+        "recipient": "{{ $accountability.user }}"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "cbba889d-945b-41ac-9be6-88fd14c2cdf5",
+      "date_created": "2025-07-07T13:10:51.406Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "12006a82-d8b7-4207-a36c-e4ddb8a9bdc0",
+      "name": "variaveis",
+      "key": "variaveis",
+      "type": "item-read",
+      "position_x": 3,
+      "position_y": 18,
+      "options": {
+        "permissions": "$full",
+        "emitEvents": false,
+        "collection": "global_vars",
+        "key": [
+          "1"
+        ]
+      },
+      "resolve": "d2208c9d-0868-4043-a46c-6aed0d3447e1",
+      "reject": null,
+      "flow": "92586c66-24a6-41d5-8596-5660e40a3f7c",
+      "date_created": "2025-07-07T13:10:51.427Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "1966e8a4-5e9c-4b16-9d4c-bedb9c8ec4c1",
+      "name": "Notificacao Error",
+      "key": "notificacao_error",
+      "type": "notification",
+      "position_x": 131,
+      "position_y": 52,
+      "options": {
+        "permissions": "$trigger",
+        "subject": "Erro ao inserir documento nos vetores",
+        "message": "Erro ao inserir vetor."
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "062bcc02-6364-4435-a19c-5deaabb8c953",
+      "date_created": "2025-07-07T13:10:51.436Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "1b2ddb3e-3017-49a5-90b6-0853cca67fe8",
+      "name": "Verificação",
+      "key": "verificacao",
+      "type": "exec",
+      "position_x": 57,
+      "position_y": 22,
+      "options": {
+        "code": "module.exports = async function(data) {\n\tconst originType = data?.$trigger?.payload?.origin_type || data?.$trigger?.origin_type;\n\n\tconst compareOrigin = \"manual\";\n\n\t// Verifica se a origem é exatamente \"manual\"\n\tconst isManual = originType === compareOrigin;\n\n\t// Retorna corretamente com base na comparação\n\treturn { isManual };\n};"
+      },
+      "resolve": "6742e8e8-74a5-42cf-85f1-31b8b01704ee",
+      "reject": null,
+      "flow": "062bcc02-6364-4435-a19c-5deaabb8c953",
+      "date_created": "2025-07-07T13:10:51.517Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "3fa39e61-00af-4844-a1d2-145bc304d2f5",
+      "name": "Update Data",
+      "key": "item_update_7w31m",
+      "type": "item-update",
+      "position_x": 40,
+      "position_y": 1,
+      "options": {
+        "permissions": "$full",
+        "emitEvents": false,
+        "collection": "vectors",
+        "payload": "{{ $trigger.payload }}",
+        "key": "{{$trigger.keys }}"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "92586c66-24a6-41d5-8596-5660e40a3f7c",
+      "date_created": "2025-07-07T13:10:51.531Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "579519ae-8248-4550-ad87-0b4e0bc05c31",
+      "name": "body",
+      "key": "body",
+      "type": "exec",
+      "position_x": 24,
+      "position_y": 19,
+      "options": {
+        "code": "module.exports = async function(data) {\n\tconst trigger = data.$trigger;\n\t\n    const global_vars = data.globals\n    \n\tconst directus = {\n\t\taddress: data.globals.directus_service,\n\t\ttoken: data.globals.directus_token\n\t};\n\n\tconst body = {\n\t\t...trigger,\n\t\tdirectus,\n        global_vars,\n        origin: \"automatic\"\n\t};\n\n\treturn body;\n};\n"
+      },
+      "resolve": "5e4e08fe-c43f-4b7a-85e5-cc4fc6e5416b",
+      "reject": null,
+      "flow": "cbba889d-945b-41ac-9be6-88fd14c2cdf5",
+      "date_created": "2025-07-07T13:10:51.662Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "5e4e08fe-c43f-4b7a-85e5-cc4fc6e5416b",
+      "name": "n8n",
+      "key": "n8n",
+      "type": "request",
+      "position_x": 42,
+      "position_y": 1,
+      "options": {
+        "method": "POST",
+        "body": "{{ body }}",
+        "url": "{{ globals.n8n_webhook_service }}/vector/create",
+        "headers": null
+      },
+      "resolve": "06ec7972-79c8-4faa-8ba1-46e8029c17bb",
+      "reject": "05e2b9f3-283c-48a6-84f6-947ae39e1f22",
+      "flow": "cbba889d-945b-41ac-9be6-88fd14c2cdf5",
+      "date_created": "2025-07-07T13:10:51.715Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "6742e8e8-74a5-42cf-85f1-31b8b01704ee",
+      "name": "Origem é Manual?",
+      "key": "origem_e_manual",
+      "type": "condition",
+      "position_x": 75,
+      "position_y": 29,
+      "options": {
+        "filter": {
+          "verificacao": {
+            "isManual": {
+              "_eq": true
+            }
+          }
+        }
+      },
+      "resolve": "b445bf37-adc0-4190-b446-cd09f64fdd22",
+      "reject": "f42cf31d-3c96-44f1-82d0-ee9e5af420b9",
+      "flow": "062bcc02-6364-4435-a19c-5deaabb8c953",
+      "date_created": "2025-07-07T13:10:51.726Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "775b5166-877b-4dc6-a67a-fc16642a5ac3",
+      "name": "n8n",
+      "key": "n8n",
+      "type": "request",
+      "position_x": 113,
+      "position_y": 43,
+      "options": {
+        "method": "POST",
+        "body": "{{ body }}",
+        "url": "{{ get_global_vars[0].n8n_webhook_service }}/vector/create/manual",
+        "headers": [
+          {
+            "header": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "resolve": "c919f394-98f3-41c1-82b0-90df7f376832",
+      "reject": "1966e8a4-5e9c-4b16-9d4c-bedb9c8ec4c1",
+      "flow": "062bcc02-6364-4435-a19c-5deaabb8c953",
+      "date_created": "2025-07-07T13:10:51.812Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "888caa08-0c13-49e2-a92d-622c7e8472f7",
+      "name": "Get Global Vars",
+      "key": "get_global_vars",
+      "type": "item-read",
+      "position_x": 19,
+      "position_y": 8,
+      "options": {
+        "permissions": "$trigger",
+        "emitEvents": false,
+        "collection": "global_vars",
+        "query": null,
+        "key": []
+      },
+      "resolve": "b0685e16-2308-4c02-bcaa-bc0962feea1d",
+      "reject": null,
+      "flow": "062bcc02-6364-4435-a19c-5deaabb8c953",
+      "date_created": "2025-07-07T13:10:51.818Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "a6982934-c69a-4cc8-b6f6-16bc36eb1009",
+      "name": "Globals",
+      "key": "globals",
+      "type": "item-read",
+      "position_x": 3,
+      "position_y": 20,
+      "options": {
+        "permissions": "$full",
+        "emitEvents": false,
+        "collection": "global_vars",
+        "query": {
+          "fields": [
+            "s3_url",
+            "bucket",
+            "directus_service",
+            "n8n_webhook_service",
+            "directus_token",
+            "openai_key",
+            "pinecone_key",
+            "jina_ai_token"
+          ]
+        },
+        "key": [
+          "1"
+        ]
+      },
+      "resolve": "bc3c7b07-168e-4b37-ae7b-5df47c9d82ac",
+      "reject": null,
+      "flow": "cbba889d-945b-41ac-9be6-88fd14c2cdf5",
+      "date_created": "2025-07-07T13:10:51.836Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "b0685e16-2308-4c02-bcaa-bc0962feea1d",
+      "name": "Vector",
+      "key": "get_vector",
+      "type": "item-read",
+      "position_x": 39,
+      "position_y": 15,
+      "options": {
+        "permissions": "$trigger",
+        "emitEvents": false,
+        "collection": "vectors",
+        "query": {
+          "filter": {
+            "id": {
+              "_eq": "{{ $trigger.key }}"
+            }
+          }
+        }
+      },
+      "resolve": "1b2ddb3e-3017-49a5-90b6-0853cca67fe8",
+      "reject": null,
+      "flow": "062bcc02-6364-4435-a19c-5deaabb8c953",
+      "date_created": "2025-07-07T13:10:51.870Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "b445bf37-adc0-4190-b446-cd09f64fdd22",
+      "name": "body",
+      "key": "body",
+      "type": "exec",
+      "position_x": 94,
+      "position_y": 36,
+      "options": {
+        "code": "module.exports = async function(data) {\n  const trigger = data.$trigger;\n\n  const global_vars = data.get_global_vars?.[0];\n\n  if (!global_vars) {\n    throw new Error(\"⚠️ Variáveis globais não carregadas. Verifique o node Get Global Vars.\");\n  }\n\n  const directus = {\n    address: global_vars.directus_service,\n    token: global_vars.directus_token\n  };\n\n  const body = {\n    ...trigger,\n    directus,\n    global_vars,\n    origin: \"manual\"\n  };\n\n  return body;\n};"
+      },
+      "resolve": "775b5166-877b-4dc6-a67a-fc16642a5ac3",
+      "reject": null,
+      "flow": "062bcc02-6364-4435-a19c-5deaabb8c953",
+      "date_created": "2025-07-07T13:10:51.941Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "bc3c7b07-168e-4b37-ae7b-5df47c9d82ac",
+      "name": "Knowledge",
+      "key": "get_knowledge",
+      "type": "item-read",
+      "position_x": 22,
+      "position_y": 1,
+      "options": {
+        "permissions": "$trigger",
+        "emitEvents": false,
+        "collection": "knowledge",
+        "query": {
+          "fields": [
+            "*",
+            "files.directus_files_id.filename_download"
+          ]
+        },
+        "key": "{{ $trigger.key }}"
+      },
+      "resolve": "579519ae-8248-4550-ad87-0b4e0bc05c31",
+      "reject": null,
+      "flow": "cbba889d-945b-41ac-9be6-88fd14c2cdf5",
+      "date_created": "2025-07-07T13:10:51.936Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "c919f394-98f3-41c1-82b0-90df7f376832",
+      "name": "Notificacao",
+      "key": "notificacao",
+      "type": "notification",
+      "position_x": 131,
+      "position_y": 37,
+      "options": {
+        "permissions": "$trigger",
+        "subject": "Sucesso ao inserir documento nos vetores",
+        "message": "Sucesso ao inserir vetor."
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "062bcc02-6364-4435-a19c-5deaabb8c953",
+      "date_created": "2025-07-07T13:10:51.954Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "d2208c9d-0868-4043-a46c-6aed0d3447e1",
+      "name": "[Anna] Vector | Update",
+      "key": "anna_vector_update",
+      "type": "request",
+      "position_x": 21,
+      "position_y": 1,
+      "options": {
+        "method": "POST",
+        "url": "{{ variaveis.n8n_webhook_service }}/vector/update",
+        "body": "{\n  \"payload\": {{ $trigger.payload }},\n  \"keys\": {{ $trigger.keys }},\n  \"collection\": \"{{ $trigger.collection }}\",\n  \"services\": [\n    {\n      \"service\": \"Directus\",\n      \"address\": \"{{ variaveis.directus_service }}\",\n      \"token\": \"{{ variaveis.directus_token }}\"\n    },\n    {\n      \"service\": \"OpenAI\",\n      \"address\": \"https://api.openai.com/v1\",\n      \"token\": \"{{ variaveis.openai_key }}\"\n    },\n    {\n      \"service\": \"Pinecone\",\n      \"address\": \"https://controller.us-east1-gcp.pinecone.io\", \n      \"token\": \"{{ variaveis.pinecone_key }}\"\n    }\n  ]\n}"
+      },
+      "resolve": "3fa39e61-00af-4844-a1d2-145bc304d2f5",
+      "reject": "f8faeeb8-8bbf-4c7c-a76f-18f3bc31fcb6",
+      "flow": "92586c66-24a6-41d5-8596-5660e40a3f7c",
+      "date_created": "2025-07-07T13:10:51.958Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "f42cf31d-3c96-44f1-82d0-ee9e5af420b9",
+      "name": "Suspender",
+      "key": "sleep_0e006",
+      "type": "exec",
+      "position_x": 94,
+      "position_y": 51,
+      "options": {
+        "code": "throw new Error('Parado: origem não é manual');"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "062bcc02-6364-4435-a19c-5deaabb8c953",
+      "date_created": "2025-07-07T13:10:51.962Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    },
+    {
+      "id": "f8faeeb8-8bbf-4c7c-a76f-18f3bc31fcb6",
+      "name": "Run Script",
+      "key": "exec_k2urc",
+      "type": "exec",
+      "position_x": 40,
+      "position_y": 16,
+      "options": {
+        "code": "module.exports = async function(dados) {\n  // 1) Identifica a operação (chave dinâmica em dados)\n  const chavesReservadas = new Set(['$trigger', '$last', '$accountability', '$env', 'variaveis']);\n  const operationName = Object\n    .keys(dados)\n    .find(nome => !chavesReservadas.has(nome));\n\n  // 2) Converte operationName de snake_case para título legível\n  const nomeFluxo = operationName\n    ? operationName\n        .split('_')\n        .map(palavra => palavra.charAt(0).toUpperCase() + palavra.slice(1))\n        .join(' ')\n    : 'Fluxo Desconhecido';\n\n  // 3) Extrai status, texto e payload da operação\n  const statusHttp      = dados[operationName].status;\n  const textoStatusHttp = dados[operationName].statusText;\n  const dadosPayload    = dados[operationName].data || {};\n\n  // 4) Extrai mensagem de erro\n  const mensagemErro = dadosPayload.message || dadosPayload.error || 'Erro misterioso 😵‍💫';\n\n  // 5) Monta URL do endpoint usando variável global\n  const urlServico = dados.variaveis.n8n_service_url;\n  const endpoint   = `${urlServico}/vector/update`;\n\n  // 6) Função para detalhe de erro por código HTTP\n  function obterDetalhe(codigo) {\n    switch (codigo) {\n      case 401:\n        return `🚫 Passe livre negado – ${mensagemErro}. Verifique o token e a URL ${endpoint}.`;\n      case 404:\n        return `🔍 Cadê você? Webhook POST /vector/update não registrado. Verifique se o fluxo ${nomeFluxo} está ATIVADO e se ${endpoint} está correto.`;\n      default:\n        return `❌ Erro ${codigo} – ${textoStatusHttp} – ${mensagemErro}. Faça debug no payload ou consulte a documentação.`;\n    }\n  }\n\n  // 7) Lança erro formatado se status >= 400\n  if (statusHttp >= 400) {\n    const detalhe = obterDetalhe(statusHttp);\n    throw new Error(`${statusHttp}: ${nomeFluxo}. ${detalhe}`);\n  }\n\n  // 8) Retorna sucesso caso não haja erro\n  return {}; // Tudo certo 🎉\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "92586c66-24a6-41d5-8596-5660e40a3f7c",
+      "date_created": "2025-07-07T13:10:51.984Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e"
+    }
+  ]
+}

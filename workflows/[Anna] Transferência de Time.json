@@ -1,0 +1,609 @@
+{
+  "createdAt": "2025-07-29T20:44:56.342Z",
+  "updatedAt": "2025-10-24T17:28:16.038Z",
+  "id": "VZjCyGsUVSqKX5qE",
+  "name": "[Anna] Transferência de Time",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "url": "={{ $('Transferência de Time').item.json.chatwoot_service }}/api/v1/accounts/{{ $('Transferência de Time').item.json.account_id }}/teams",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api_access_token",
+              "value": "={{ $('Busca Access Token').item.json.user_token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1152,
+        368
+      ],
+      "id": "a81a5604-bfc0-4bea-8bc1-6ad8a61b7280",
+      "name": "ObtemTimes",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "notesInFlow": true,
+      "notes": "Lista os times do Chatwoot"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "times",
+        "include": "specifiedFields",
+        "fieldsToInclude": "id, name, description",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        368
+      ],
+      "id": "0c28596c-b8da-4d1c-a03c-8370edca7fd0",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-nano",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-nano"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1536,
+        656
+      ],
+      "id": "5b58a6cf-dbdb-4f44-8c88-da83b8897d7e",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "F37m2JAfb2JPyfbZ",
+          "name": "OpenAi - Sy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "prompt": "Instructions:\n--------------\n{instructions}\n--------------\nCompletion:\n--------------\n{completion}\n--------------\n\nAbove, the Completion did not satisfy the constraints given in the Instructions.\nError:\n--------------\n{error}\n--------------\n\nPlease try again. Please only respond with an answer that satisfies the constraints laid out in the Instructions:"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserAutofixing",
+      "typeVersion": 1,
+      "position": [
+        1696,
+        640
+      ],
+      "id": "3a73e443-32ee-4f26-b2b2-d2d69bbc3978",
+      "name": "Auto-fixing Output Parser"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-nano",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-nano"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1696,
+        816
+      ],
+      "id": "5858804c-2603-4314-923a-541b560f2821",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "F37m2JAfb2JPyfbZ",
+          "name": "OpenAi - Sy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"id\": \"Id do time selecionado\",\n\t\"nome\": \"Nome do time selecionado\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        1872,
+        816
+      ],
+      "id": "c4c73bb1-90ab-4dd0-86f2-e57b511fa635",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "dataToSave": {
+          "values": [
+            {
+              "key": "time",
+              "value": "={{ $('Altera Time').item.json.name }}"
+            },
+            {
+              "key": "contact_id",
+              "value": "={{ $('Transferência de Time').item.json.contact_id }}"
+            },
+            {
+              "key": "conversation_id",
+              "value": "={{ $('Transferência de Time').item.json.conversation_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executionData",
+      "typeVersion": 1,
+      "position": [
+        2240,
+        368
+      ],
+      "id": "456a57a2-a285-401a-b9d6-3d454877a417",
+      "name": "Execution Data"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Transferência de Time').item.json.chatwoot_service }}/api/v1/accounts/{{ $('Transferência de Time').item.json.account_id }}/conversations/{{ $('Transferência de Time').item.json.conversation_id }}/toggle_status",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api_access_token",
+              "value": "={{ $('Busca Access Token').item.json.user_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "status",
+              "value": "open"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2048,
+        368
+      ],
+      "id": "4039b638-1864-455f-b3d1-eb4dd40c2286",
+      "name": "Abrir conversa",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "notesInFlow": true,
+      "notes": "Lista os times do Chatwoot"
+    },
+    {
+      "parameters": {
+        "inputSource": "jsonExample",
+        "jsonExample": "{\n \"chatwoot_service\": \"http://chatwoot:3000\",\n \"bot_token\": \"WspnHbHHp3o9HNbKSamfo3Jd\",\n \"directus_service\": \"http://directus:8055\",\n \"directus_token\": \"qhs40rbBCKPk-BuihHvVaDCIsGF_jRRb\",\n \"account_id\": 1,\n \"contact_id\": 1,\n \"conversation_id\": 1,\n \"content\": \"Oi\",\n \"assignee\": 1,\n \"team\": 1\n}"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        176,
+        368
+      ],
+      "id": "b157bc35-1fe8-4a1e-9b87-76fa6a803d75",
+      "name": "Transferência de Time"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "ai_agents",
+          "mode": "list",
+          "cachedResultName": "ai_agents"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        368,
+        368
+      ],
+      "id": "8f6c5975-65d7-470c-b442-566e9c10116c",
+      "name": "Busca Access Token",
+      "credentials": {
+        "postgres": {
+          "id": "NBy5wREKuzOmy64N",
+          "name": "Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "conversations",
+          "mode": "list",
+          "cachedResultName": "conversations"
+        },
+        "limit": 1,
+        "where": {
+          "values": [
+            {
+              "column": "user_id",
+              "value": "={{ $('Transferência de Time').item.json.conversation_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        576,
+        368
+      ],
+      "id": "44a23ee1-f68c-4397-908d-2527f5cdb42f",
+      "name": "Busca id da conversa (sessão)",
+      "credentials": {
+        "postgres": {
+          "id": "NBy5wREKuzOmy64N",
+          "name": "Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2924bc2b-b3bf-45c6-aaa8-92bce168d8c3",
+              "name": "historico de conversa",
+              "value": "={{ $json.data.map(dados => dados.message.content) }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        368
+      ],
+      "id": "ac594821-2f01-4cec-ae58-c35e606ef551",
+      "name": "Historico"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Transferência de Time').item.json.directus_service }}/items/core_chat_histories",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "filter[session_id][_eq]",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "name": "fields",
+              "value": "message, date_created"
+            },
+            {
+              "name": "sort",
+              "value": "-date_created"
+            },
+            {
+              "name": "limit",
+              "value": "12"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Transferência de Time').item.json.directus_token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        768,
+        368
+      ],
+      "id": "6fd3a954-b4c6-459c-8241-7abfc6fc9086",
+      "name": "Puxa histórico da ultima conversa",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Use esse historico de conversas para alterar o departamento:\n\n{{ $('Historico').item.json[\"historico de conversa\"] }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=Selecione o departamento que corresponda ao histórico de mensagens.\n\nLista de departamentos:\n{{ $('Aggregate').first().json.times.toJsonString() }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1536,
+        368
+      ],
+      "id": "0cc256a1-5588-49ed-b8c2-e49a44154272",
+      "name": "Direcionador de Time"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Transferência de Time').item.json.chatwoot_service }}/api/v1/accounts/{{ $('Transferência de Time').item.json.account_id }}/conversations/{{ $('Transferência de Time').item.json.conversation_id }}/assignments",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api_access_token",
+              "value": "={{ $('Busca Access Token').item.json.user_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "team_id",
+              "value": "={{ $json.output.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1856,
+        368
+      ],
+      "id": "968c011c-6f91-4725-ae2e-3b38268ee65a",
+      "name": "Altera Time",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "notesInFlow": true,
+      "notes": "Lista os times do Chatwoot"
+    },
+    {
+      "parameters": {
+        "content": "# Transferência Automática de Time\nRealiza transferência inteligente de conversas entre times do Chatwoot utilizando análise de IA. O sistema busca o histórico de mensagens, lista os times disponíveis, analisa com GPT-4 e transfere automaticamente para o departamento mais adequado.\n\n## Responsabilidades\n* Receber dados da conversa (conversation_id, account_id, contact_id)\n* Buscar token de autenticação no banco de dados (PostgreSQL)\n* Recuperar ID da sessão de conversa\n* Obter histórico das últimas 12 mensagens via Directus\n* Processar e estruturar histórico de mensagens\n* Listar todos os times disponíveis no Chatwoot\n* Agregar dados dos times (id, name, description)\n* Analisar histórico com IA (OpenAI GPT-4.1-nano)\n* Selecionar time mais adequado usando output parser estruturado\n* Transferir conversa para o time selecionado\n* Reabrir conversa (status: open)\n* Registrar dados da execução para auditoria\n\n## Documentação\n- **Vault**: [Transferência de Time](https://docs.bitfy.ai/doc/transferenica-de-time-Uff5VGtPYX/edit)\n\n---\n\n",
+        "height": 1168,
+        "width": 2424
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        48,
+        -192
+      ],
+      "typeVersion": 1,
+      "id": "eaf0a2e4-cd0f-47b6-b4a4-7f7bb519aaaf",
+      "name": "Sticky Note - Transferência Automática de Time"
+    }
+  ],
+  "connections": {
+    "ObtemTimes": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Direcionador de Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Direcionador de Time",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto-fixing Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Direcionador de Time",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Auto-fixing Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Auto-fixing Output Parser",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execution Data": {
+      "main": [
+        []
+      ]
+    },
+    "Transferência de Time": {
+      "main": [
+        [
+          {
+            "node": "Busca Access Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Busca Access Token": {
+      "main": [
+        [
+          {
+            "node": "Busca id da conversa (sessão)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Busca id da conversa (sessão)": {
+      "main": [
+        [
+          {
+            "node": "Puxa histórico da ultima conversa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Abrir conversa": {
+      "main": [
+        [
+          {
+            "node": "Execution Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Historico": {
+      "main": [
+        [
+          {
+            "node": "ObtemTimes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Puxa histórico da ultima conversa": {
+      "main": [
+        [
+          {
+            "node": "Historico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Direcionador de Time": {
+      "main": [
+        [
+          {
+            "node": "Altera Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Altera Time": {
+      "main": [
+        [
+          {
+            "node": "Abrir conversa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "staticData": {
+    "lastId": "VZjCyGsUVSqKX5qE"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "636c6836-4e63-48c8-892b-bb6217ce3e2d",
+  "triggerCount": 0,
+  "shared": [
+    {
+      "createdAt": "2025-07-29T20:44:56.342Z",
+      "updatedAt": "2025-07-29T20:44:56.342Z",
+      "role": "workflow:owner",
+      "workflowId": "VZjCyGsUVSqKX5qE",
+      "projectId": "PVQXLYvbpB5dnG9P"
+    }
+  ],
+  "tags": [
+    {
+      "createdAt": "2025-07-07T13:11:14.818Z",
+      "updatedAt": "2025-10-24T07:07:28.565Z",
+      "id": "Ftl8ZX7wPBlOnLq2",
+      "name": "v2.1-24/10/2025"
+    }
+  ]
+}

@@ -1,0 +1,3173 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "",
+        "height": 580,
+        "width": 220,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -6816,
+        480
+      ],
+      "id": "cbb04e66-8ada-4ca6-8736-329265b6c225",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -6768,
+        880
+      ],
+      "id": "c92de6d6-ce4b-4ab8-b885-ec9739de5161",
+      "name": "Test Workflow"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 680,
+        "width": 6540,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -6560,
+        512
+      ],
+      "typeVersion": 1,
+      "id": "031659c0-76e3-4fc7-a43d-b5a5e6a3b014",
+      "name": "Sticky Note18",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "#### Selecionar versao\nPadrao Latest mas pode ser sobre escrito se custom nao estiver vazio",
+        "height": 580,
+        "width": 180,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -5504,
+        480
+      ],
+      "id": "dd34b770-3194-4279-a184-224b303cebec",
+      "name": "Sticky Note25",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4008af69-6560-4ff5-974c-d4abcfd6dc7b",
+              "name": "overwriting_mode",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "5c772f67-7fc0-4f61-87d9-19fd4f43aa28",
+              "name": "github_token",
+              "value": "={{ $('Variables').item.json.constants.TOKEN_GITHUB }}",
+              "type": "string"
+            },
+            {
+              "id": "cf018164-d597-4a00-8eb7-011fc0aa5696",
+              "name": "n8n_address",
+              "value": "http://n8n_editor:5678",
+              "type": "string"
+            },
+            {
+              "id": "a68ea997-cf92-450c-98cf-92bf7602d989",
+              "name": "n8n_api_key",
+              "value": "={{ $('Variables').item.json.constants.TOKEN_N8N }}",
+              "type": "string"
+            },
+            {
+              "id": "325f1e68-693f-4dcc-b22d-36c00b1d1c58",
+              "name": "directus_address",
+              "value": "http://directus:8055",
+              "type": "string"
+            },
+            {
+              "id": "b02bdac4-06cf-46d9-b31d-e90262a2cd07",
+              "name": "directus_token",
+              "value": "={{ $('Variables').item.json.constants.TOKEN_DIRECTUS }}",
+              "type": "string"
+            },
+            {
+              "id": "603b4e81-ea74-49df-a921-c413637b51ce",
+              "name": "n8n_version",
+              "value": "1.102.0",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -6064,
+        880
+      ],
+      "id": "69bd9757-339e-4e17-b2a6-6a0218de4ea9",
+      "name": "Configs",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ecd4ae02-f9d7-43ef-96c6-33d38f342653",
+              "leftValue": "={{ $('Configs').item.json.overwriting_mode }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        528
+      ],
+      "id": "1bba4bc0-926c-4370-bb2a-2234694b5938",
+      "name": "Overwrite",
+      "notesInFlow": true,
+      "executeOnce": true,
+      "notes": "Sobrescreve fluxos se existirem"
+    },
+    {
+      "parameters": {
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "={{ $('Path').item.json.loopInfo.property }}",
+              "field2": "={{ $('Path').item.json.loopInfo.property }}"
+            }
+          ]
+        },
+        "resolve": "preferInput2",
+        "fuzzyCompare": true,
+        "options": {
+          "skipFields": "staticData.newId, data[]",
+          "multipleMatches": "first"
+        }
+      },
+      "type": "n8n-nodes-base.compareDatasets",
+      "typeVersion": 2.3,
+      "position": [
+        -224,
+        704
+      ],
+      "id": "b9ddf892-7c98-4803-bf9e-685bbbc4d024",
+      "name": "Compara id e updateAt2"
+    },
+    {
+      "parameters": {
+        "url": "https://api.github.com/repos/Bitfy-AI/Circulo-Secreto/releases",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github.v3+json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.github_token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -5664,
+        784
+      ],
+      "id": "f2dc2152-d1ed-4d01-a652-22a794b0b0af",
+      "name": "Git Releases",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $('Configs').first().json.n8n_address }}/api/v1/workflows/{{ $json.id }}/tags",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-API-KEY",
+              "value": "={{ $('Configs').first().json.n8n_api_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "=[\n  {\n    \"id\": \"{{ $json.tagId }}\"\n  }\n]",
+        "options": {
+          "batching": {
+            "batch": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        848,
+        1680
+      ],
+      "id": "89f9cbba-8ec4-4629-b9be-ffa3d23007fa",
+      "name": "Edit Workflow Tags",
+      "executeOnce": false,
+      "retryOnFail": true,
+      "maxTries": 5,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $('Configs').first().json.n8n_address }}/api/v1/workflows/{{ $('Copy Requests do n8n').item.json.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-API-KEY",
+              "value": "={{ $('Configs').first().json.n8n_api_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ \n  JSON.stringify({\n    name: $('Copy Requests do n8n').item.json.name,\n    nodes: $('Copy Requests do n8n').item.json.nodes,\n    connections: $('Copy Requests do n8n').item.json.connections,\n    settings: $('Copy Requests do n8n').item.json.settings,\n    staticData: {\n      ...$('Copy Requests do n8n').item.json.staticData,\n      newId: $('Copy Requests do n8n').item.json.id\n    }\n  },0 ,2)\n}}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 5000
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        1680
+      ],
+      "id": "1046f66e-edc5-4864-8542-d1df75d269d4",
+      "name": "Set New ID on Static Data",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.download_url }}",
+        "options": {
+          "batching": {
+            "batch": {}
+          },
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -624,
+        848
+      ],
+      "id": "caa6a0f2-be6d-4dae-ac94-af9b18cbae7d",
+      "name": "Download File",
+      "executeOnce": false,
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "jsCode": "// Define a ordem de prioridade desejada\nconst priorityOrder = [ 'schema.json', 'flows.json', 'operations.json'];\n\n// Ordena os itens com base na ordem de prioridade e depois alfabeticamente\nconst items = $input.all().sort((a, b) => {\n  const aIndex = priorityOrder.indexOf(a.json.path);\n  const bIndex = priorityOrder.indexOf(b.json.path);\n  \n  // Se ambos os itens estiverem na lista de prioridade, ordena pelo índice definido\n  if (aIndex !== -1 && bIndex !== -1) {\n    return aIndex - bIndex;\n  }\n  // Se apenas um estiver na lista, ele vem primeiro\n  if (aIndex !== -1) return -1;\n  if (bIndex !== -1) return 1;\n  \n  // Caso contrário, ordena alfabeticamente\n  return a.json.path.localeCompare(b.json.path);\n});\n\nconst urls = {\n  directus: $('Configs').first().json.directus_address,\n  n8n: $('Configs').first().json.n8n_address\n};\n\nconst token = {\n  directus: 'Bearer ' + $('Configs').first().json.directus_token,\n  n8n: $('Configs').first().json.n8n_api_key\n};\n\nif (!token.directus) {\n  throw new Error('Token: Preencha o token do Directus nó \"Configs\" para iniciar o fluxo seu ponta de corda');\n} else if (!token.n8n) {\n  throw new Error('Token: Preencha o token do n8n nó \"Configs\" para iniciar o fluxo seu desatento');  \n}\n\n/**\n * Cria as variáveis para o loop funcionar corretamente\n */\nfor (const item of items) {\n  item.json.loopInfo = item.json.loopInfo || {};\n\n  if (item.json.path.startsWith('workflows')) {\n    item.json.loopInfo.type = 'n8n';\n    item.json.loopInfo.endpoint = urls.n8n + '/api/v1/workflows';\n    item.json.loopInfo.token = token.n8n;\n    item.json.loopInfo.property = \"staticData.lastId\";\n    item.json.loopInfo.header = \"X-N8N-API-KEY\";\n  } else {\n    switch (item.json.path) {\n      case 'flows.json':\n        item.json.loopInfo.type = 'directus';\n        item.json.loopInfo.endpoint = urls.directus + '/flows';\n        item.json.loopInfo.token = token.directus;\n        item.json.loopInfo.property = 'data[0].id';\n        item.json.loopInfo.header = \"Authorization\";\n        break;\n      case 'operations.json':\n        item.json.loopInfo.type = 'directus';\n        item.json.loopInfo.endpoint = urls.directus + '/operations';\n        item.json.loopInfo.token = token.directus;\n        item.json.loopInfo.property = 'data[0].id';\n        item.json.loopInfo.header = \"Authorization\";\n        break;\n      case 'schema.json':\n        item.json.loopInfo.type = 'directus';\n        item.json.loopInfo.endpoint = urls.directus + '/schema/snapshot';\n        item.json.loopInfo.token = token.directus;\n        item.json.loopInfo.property = 'vendor';\n        item.json.loopInfo.header = \"Authorization\";\n        break;\n    }\n  }\n}\n\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1824,
+        784
+      ],
+      "id": "eec3086c-8879-4fa6-9405-3ad08b292430",
+      "name": "Categorize"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Path').item.json.loopInfo.endpoint }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "={{ $('Path').item.json.loopInfo.header }}",
+              "value": "={{ $('Path').item.json.loopInfo.token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -848,
+        608
+      ],
+      "id": "d5cb8eac-1c03-45c2-8e2b-346539915cee",
+      "name": "Call Services",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ {\n  ...$('Path').item.json.loopInfo,\n  action: create\n} }}",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        112,
+        1088
+      ],
+      "id": "09f9d039-25c8-4d13-9674-3859de55a4c7",
+      "name": "Criar"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ {\n  ...$('Path').item.json.loopInfo,\n  action: update\n} }}",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        528
+      ],
+      "id": "50185a13-646f-4787-8a49-e0ff67901f61",
+      "name": "Update"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $('Path').item.json.loopInfo }}",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        144
+      ],
+      "id": "8635b808-4542-4b2f-9ca3-4cd635d95720",
+      "name": "Delete"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "302897b0-f8bb-4320-85bc-954d16739397",
+                    "leftValue": "a",
+                    "rightValue": "a",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "seus fluxos"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "3fd0f2f6-91b6-4558-885f-4f0b9668b9b1",
+                    "leftValue": "b",
+                    "rightValue": "b",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "github fluxos"
+            }
+          ]
+        },
+        "options": {
+          "allMatchingOutputs": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -1056,
+        720
+      ],
+      "id": "76ea0b55-07bb-43d7-9ea6-66336af2a64f",
+      "name": "Switch4"
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "={{ $('Configs').item.json.n8n_address }}/api/v1/workflows/{{ $json.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-API-KEY",
+              "value": "={{ $('Configs').item.json.n8n_api_key }}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2896,
+        944
+      ],
+      "id": "a70bfc4a-307b-4c75-b124-e0ae7ee2d771",
+      "name": "Delete Workflow",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Configs').first().json.n8n_address }}/api/v1/tags",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-API-KEY",
+              "value": "={{ $('Configs').first().json.n8n_api_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $('Set Version').item.json.custom || $('Set Version').item.json.lastest }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        224,
+        1744
+      ],
+      "id": "35c919ff-eb4c-4fa5-873d-f48566e76dda",
+      "name": "Create Tags",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 5,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3049fd87-54a7-4aec-91f1-8c59f18cd98f",
+              "leftValue": "={{ $('Set Version').first().json.custom || $('Set Version').first().json.lastest }}",
+              "rightValue": "={{ $json.name }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -176,
+        1680
+      ],
+      "id": "2d2fe08b-7d1b-4bf1-ad7c-487eee002095",
+      "name": "Filter Tags",
+      "alwaysOutputData": true,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        1680
+      ],
+      "id": "bb859ac4-f077-4930-95c0-0f5dc0f05040",
+      "name": "Split Tags",
+      "alwaysOutputData": true,
+      "executeOnce": false,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "87b293fe-523d-43f5-bdf7-750a07a52979",
+              "leftValue": "={{ $json.name == ($('Set Version').first().json.custom || $('Set Version').first().json.lastest) }}",
+              "rightValue": "=",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        32,
+        1680
+      ],
+      "id": "2e79aa50-ba45-47df-867d-3317f9216d1a",
+      "name": "Tag Exists",
+      "executeOnce": false,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Configs').first().json.n8n_address }}/api/v1/tags ",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-API-KEY",
+              "value": "={{ $('Configs').first().json.n8n_api_key }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -576,
+        1680
+      ],
+      "id": "cab7f47d-75a7-4a9c-a32a-0535095218b5",
+      "name": "Tags Workflow",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 5,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Configs').item.json.n8n_address }}/api/v1/workflows",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "excludePinnedData",
+              "value": "true"
+            },
+            {
+              "name": "tags",
+              "value": "={{ $json.custom || $json.lastest }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-API-KEY",
+              "value": "={{ $('Configs').item.json.n8n_api_key }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -3504,
+        944
+      ],
+      "id": "e1d770fc-2836-4aef-8887-b3c734ea6446",
+      "name": "[n8n] Workflows With Tag",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -3296,
+        944
+      ],
+      "id": "da74cfdf-7b50-4257-8f9b-b9ce14a22212",
+      "name": "Split Workflows",
+      "executeOnce": false,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "content": "### Deleta fluxos antigos\nCuidado meu chapa",
+        "height": 580,
+        "width": 180,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3776,
+        480
+      ],
+      "id": "5940c5bf-6b05-4a1f-939b-b2f42c755a2a",
+      "name": "Sticky Note26"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 680,
+        "width": 260,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -6848,
+        512
+      ],
+      "typeVersion": 1,
+      "id": "619c1f72-23fa-4f91-b222-f88f9772d9d6",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Categorize').item.json.loopInfo.endpoint }}",
+                    "rightValue": "schema",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "9904ccee-c5a9-42a9-b7e6-495aa78e00ef"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "schema"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        512,
+        400
+      ],
+      "id": "b28e76c7-e742-4b10-ad5d-e4fca71f5efe",
+      "name": "Switch5"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3049fd87-54a7-4aec-91f1-8c59f18cd98f",
+              "leftValue": "={{ $json.tags?.map(item => item.name) }}",
+              "rightValue": "={{ $('Set Version').item.json.custom || $('Set Version').item.json.lastest }}",
+              "operator": {
+                "type": "array",
+                "operation": "contains",
+                "rightType": "any"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -3104,
+        944
+      ],
+      "id": "d6e4f6c7-d945-476c-81d8-392d12620b68",
+      "name": "Filter by [Anna]"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "50e36967-3c87-4bd3-90a7-ca89b2287b43",
+              "name": "lastest",
+              "value": "={{ $input.all().map(item => item.json.tag_name)[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "5eb12483-a74f-4e75-b7b1-a456da03f4d4",
+              "name": "custom",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -5456,
+        784
+      ],
+      "id": "c2779192-159e-4a48-a002-aef0eadc8d48",
+      "name": "Set Version",
+      "executeOnce": true,
+      "notesInFlow": true,
+      "notes": "Preencha custom para inserir sua versao"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.github.com/repos/Bitfy-AI/Circulo-Secreto/releases/tags/{{ $('Set Version').item.json.custom || $('Set Version').item.json.lastest }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github.v3+json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Configs').item.json.github_token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2448,
+        784
+      ],
+      "id": "9df88a8c-2f9b-4d81-8220-33ec367a390b",
+      "name": "[Github] Get Release",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "url": "https://api.github.com/repos/Bitfy-AI/Circulo-Secreto/contents/",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "ref",
+              "value": "={{ $('Set Version').item.json.custom || $('Set Version').item.json.lastest }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github.v3+json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Configs').item.json.github_token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2224,
+        784
+      ],
+      "id": "95ff29a4-1736-40ea-9cd9-f6f277bb68e8",
+      "name": "[Github] Get Files",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ \n  {\n    ...$json.data\n  }\n}}",
+        "includeOtherFields": "={{ $json.data[0].nodes ? false : true  }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -624,
+        608
+      ],
+      "id": "14f251bf-1f9f-44b5-9494-7682a81f08fb",
+      "name": "Extract n8n flows from $json.data"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.github.com/repos/Bitfy-AI/Circulo-Secreto/contents/{{ $json.path }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "ref",
+              "value": "={{ $('Set Version').item.json.custom || $('Set Version').item.json.lastest }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github.v3+json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Configs').first().json.github_token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -848,
+        848
+      ],
+      "id": "e7d04b34-d3ac-472d-980d-9744b3b8eab8",
+      "name": "[Github] /workflows",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5acea9dd-0a3f-4eb8-9d9b-25cf79b4f1ed",
+              "name": "rabbitHost",
+              "value": "http://rabbitmq:15672",
+              "type": "string"
+            },
+            {
+              "id": "4c43276c-4531-47c9-bff6-5f5ccb924f2c",
+              "name": "user",
+              "value": "={{ $('Variables').item.json.constants.RABBIT_USER }}",
+              "type": "string"
+            },
+            {
+              "id": "09af6950-ba56-4618-90d0-116bd129b6d7",
+              "name": "password",
+              "value": "={{ $('Variables').item.json.constants.RABBIT_PASSWORD }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4672,
+        784
+      ],
+      "id": "8062c65d-7112-4fef-b852-0c99f47e6897",
+      "name": "Rabbit Vars",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const user = $input.first().json.user\nconst password = $input.first().json.password\nif (!password) {\n  throw new Error ('Var Error: Preencha a senha do rabbit no nó \"Rabbit Vars\" ou desconecte a criação de filas para iniciar o fluxo seu cabeçudo')\n}\n\nreturn [\n  {\n    json: {\n      auth: 'Basic ' + Buffer.from(`${user}:${password}`).toString('base64')\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -4464,
+        784
+      ],
+      "id": "40cde6a2-43d6-400a-a5f0-f804a503beaf",
+      "name": "Auth Generate",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Rabbit Vars').item.json.rabbitHost }}/api/definitions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "authorization",
+              "value": "={{ $json.auth }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Definitions').item.json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -4256,
+        784
+      ],
+      "id": "2bc77396-e1ed-4774-b91b-eb67bdddd15b",
+      "name": "[Rabbit] Cria Filas",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "#### Variáveis do \nConfigure para criar as filas via api",
+        "height": 580,
+        "width": 180,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -4704,
+        480
+      ],
+      "id": "bb7114f2-ad34-4b4a-b29b-484ddfbe0ae8",
+      "name": "Sticky Note27",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3c45d6a8-6440-498e-bbc0-4def692db3b3",
+              "leftValue": "={{ $json.path }}",
+              "rightValue": "schema.json",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "709f3aad-24f6-4cb1-8125-4923770dc379",
+              "leftValue": "={{ $json.path }}",
+              "rightValue": "flows.json",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "27299b04-da6e-42b6-9d4b-ddff1ddaca11",
+              "leftValue": "={{ $json.path }}",
+              "rightValue": "operations.json",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "bc6ac3a4-faa8-40fa-9ec6-84b24b3b05ea",
+              "leftValue": "={{ $json.path }}",
+              "rightValue": "workflows",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -2016,
+        784
+      ],
+      "id": "25527257-aa5b-49fc-8e86-1cf8a859ae35",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Path').item.json.loopInfo.endpoint.replace('snapshot','diff') }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "={{ $('Path').item.json.loopInfo.header }}",
+              "value": "={{ $('Path').item.json.loopInfo.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ \n  $input.all().map(item => \n    Object.fromEntries(\n      Object.entries(item.json).filter(([key]) => ![\n        'type',\n        'token',\n        'endpoint',\n        'property',\n        'header',\n      ].includes(key))\n    )\n  )[0]\n}}",
+        "options": {
+          "batching": {
+            "batch": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        288
+      ],
+      "id": "97c32d32-6caf-4fcb-bb54-4af55f2e9e58",
+      "name": "[Directus] Schema Diff",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Path').item.json.loopInfo.endpoint.replace('snapshot','apply') }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "={{ $('Path').item.json.loopInfo.header }}",
+              "value": "={{ $('Path').item.json.loopInfo.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.data }}",
+        "options": {
+          "batching": {
+            "batch": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1184,
+        112
+      ],
+      "id": "12d863db-e82c-46fc-ab99-9a0af46d326b",
+      "name": "[Directus] Schema Apply",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "content": "#### Configurações\nAtualize seus dados para o fluxo funcionar",
+        "height": 580,
+        "width": 180,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -6096,
+        480
+      ],
+      "id": "2f04ea1e-219f-47ac-8aa7-324a7afd5824",
+      "name": "Sticky Note28",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const tagId = $input.first().json.id;\n\nlet allRequests = [];\n\nfor (const item of $('Create Workflows').all()) {\n  const body = item.json;\n\n  // Cria uma nova requisição adicionando a propriedade tagId\n  const newRequest = {\n      ...body,\n      tagId,\n    };\n\n  // Empilha essa nova requisição na lista\n  allRequests.push(newRequest);\n}\n\n// Retorna o array com todas as requisições (uma por item)\nreturn allRequests;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        1680
+      ],
+      "id": "8fd573b4-5ea5-4dca-8c5a-07ba261a4b28",
+      "name": "Copy Requests do n8n",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "### Instalar o Global Community Node\nn8n-nodes-globals\nCrie uma credencial com essas variáveis\n```\nTOKEN_DIRECTUS=\nURL_DIRECTUS=\nTOKEN_N8N=\nTOKEN_GITHUB=\nRABBIT_USER=\nRABBIT_PASSWORD=\n```",
+        "height": 580,
+        "width": 220
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -6544,
+        480
+      ],
+      "typeVersion": 1,
+      "id": "dc8877d4-c165-403a-853a-d0e5aa6f7a7f",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "command": "n8n --version"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -6256,
+        880
+      ],
+      "id": "2c6988b8-2a4b-4d2a-927d-a27876a76e45",
+      "name": "Execute Command"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6c0e401f-b8f9-494c-adee-5a8a4a04dbb5",
+              "leftValue": "={{  $('Execute Command').item.json.stdout.replaceAll('.', \"\").toNumber() }}",
+              "rightValue": "={{ $('Configs').first().json.n8n_version.replaceAll('.', \"\").toNumber() }}",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -5856,
+        880
+      ],
+      "id": "00d89a5b-a6ca-444f-9719-ddecba044a65",
+      "name": "Compare Version"
+    },
+    {
+      "parameters": {
+        "errorMessage": "Versão do n8n Incompatível, faça o update"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        -5664,
+        992
+      ],
+      "id": "e467fd61-9a05-4e7c-9032-db894bfa6475",
+      "name": "Version"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-globals.globalConstants",
+      "typeVersion": 1,
+      "position": [
+        -6480,
+        880
+      ],
+      "id": "118f7b70-edd1-4907-8d23-c4f8b05f4435",
+      "name": "Variables",
+      "credentials": {
+        "globalConstantsApi": {
+          "id": "x2KR8oj4mLXWORLg",
+          "name": "Global Constants "
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "a",
+                    "rightValue": "aa",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "cf2e0a61-3c75-4c40-9cfb-136735481564"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "flows"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "395d7ba3-dd12-493d-8b51-46953b52c197",
+                    "leftValue": "no delete",
+                    "rightValue": "no delete",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "no delete"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "12b57c56-16fe-4586-82d6-5200b23d16e2",
+                    "leftValue": "b",
+                    "rightValue": "ba",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "n8n"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": 1,
+          "allMatchingOutputs": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -3744,
+        768
+      ],
+      "id": "4667e491-d8de-4880-8261-1083d42ab2cf",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Configs').item.json.directus_address }}/flows",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Configs').item.json.directus_token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -3504,
+        608
+      ],
+      "id": "78e5aa87-9905-429e-b6cd-fd945b456914",
+      "name": "Lista Flows",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "={{ $('Configs').item.json.directus_address }}/flows",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Configs').item.json.directus_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.data.map(item => item.id).toJsonString() }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2896,
+        608
+      ],
+      "id": "651f3b73-f31c-4db3-aee2-e5bc33c3986e",
+      "name": "Deleta Flows",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "24dd132a-ce78-462c-83c7-577bb1f83424",
+                    "leftValue": "={{ $json.endpoint }}",
+                    "rightValue": "/flows",
+                    "operator": {
+                      "type": "string",
+                      "operation": "endsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "flows"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "4b7a9923-54b1-4823-ab8b-fd000c4bd31b",
+                    "leftValue": "={{ $json.endpoint }}",
+                    "rightValue": "/operations",
+                    "operator": {
+                      "type": "string",
+                      "operation": "endsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "operations"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        304,
+        1088
+      ],
+      "id": "58c9682a-06e6-43e5-a15f-e884c0799847",
+      "name": "All Requests"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -2656,
+        784
+      ],
+      "id": "22397294-96f3-47fd-b814-b4f431877d94",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6cd51bd4-48ab-48c3-a441-51c558634a40",
+              "leftValue": "={{ $json.data?.toJsonString() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        944,
+        192
+      ],
+      "id": "88ecd20f-2595-4be2-a301-ac4a66f621f9",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $('Path').item.json.loopInfo }}",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        352
+      ],
+      "id": "fa51d02b-ce64-4ff6-887c-10c756495a74",
+      "name": "Igual"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('All Requests').item.json.endpoint }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "={{ $('All Requests').item.json.header }}",
+              "value": "={{ $('All Requests').item.json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.toJsonString() }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 5000
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        912
+      ],
+      "id": "6b0528c1-44a1-4bec-8d4b-325af0ecee5a",
+      "name": "Create Flows",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Path').item.json.loopInfo.endpoint }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "={{ $('Path').item.json.loopInfo.header }}",
+              "value": "={{ $('Path').item.json.loopInfo.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  name: $json.name,\n  nodes: $json.nodes,\n  connections: $json.connections,\n  settings: $json.settings,\n  staticData: $json.staticData\n}\n, 0, 2)}}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 5000
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -784,
+        1680
+      ],
+      "id": "3a514be4-ee92-4bf4-b3b3-b5d04688f003",
+      "name": "Create Workflows",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "583ccf3d-7ca2-4355-90ef-909ecfbf2db4",
+              "leftValue": "={{ $json.data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        1328
+      ],
+      "id": "2677f9e3-9856-44e1-9eff-4d2e05c8d303",
+      "name": "Existem dados"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        1184
+      ],
+      "id": "b6af0e94-9460-4516-a3ac-b94dda44a509",
+      "name": "Split Out",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "a",
+                    "rightValue": "a",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "bd9c891e-0cf4-416b-ad44-8db7f99eac6a"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "a"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "632f7c11-2970-43a7-943f-4027e477804b",
+                    "leftValue": "b",
+                    "rightValue": "b",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "b"
+            }
+          ]
+        },
+        "options": {
+          "allMatchingOutputs": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        720,
+        1312
+      ],
+      "id": "f687fa40-77bc-461b-86c3-8e70174aee60",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1088,
+        1360
+      ],
+      "id": "d363d32c-0314-4b32-b367-d5d9050c5739",
+      "name": "Split Out1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $('All Requests').item.json.endpoint }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "={{ $('All Requests').item.json.header }}",
+              "value": "={{ $('All Requests').item.json.token }}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 5000
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        1184
+      ],
+      "id": "4c69686d-de25-4905-b7c7-5d720327449f",
+      "name": "BuscaSeusOperations",
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -1376,
+        1680
+      ],
+      "id": "87faa2cc-77bb-4388-baff-6cde5f5ab964",
+      "name": "No Operation, do nothing1",
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -1344,
+        928
+      ],
+      "id": "bc2e8d7b-f61d-4666-ae9b-751e3292405a",
+      "name": "No Operation, do nothing2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -1344,
+        752
+      ],
+      "id": "e52953f9-dfbb-4342-b557-23d518a27311",
+      "name": "No Operation, do nothing3"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -1344,
+        560
+      ],
+      "id": "e288600b-fb1a-4f2a-91e3-81ca1a99de9c",
+      "name": "No Operation, do nothing4"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {
+          "includeUnpaired": true
+        }
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        448,
+        1680
+      ],
+      "id": "50c5cb77-379c-4a3b-ac81-ca0a1617f35c",
+      "name": "Merge",
+      "alwaysOutputData": true,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "url": "=https://api.github.com/repos/Bitfy-AI/Circulo-Secreto/contents/{{ $json.path }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "ref",
+              "value": "={{ $('Set Version').item.json.custom || $('Set Version').item.json.lastest }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github.v3+json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Configs').first().json.github_token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1200,
+        1680
+      ],
+      "id": "3f374450-d66d-494c-a892-208dff4f3144",
+      "name": "[Github] /workflows1",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 5,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.download_url }}",
+        "options": {
+          "batching": {
+            "batch": {}
+          },
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -976,
+        1680
+      ],
+      "id": "e6af44ed-8528-434b-96c2-9a4026c28dec",
+      "name": "Download File1",
+      "executeOnce": false,
+      "retryOnFail": true,
+      "maxTries": 5,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9f4e080e-92c8-4173-9805-a737d1055d56",
+                    "leftValue": "={{ $json.name }}",
+                    "rightValue": "schema.json",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "schema.json"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a3f57625-0a06-4524-93bd-1856a538b9e9",
+                    "leftValue": "={{ $json.name }}",
+                    "rightValue": "flows.json",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "flows.json"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.name }}",
+                    "rightValue": "operations.json",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "cb7d91a7-4d84-41f0-aae9-4a1a581b8163"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "operations.json"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1e45f42a-e337-4a47-a546-1d7bc5541e44",
+                    "leftValue": "={{ $json.name }}",
+                    "rightValue": "workflows",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "workflows"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -1616,
+        768
+      ],
+      "id": "b2c88bcf-faed-487b-8dfe-32f6a6cf8946",
+      "name": "Path"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        480,
+        912
+      ],
+      "id": "c874b6de-cabb-48c2-84a2-e9ccfa50648d",
+      "name": "Split Out2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        992,
+        832
+      ],
+      "id": "227bf594-1c74-4d8e-b164-884a2097950b",
+      "name": "Sucesso"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        992,
+        1008
+      ],
+      "id": "d8084f0f-2ddc-4680-b03a-f9c6aacaec98",
+      "name": "Error"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(flow => {\n  const data = flow.json.data;\n\n  // Verifica se 'data' existe e é um array\n  if (Array.isArray(data)) {\n    const newData = data.map(item => {\n      // Remove os campos indesejados\n      delete item.user_created;\n      delete item.date_created;\n      delete item.operations;\n      return item;\n    });\n\n    return { json: { data: newData } };\n  }\n\n  // Retorna o item original se não tiver data válida\n  return flow;\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -416,
+        608
+      ],
+      "id": "d6422be8-466f-4b35-bc85-f9caa8293c7a",
+      "name": "Delete Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(flow => {\n  const data = flow.json.data;\n\n  // Verifica se 'data' existe e é um array\n  if (Array.isArray(data)) {\n    const newData = data.map(item => {\n      // Remove os campos indesejados\n      delete item.user_created;\n      delete item.date_created;\n      delete item.operations;\n      return item;\n    });\n\n    return { json: { data: newData } };\n  }\n\n  // Retorna o item original se não tiver data válida\n  return flow;\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -416,
+        848
+      ],
+      "id": "a3f3ae9b-7cee-418d-b2aa-a6d12d5f5d5d",
+      "name": "Delete Fields1"
+    },
+    {
+      "parameters": {
+        "content": "# Cria os workflows do n8n \n",
+        "height": 340,
+        "width": 2740,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1488,
+        1568
+      ],
+      "typeVersion": 1,
+      "id": "4f71e4f5-2edb-49c5-9123-863b583bfb82",
+      "name": "Sticky Note",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "# Cria o Schema do Directus \n",
+        "height": 720,
+        "width": 1440,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "864add27-9e2a-4d48-9e3a-97d31c5c60da",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "# Cria os Flows do Directus \n",
+        "height": 800,
+        "width": 2240,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        752
+      ],
+      "typeVersion": 1,
+      "id": "e0176bff-c20b-465e-a8fc-e7402fb662ec",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "# Cria as filas \n# no RabbitMQ",
+        "height": 600,
+        "width": 960,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -5008,
+        544
+      ],
+      "typeVersion": 1,
+      "id": "487a801f-79c3-486d-b6af-263680faa8e0",
+      "name": "Sticky Note4",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 640,
+        "width": 1400,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        32,
+        64
+      ],
+      "typeVersion": 1,
+      "id": "dfa684e9-6783-498d-b8f7-c9b785cdd7df",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 720,
+        "width": 2120,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        48,
+        800
+      ],
+      "typeVersion": 1,
+      "id": "2cdd1c06-72f5-4695-94d0-39f731e02693",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 260,
+        "width": 2700,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1456,
+        1632
+      ],
+      "typeVersion": 1,
+      "id": "d08eaa8b-f455-41c5-a335-62c6e1a6f687",
+      "name": "Sticky Note10",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "# Versões das Ferramentas:\n\n* n8n: n8nio/n8n:1.112.3\n* RabbitMQ: rabbitmq:4.1-management\n* Directus: directus/directus:11.9.3\n* Redis: redis:7.4.4-bookworm",
+        "height": 196,
+        "width": 640
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -6848,
+        240
+      ],
+      "typeVersion": 1,
+      "id": "5e83ee2f-79fa-4590-a482-b41383a0bf66",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n    \"rabbit_version\": \"4.1\",\n    \"rabbitmq_version\": \"4.1\",\n    \"product_name\": \"RabbitMQ\",\n    \"product_version\": \"4.1\",\n    \"rabbitmq_definition_format\": \"cluster\",\n    \"original_cluster_name\": \"rabbit@e110bc6cb400\",\n    \"explanation\": \"Definitions of cluster 'rabbit@e110bc6cb400'\",\n    \"vhosts\": [\n      {\n        \"name\": \"v2.0\",\n        \"description\": \"\",\n        \"metadata\": {\n          \"description\": \"\",\n          \"tags\": [],\n          \"default_queue_type\": \"classic\"\n        },\n        \"tags\": [],\n        \"default_queue_type\": \"classic\"\n      },\n      {\n        \"name\": \"v2.1\",\n        \"description\": \"\",\n        \"metadata\": {\n          \"description\": \"\",\n          \"tags\": [],\n          \"default_queue_type\": \"quorum\"\n        },\n        \"tags\": [],\n        \"default_queue_type\": \"quorum\"\n      }\n    ],\n    \"permissions\": [\n      {\n        \"user\": \"{{ $('Variables').item.json.constants.RABBIT_USER }}\",\n        \"vhost\": \"v2.1\",\n        \"configure\": \".*\",\n        \"write\": \".*\",\n        \"read\": \".*\"\n      },\n      {\n        \"user\": \"{{ $('Variables').item.json.constants.RABBIT_USER }}\",\n        \"vhost\": \"v2.0\",\n        \"configure\": \".*\",\n        \"write\": \".*\",\n        \"read\": \".*\"\n      }\n    ],\n    \"topic_permissions\": [],\n    \"parameters\": [],\n    \"global_parameters\": [\n      {\n        \"name\": \"cluster_tags\",\n        \"value\": []\n      },\n      {\n        \"name\": \"internal_cluster_id\",\n        \"value\": \"rabbitmq-cluster-id-lhfIJA-xuw0I_GJzTpe7jw\"\n      }\n    ],\n    \"policies\": [],\n    \"queues\": [\n      {\n        \"name\": \"dlx-queue\",\n        \"vhost\": \"v2.0\",\n        \"durable\": true,\n        \"auto_delete\": false,\n        \"arguments\": {\n          \"x-queue-type\": \"quorum\"\n        }\n      },\n      {\n        \"name\": \"main-n8n\",\n        \"vhost\": \"v2.0\",\n        \"durable\": true,\n        \"auto_delete\": false,\n        \"arguments\": {\n          \"x-dead-letter-exchange\": \"dead-exchange\",\n          \"x-dead-letter-routing-key\": \"dead\",\n          \"x-delivery-limit\": \"3\",\n          \"x-queue-type\": \"quorum\"\n        }\n      },\n      {\n        \"name\": \"anna.followup.delay\",\n        \"vhost\": \"v2.1\",\n        \"durable\": true,\n        \"auto_delete\": false,\n        \"arguments\": {\n          \"x-dead-letter-exchange\": \"anna.followup.out\",\n          \"x-dead-letter-routing-key\": \"ready\",\n          \"x-queue-type\": \"quorum\"\n        }\n      },\n      {\n        \"name\": \"anna.message.error\",\n        \"vhost\": \"v2.1\",\n        \"durable\": true,\n        \"auto_delete\": false,\n        \"arguments\": {\n          \"x-delivery-limit\": \"3\",\n          \"x-queue-type\": \"quorum\"\n        }\n      },\n      {\n        \"name\": \"anna.followup.send\",\n        \"vhost\": \"v2.1\",\n        \"durable\": true,\n        \"auto_delete\": false,\n        \"arguments\": {\n          \"x-queue-type\": \"quorum\"\n        }\n      },\n      {\n        \"name\": \"anna.message.send\",\n        \"vhost\": \"v2.1\",\n        \"durable\": true,\n        \"auto_delete\": false,\n        \"arguments\": {\n          \"x-dead-letter-exchange\": \"anna.message.out\",\n          \"x-dead-letter-routing-key\": \"error\",\n          \"x-delivery-limit\": \"3\",\n          \"x-message-ttl\": 30000,\n          \"x-queue-type\": \"quorum\"\n        }\n      }\n    ],\n    \"exchanges\": [\n      {\n        \"name\": \"dead-exchange\",\n        \"vhost\": \"v2.0\",\n        \"type\": \"direct\",\n        \"durable\": true,\n        \"auto_delete\": false,\n        \"internal\": false,\n        \"arguments\": {}\n      },\n      {\n        \"name\": \"anna.followup.in\",\n        \"vhost\": \"v2.1\",\n        \"type\": \"direct\",\n        \"durable\": true,\n        \"auto_delete\": false,\n        \"internal\": false,\n        \"arguments\": {}\n      },\n      {\n        \"name\": \"anna.message.out\",\n        \"vhost\": \"v2.1\",\n        \"type\": \"direct\",\n        \"durable\": true,\n        \"auto_delete\": false,\n        \"internal\": false,\n        \"arguments\": {}\n      },\n      {\n        \"name\": \"anna.message.in\",\n        \"vhost\": \"v2.1\",\n        \"type\": \"direct\",\n        \"durable\": true,\n        \"auto_delete\": false,\n        \"internal\": false,\n        \"arguments\": {}\n      },\n      {\n        \"name\": \"anna.followup.out\",\n        \"vhost\": \"v2.1\",\n        \"type\": \"direct\",\n        \"durable\": true,\n        \"auto_delete\": false,\n        \"internal\": false,\n        \"arguments\": {}\n      }\n    ],\n    \"bindings\": [\n      {\n        \"source\": \"dead-exchange\",\n        \"vhost\": \"v2.0\",\n        \"destination\": \"dlx-queue\",\n        \"destination_type\": \"queue\",\n        \"routing_key\": \"dead\",\n        \"arguments\": {}\n      },\n      {\n        \"source\": \"anna.followup.in\",\n        \"vhost\": \"v2.1\",\n        \"destination\": \"anna.followup.delay\",\n        \"destination_type\": \"queue\",\n        \"routing_key\": \"schedule\",\n        \"arguments\": {}\n      },\n      {\n        \"source\": \"anna.followup.out\",\n        \"vhost\": \"v2.1\",\n        \"destination\": \"anna.followup.send\",\n        \"destination_type\": \"queue\",\n        \"routing_key\": \"ready\",\n        \"arguments\": {}\n      },\n      {\n        \"source\": \"anna.message.in\",\n        \"vhost\": \"v2.1\",\n        \"destination\": \"anna.message.send\",\n        \"destination_type\": \"queue\",\n        \"routing_key\": \"ready\",\n        \"arguments\": {}\n      },\n      {\n        \"source\": \"anna.message.out\",\n        \"vhost\": \"v2.1\",\n        \"destination\": \"anna.message.error\",\n        \"destination_type\": \"queue\",\n        \"routing_key\": \"error\",\n        \"arguments\": {}\n      }\n    ]\n  }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4896,
+        784
+      ],
+      "id": "065ea738-268d-4cbf-bb6d-35c56eaf95d6",
+      "name": "Definitions",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $('All Requests').item.json.endpoint }}/{{ $json.data.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "={{ $('All Requests').item.json.header }}",
+              "value": "={{ $('All Requests').item.json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ \n  Object.fromEntries(Object.entries($('CpFlows').item.json).filter(([key]) => !['id','user_created'].includes(key))).toJsonString()\n}}",
+        "options": {
+          "batching": {
+            "batch": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1920,
+        1328
+      ],
+      "id": "84120584-72c1-4bfc-a690-38df2724d09e",
+      "name": "Edit Operations",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $('All Requests').item.json.endpoint }}/{{ $json.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "={{ $('All Requests').item.json.header }}",
+              "value": "={{ $('All Requests').item.json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ \n  Object.fromEntries(Object.entries($json).filter(([key]) => !['id','user_created'].includes(key))).toJsonString()\n}}",
+        "options": {
+          "batching": {
+            "batch": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1728,
+        1168
+      ],
+      "id": "351df4e3-cfb1-4d22-bbd1-53b9553562ed",
+      "name": "Edit Operations1",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "id",
+              "field2": "id"
+            },
+            {
+              "field1": "options",
+              "field2": "options"
+            }
+          ]
+        },
+        "resolve": "preferInput1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.compareDatasets",
+      "typeVersion": 2.3,
+      "position": [
+        1440,
+        1264
+      ],
+      "id": "1788029d-f20f-4d7f-a8d9-7464bc36de3f",
+      "name": "CpFlows"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('All Requests').item.json.endpoint }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "={{ $('All Requests').item.json.header }}",
+              "value": "={{ $('All Requests').item.json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.removeField(\"resolve\").removeField(\"reject\").removeField(\"user_created\"),0,2)}}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 5000
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1728,
+        1328
+      ],
+      "id": "4cc1fc3d-45a1-4476-a8bc-ccc7a8783787",
+      "name": "Create Operations"
+    }
+  ],
+  "connections": {
+    "Test Workflow": {
+      "main": [
+        [
+          {
+            "node": "Variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configs": {
+      "main": [
+        [
+          {
+            "node": "Compare Version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Overwrite": {
+      "main": [
+        [
+          {
+            "node": "Switch5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compara id e updateAt2": {
+      "main": [
+        [
+          {
+            "node": "Delete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Igual",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [
+          {
+            "node": "Criar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Git Releases": {
+      "main": [
+        [
+          {
+            "node": "Set Version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Workflow Tags": {
+      "main": [
+        [
+          {
+            "node": "Set New ID on Static Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download File": {
+      "main": [
+        [
+          {
+            "node": "Delete Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Categorize": {
+      "main": [
+        [
+          {
+            "node": "Path",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Services": {
+      "main": [
+        [
+          {
+            "node": "Extract n8n flows from $json.data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Criar": {
+      "main": [
+        [
+          {
+            "node": "All Requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update": {
+      "main": [
+        [
+          {
+            "node": "Overwrite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch4": {
+      "main": [
+        [
+          {
+            "node": "Call Services",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "[Github] /workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Tags": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Filter Tags": {
+      "main": [
+        [
+          {
+            "node": "Tag Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Tags": {
+      "main": [
+        [
+          {
+            "node": "Filter Tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tag Exists": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tags Workflow": {
+      "main": [
+        [
+          {
+            "node": "Split Tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[n8n] Workflows With Tag": {
+      "main": [
+        [
+          {
+            "node": "Split Workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Workflows": {
+      "main": [
+        [
+          {
+            "node": "Filter by [Anna]",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch5": {
+      "main": [
+        [
+          {
+            "node": "[Directus] Schema Diff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter by [Anna]": {
+      "main": [
+        [
+          {
+            "node": "Delete Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Version": {
+      "main": [
+        [
+          {
+            "node": "Definitions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Github] Get Release": {
+      "main": [
+        [
+          {
+            "node": "[Github] Get Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Github] Get Files": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract n8n flows from $json.data": {
+      "main": [
+        [
+          {
+            "node": "Delete Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Github] /workflows": {
+      "main": [
+        [
+          {
+            "node": "Download File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rabbit Vars": {
+      "main": [
+        [
+          {
+            "node": "Auth Generate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auth Generate": {
+      "main": [
+        [
+          {
+            "node": "[Rabbit] Cria Filas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Rabbit] Cria Filas": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Categorize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Directus] Schema Diff": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Copy Requests do n8n": {
+      "main": [
+        [
+          {
+            "node": "Edit Workflow Tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Command": {
+      "main": [
+        [
+          {
+            "node": "Configs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare Version": {
+      "main": [
+        [
+          {
+            "node": "Git Releases",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Variables": {
+      "main": [
+        [
+          {
+            "node": "Execute Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lista Flows": {
+      "main": [
+        [
+          {
+            "node": "Deleta Flows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All Requests": {
+      "main": [
+        [
+          {
+            "node": "Split Out2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Existem dados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing": {
+      "main": [
+        [
+          {
+            "node": "[Github] Get Release",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "[Directus] Schema Apply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Flows": {
+      "main": [
+        [
+          {
+            "node": "Sucesso",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Workflows": {
+      "main": [
+        [
+          {
+            "node": "Tags Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Existem dados": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "CpFlows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "BuscaSeusOperations",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        [
+          {
+            "node": "CpFlows",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "BuscaSeusOperations": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing1": {
+      "main": [
+        [
+          {
+            "node": "[Github] /workflows1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing2": {
+      "main": [
+        [
+          {
+            "node": "Switch4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing3": {
+      "main": [
+        [
+          {
+            "node": "Switch4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing4": {
+      "main": [
+        [
+          {
+            "node": "Switch4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Copy Requests do n8n",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Github] /workflows1": {
+      "main": [
+        [
+          {
+            "node": "Download File1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download File1": {
+      "main": [
+        [
+          {
+            "node": "Create Workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Path": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out2": {
+      "main": [
+        [
+          {
+            "node": "Create Flows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Fields": {
+      "main": [
+        [
+          {
+            "node": "Compara id e updateAt2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Fields1": {
+      "main": [
+        [
+          {
+            "node": "Compara id e updateAt2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Definitions": {
+      "main": [
+        [
+          {
+            "node": "Rabbit Vars",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CpFlows": {
+      "main": [
+        [],
+        [],
+        [
+          {
+            "node": "Edit Operations1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Operations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Operations": {
+      "main": [
+        [
+          {
+            "node": "Edit Operations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e383dd0d95d0aa56a8ba13b5e1cb8cc040361264de836c397f9b130cf702aebd"
+  }
+}

@@ -1,0 +1,54 @@
+name: Revert Commit via API
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit_hash:
+        description: 'O hash do commit a ser revertido'
+        required: true
+        type: string
+      branch:
+        description: 'O branch onde a reversão será aplicada'
+        required: true
+        type: string
+        default: 'main'
+
+jobs:
+  revert-commit:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Checkout com histórico completo
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: ${{ github.event.inputs.branch }}
+          fetch-depth: 0
+
+      # 2. Configura o usuário do Git
+      - name: Set up Git user
+        run: |
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "actions@github.com"
+      
+      # 3. Verifica se o commit existe
+      - name: Verify commit exists
+        run: |
+          git cat-file -e ${{ github.event.inputs.commit_hash }}
+          echo "Commit ${{ github.event.inputs.commit_hash }} verificado com sucesso."
+
+      # 4. Executa o comando de reversão com a flag -m 1
+      - name: Revert commit
+        run: |
+          # ADIÇÃO: A flag '-m 1' instrui o Git a reverter as mudanças do pull request.
+          # O comando 'git show' verifica se é um merge commit; se não for, a flag não é usada.
+          if git show --no-patch --format=%P ${{ github.event.inputs.commit_hash }} | grep -q ' '; then
+            git revert --no-edit -m 1 ${{ github.event.inputs.commit_hash }}
+          else
+            git revert --no-edit ${{ github.event.inputs.commit_hash }}
+          fi
+
+      # 5. Envia o commit de reversão
+      - name: Push reverted commit
+        run: |
+          git push origin ${{ github.event.inputs.branch }}

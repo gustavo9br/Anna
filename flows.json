@@ -1,0 +1,95 @@
+{
+  "data": [
+    {
+      "id": "062bcc02-6364-4435-a19c-5deaabb8c953",
+      "name": "Vector create",
+      "icon": "bolt",
+      "color": null,
+      "description": "Ativa quando adicionado manualmente um vector",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "all",
+      "options": {
+        "type": "action",
+        "scope": [
+          "items.create"
+        ],
+        "collections": [
+          "vectors"
+        ]
+      },
+      "operation": "888caa08-0c13-49e2-a92d-622c7e8472f7",
+      "date_created": "2025-07-07T13:10:32.098Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e",
+      "operations": [
+        "1966e8a4-5e9c-4b16-9d4c-bedb9c8ec4c1",
+        "1b2ddb3e-3017-49a5-90b6-0853cca67fe8",
+        "6742e8e8-74a5-42cf-85f1-31b8b01704ee",
+        "775b5166-877b-4dc6-a67a-fc16642a5ac3",
+        "888caa08-0c13-49e2-a92d-622c7e8472f7",
+        "b0685e16-2308-4c02-bcaa-bc0962feea1d",
+        "b445bf37-adc0-4190-b446-cd09f64fdd22",
+        "c919f394-98f3-41c1-82b0-90df7f376832",
+        "f42cf31d-3c96-44f1-82d0-ee9e5af420b9"
+      ]
+    },
+    {
+      "id": "92586c66-24a6-41d5-8596-5660e40a3f7c",
+      "name": "Vector update",
+      "icon": "bolt",
+      "color": null,
+      "description": "Faz o update no vector e na OpenAI",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "all",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.update"
+        ],
+        "collections": [
+          "vectors"
+        ]
+      },
+      "operation": "12006a82-d8b7-4207-a36c-e4ddb8a9bdc0",
+      "date_created": "2025-07-07T13:10:32.146Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e",
+      "operations": [
+        "12006a82-d8b7-4207-a36c-e4ddb8a9bdc0",
+        "3fa39e61-00af-4844-a1d2-145bc304d2f5",
+        "d2208c9d-0868-4043-a46c-6aed0d3447e1",
+        "f8faeeb8-8bbf-4c7c-a76f-18f3bc31fcb6"
+      ]
+    },
+    {
+      "id": "cbba889d-945b-41ac-9be6-88fd14c2cdf5",
+      "name": "Knowledge | Create",
+      "icon": "bolt",
+      "color": null,
+      "description": "Ativa quando adicionado um documento no Knowledge",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "all",
+      "options": {
+        "type": "action",
+        "scope": [
+          "items.create"
+        ],
+        "collections": [
+          "knowledge"
+        ]
+      },
+      "operation": "a6982934-c69a-4cc8-b6f6-16bc36eb1009",
+      "date_created": "2025-07-07T13:10:32.163Z",
+      "user_created": "d353458f-b3ab-499a-91e1-f3d94537ad2e",
+      "operations": [
+        "05e2b9f3-283c-48a6-84f6-947ae39e1f22",
+        "06ec7972-79c8-4faa-8ba1-46e8029c17bb",
+        "579519ae-8248-4550-ad87-0b4e0bc05c31",
+        "5e4e08fe-c43f-4b7a-85e5-cc4fc6e5416b",
+        "a6982934-c69a-4cc8-b6f6-16bc36eb1009",
+        "bc3c7b07-168e-4b37-ae7b-5df47c9d82ac"
+      ]
+    }
+  ]
+}
