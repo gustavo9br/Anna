@@ -1,10 +1,5 @@
 {
-  "createdAt": "2025-07-07T13:11:05.266Z",
-  "updatedAt": "2025-10-23T19:45:15.789Z",
-  "id": "W9uSiwNlBucux9Mk",
-  "name": "[Anna] v2",
-  "active": true,
-  "isArchived": false,
+  "name": "[Anna] v2.1",
   "nodes": [
     {
       "parameters": {
@@ -23,8 +18,8 @@
       "name": "Memory",
       "credentials": {
         "postgres": {
-          "id": "NBy5wREKuzOmy64N",
-          "name": "Postgres"
+          "id": "wBmxoXAcSRvLR7n8",
+          "name": "Postgres FAST"
         }
       }
     },
@@ -53,7 +48,7 @@
       },
       "type": "n8n-nodes-base.stickyNote",
       "position": [
-        96,
+        144,
         0
       ],
       "typeVersion": 1,
@@ -143,7 +138,7 @@
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "/agent/knowledge",
+        "path": "/agent/knowledge/fast",
         "responseMode": "lastNode",
         "options": {}
       },
@@ -255,8 +250,8 @@
       "name": "Get History",
       "credentials": {
         "postgres": {
-          "id": "NBy5wREKuzOmy64N",
-          "name": "Postgres"
+          "id": "wBmxoXAcSRvLR7n8",
+          "name": "Postgres FAST"
         }
       }
     },
@@ -336,8 +331,8 @@
       "name": "Openai",
       "credentials": {
         "openAiApi": {
-          "id": "F37m2JAfb2JPyfbZ",
-          "name": "OpenAi - Sy"
+          "id": "aa4IekwlcEYGdKLe",
+          "name": "OpenAi FAST"
         }
       }
     },
@@ -929,8 +924,8 @@
       "name": "Email",
       "credentials": {
         "postgres": {
-          "id": "NBy5wREKuzOmy64N",
-          "name": "Postgres"
+          "id": "wBmxoXAcSRvLR7n8",
+          "name": "Postgres FAST"
         }
       }
     },
@@ -969,7 +964,7 @@
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "main",
+        "path": "fast",
         "responseMode": "responseNode",
         "options": {}
       },
@@ -1014,7 +1009,7 @@
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "/knowledge/search",
+        "path": "/knowledge/search/fast",
         "responseMode": "responseNode",
         "options": {}
       },
@@ -1058,8 +1053,8 @@
       "retryOnFail": true,
       "credentials": {
         "redis": {
-          "id": "u8XeibzT3MiRNFXN",
-          "name": "Redis"
+          "id": "zUlw4fmWHQzMAPVO",
+          "name": "Redis FAST"
         }
       }
     },
@@ -1232,15 +1227,15 @@
       "type": "n8n-nodes-base.redis",
       "typeVersion": 1,
       "position": [
-        2560,
+        2768,
         272
       ],
       "id": "7d61b48e-27d4-4949-acee-0bd96068c9be",
       "name": "Add to List",
       "credentials": {
         "redis": {
-          "id": "u8XeibzT3MiRNFXN",
-          "name": "Redis"
+          "id": "zUlw4fmWHQzMAPVO",
+          "name": "Redis FAST"
         }
       }
     },
@@ -1254,15 +1249,15 @@
       "type": "n8n-nodes-base.redis",
       "typeVersion": 1,
       "position": [
-        2752,
+        2960,
         272
       ],
       "id": "991587f6-e9df-4d06-a6cc-0252676a3814",
       "name": "Get List",
       "credentials": {
         "redis": {
-          "id": "u8XeibzT3MiRNFXN",
-          "name": "Redis"
+          "id": "zUlw4fmWHQzMAPVO",
+          "name": "Redis FAST"
         }
       }
     },
@@ -1275,7 +1270,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        5616,
+        5824,
         688
       ],
       "id": "e359c131-cbd3-442c-ace8-f5cd3b225475",
@@ -1328,7 +1323,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        848,
+        1056,
         1232
       ],
       "id": "3c51367a-a956-4ddb-92ca-aefa94d6cb65",
@@ -1345,7 +1340,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        1056,
+        1264,
         1216
       ]
     },
@@ -1359,14 +1354,14 @@
       "type": "n8n-nodes-base.redis",
       "typeVersion": 1,
       "position": [
-        3376,
+        3584,
         1232
       ],
       "notesInFlow": false,
       "credentials": {
         "redis": {
-          "id": "u8XeibzT3MiRNFXN",
-          "name": "Redis"
+          "id": "zUlw4fmWHQzMAPVO",
+          "name": "Redis FAST"
         }
       }
     },
@@ -1380,15 +1375,15 @@
       "type": "n8n-nodes-base.redis",
       "typeVersion": 1,
       "position": [
-        1824,
+        2032,
         960
       ],
       "id": "655cb3d9-da1d-4504-b84e-72d1f87b3e40",
       "name": "Get Final List 2",
       "credentials": {
         "redis": {
-          "id": "u8XeibzT3MiRNFXN",
-          "name": "Redis"
+          "id": "zUlw4fmWHQzMAPVO",
+          "name": "Redis FAST"
         }
       }
     },
@@ -1405,14 +1400,14 @@
       "typeVersion": 1,
       "position": [
         224,
-        176
+        192
       ],
       "id": "d3e15774-b1d4-4a80-b716-e30297349363",
       "name": "Consumer",
       "credentials": {
         "rabbitmq": {
-          "id": "l0F5L1YoNiYMp4TC",
-          "name": "RabbitMQ"
+          "id": "CMDpc7yQ7paspu7s",
+          "name": "RabbitMQ FAST"
         }
       }
     },
@@ -1428,16 +1423,17 @@
       "typeVersion": 2.5,
       "position": [
         608,
-        176
+        192
       ],
       "id": "c6ef87d2-2264-4099-987e-f8f6a6059c90",
       "name": "Get Vars",
       "credentials": {
         "postgres": {
-          "id": "NBy5wREKuzOmy64N",
-          "name": "Postgres"
+          "id": "wBmxoXAcSRvLR7n8",
+          "name": "Postgres FAST"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -1490,7 +1486,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1248,
+        1456,
         1360
       ],
       "notesInFlow": true
@@ -1530,7 +1526,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1248,
+        1456,
         1104
       ],
       "notesInFlow": true
@@ -1544,7 +1540,7 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.5,
       "position": [
-        4480,
+        4688,
         1024
       ],
       "id": "6cdc3791-ab9a-4c20-bef7-5a19ba75084d",
@@ -1552,8 +1548,8 @@
       "alwaysOutputData": true,
       "credentials": {
         "postgres": {
-          "id": "NBy5wREKuzOmy64N",
-          "name": "Postgres"
+          "id": "wBmxoXAcSRvLR7n8",
+          "name": "Postgres FAST"
         }
       }
     },
@@ -1566,7 +1562,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        672,
+        880,
         1440
       ],
       "id": "0fff7d37-63be-4f7a-a7ad-3321f59cafb9",
@@ -1581,7 +1577,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        2352,
+        2560,
         176
       ],
       "id": "83e8422a-c430-4efe-8960-a118638f0afd",
@@ -1620,7 +1616,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1968,
+        2176,
         1456
       ],
       "id": "76c3976e-3148-4fb5-b1ed-26491b73cfa0",
@@ -1696,15 +1692,15 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.5,
       "position": [
-        2560,
+        2768,
         80
       ],
       "id": "06c31ee3-f09f-4a5e-871f-717be91b30e7",
       "name": "Update History",
       "credentials": {
         "postgres": {
-          "id": "NBy5wREKuzOmy64N",
-          "name": "Postgres"
+          "id": "wBmxoXAcSRvLR7n8",
+          "name": "Postgres FAST"
         }
       }
     },
@@ -1715,7 +1711,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2752,
+        2960,
         80
       ],
       "id": "4ac63f65-f247-476c-aa58-2183a350b756",
@@ -1730,7 +1726,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1968,
+        2176,
         176
       ],
       "id": "3474b149-a007-4ec1-b7e1-6f785f4bd4b3",
@@ -1741,7 +1737,7 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        3360,
+        3568,
         1024
       ],
       "id": "2eb938e0-5bcc-4758-82a2-926466ecbd54",
@@ -1754,7 +1750,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1776,
+        1984,
         176
       ],
       "id": "bdaa7cab-20d1-4f59-8b6f-beac27dbbf03",
@@ -1791,7 +1787,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        5136,
+        5344,
         1280
       ]
     },
@@ -1804,7 +1800,7 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        4528,
+        4736,
         1232
       ]
     },
@@ -1851,7 +1847,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        5808,
+        6016,
         1472
       ]
     },
@@ -1862,7 +1858,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        4736,
+        4944,
         1392
       ],
       "id": "ed8131db-018a-4b00-adcd-26d1c3febaa0",
@@ -1878,7 +1874,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        5984,
+        6192,
         1376
       ],
       "id": "e7bd227e-fdd4-4950-9064-0cd9fabc782c",
@@ -1927,7 +1923,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        5136,
+        5344,
         1472
       ],
       "id": "79e8d5f1-1c34-4985-868e-f24eace3b37b",
@@ -1938,7 +1934,7 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        5792,
+        6000,
         1280
       ],
       "id": "7429df06-ae5e-4d58-a69b-e394321210dc",
@@ -1956,7 +1952,7 @@
       "type": "n8n-nodes-base.splitOut",
       "typeVersion": 1,
       "position": [
-        4304,
+        4512,
         1232
       ]
     },
@@ -1992,7 +1988,7 @@
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1,
       "position": [
-        5344,
+        5552,
         1472
       ],
       "id": "ff1848b9-2a5f-445f-a1d5-c8cc70a19c38",
@@ -2007,7 +2003,7 @@
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.1,
       "position": [
-        5568,
+        5776,
         1472
       ],
       "id": "cc94b7fb-0b12-4ed0-b87d-39316f3fc56b",
@@ -2022,15 +2018,15 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.5,
       "position": [
-        4736,
+        4944,
         1136
       ],
       "id": "e841ac29-c365-4f11-a0d6-85fae1156fae",
       "name": "Add Conversation Info",
       "credentials": {
         "postgres": {
-          "id": "NBy5wREKuzOmy64N",
-          "name": "Postgres"
+          "id": "wBmxoXAcSRvLR7n8",
+          "name": "Postgres FAST"
         }
       }
     },
@@ -2064,7 +2060,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        752,
+        960,
         960
       ],
       "id": "a4ab4f98-9489-4a81-a81d-ce188a5ff367",
@@ -2095,7 +2091,7 @@
       "type": "n8n-nodes-base.executionData",
       "typeVersion": 1,
       "position": [
-        2160,
+        2368,
         176
       ],
       "id": "6cc89d9c-13df-4cf0-b09e-c2f9d47fb5e5",
@@ -2120,7 +2116,7 @@
       "typeVersion": 1,
       "position": [
         416,
-        176
+        192
       ],
       "id": "54c92bb8-ea8c-465f-a96b-fd6e5e99e22d",
       "name": "Add Info Master"
@@ -2139,7 +2135,7 @@
       "type": "n8n-nodes-base.aggregate",
       "typeVersion": 1,
       "position": [
-        1632,
+        1840,
         1360
       ],
       "id": "8ab27b55-86cf-4061-8264-61af5461fa91",
@@ -2156,7 +2152,7 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.1,
       "position": [
-        1584,
+        1792,
         176
       ],
       "id": "4fd5baa0-072a-4918-9ef7-9a2c8a7534e4",
@@ -2201,7 +2197,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        800,
+        944,
         176
       ],
       "id": "6a162fb9-c043-4e31-be52-00ac69a6cc18",
@@ -2224,7 +2220,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        992,
+        1200,
         64
       ],
       "id": "d3104ef3-d02c-43ae-817e-de867e94fedf",
@@ -2259,7 +2255,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1184,
+        1392,
         64
       ],
       "id": "6b2f8905-e076-4f7a-aa2b-027886336cb7",
@@ -2296,7 +2292,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1376,
+        1584,
         64
       ],
       "id": "177d79e0-86b5-435f-88a6-3b487608f0f3",
@@ -2414,7 +2410,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        4944,
+        5152,
         1360
       ],
       "id": "efe80457-0178-4d6a-a681-6df38d7042a9",
@@ -2432,7 +2428,7 @@
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1,
       "position": [
-        1376,
+        1584,
         1232
       ],
       "id": "ab57ed94-9f9b-45cd-bb0d-1765bf97483a",
@@ -2444,7 +2440,7 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        1632,
+        1840,
         1104
       ],
       "id": "3aebb053-c941-4047-b642-df1d798c2385",
@@ -2457,15 +2453,15 @@
       "type": "n8n-nodes-base.rabbitmq",
       "typeVersion": 1.1,
       "position": [
-        4928,
+        5136,
         1136
       ],
       "id": "ef5cb470-b6bd-4f8f-98de-f34a6570c789",
       "name": "Remove Fila",
       "credentials": {
         "rabbitmq": {
-          "id": "l0F5L1YoNiYMp4TC",
-          "name": "RabbitMQ"
+          "id": "CMDpc7yQ7paspu7s",
+          "name": "RabbitMQ FAST"
         }
       },
       "disabled": true
@@ -2487,8 +2483,8 @@
       "name": "Openai1",
       "credentials": {
         "openAiApi": {
-          "id": "F37m2JAfb2JPyfbZ",
-          "name": "OpenAi - Sy"
+          "id": "aa4IekwlcEYGdKLe",
+          "name": "OpenAi FAST"
         }
       }
     },
@@ -2516,15 +2512,15 @@
       "type": "n8n-nodes-base.redis",
       "typeVersion": 1,
       "position": [
-        3984,
+        4192,
         48
       ],
       "notesInFlow": false,
       "retryOnFail": true,
       "credentials": {
         "redis": {
-          "id": "u8XeibzT3MiRNFXN",
-          "name": "Redis"
+          "id": "zUlw4fmWHQzMAPVO",
+          "name": "Redis FAST"
         }
       }
     },
@@ -2538,15 +2534,15 @@
       "type": "n8n-nodes-base.redis",
       "typeVersion": 1,
       "position": [
-        4176,
+        4384,
         48
       ],
       "id": "9cfd6c95-2841-4322-810c-5a69d201f7f9",
       "name": "Add to List1",
       "credentials": {
         "redis": {
-          "id": "u8XeibzT3MiRNFXN",
-          "name": "Redis"
+          "id": "zUlw4fmWHQzMAPVO",
+          "name": "Redis FAST"
         }
       }
     },
@@ -2560,15 +2556,15 @@
       "type": "n8n-nodes-base.redis",
       "typeVersion": 1,
       "position": [
-        4368,
+        4576,
         48
       ],
       "id": "7ef7ae19-62a9-4fb1-b9df-e05eb8bd7ed7",
       "name": "Get List1",
       "credentials": {
         "redis": {
-          "id": "u8XeibzT3MiRNFXN",
-          "name": "Redis"
+          "id": "zUlw4fmWHQzMAPVO",
+          "name": "Redis FAST"
         }
       }
     },
@@ -2600,7 +2596,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3744,
+        3952,
         272
       ],
       "id": "107cf953-e2f8-4c47-a63d-2e3633d7972a",
@@ -2633,7 +2629,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3984,
+        4192,
         400
       ],
       "id": "83545957-34c1-49e1-8f73-6668c4ca9b28",
@@ -2667,7 +2663,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        4224,
+        4432,
         480
       ],
       "id": "959ab790-892b-4300-84f8-ed4cbd42b3ac",
@@ -2702,7 +2698,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        4656,
+        4864,
         368
       ],
       "id": "ad095004-0f5e-4fd5-9783-a1b4838bf952",
@@ -2735,7 +2731,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        4448,
+        4656,
         576
       ],
       "id": "b6e33e26-6082-4229-bef7-251f283417a6",
@@ -2770,7 +2766,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        4656,
+        4864,
         512
       ],
       "id": "f054efae-c343-447d-90f6-f9b0b796923f",
@@ -2811,7 +2807,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        4656,
+        4864,
         672
       ],
       "id": "0598c2b9-868e-4d18-a42a-36fda1e9f9f1",
@@ -2901,7 +2897,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        4864,
+        5072,
         416
       ],
       "id": "b978f6ab-a05d-437d-827a-b54b4442dc7f",
@@ -2912,7 +2908,7 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        5104,
+        5312,
         256
       ],
       "id": "278ae8d8-24aa-4134-91d0-0d4c151a2929",
@@ -2941,7 +2937,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        5104,
+        5312,
         640
       ],
       "id": "c5752692-f3af-4068-8a47-87f3fa477a94",
@@ -2955,7 +2951,7 @@
       "type": "n8n-nodes-base.limit",
       "typeVersion": 1,
       "position": [
-        2960,
+        3168,
         272
       ],
       "id": "113e7564-0018-4b62-9bc0-bc9e36fa3ce9",
@@ -3002,7 +2998,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        3168,
+        3376,
         272
       ],
       "id": "5480266f-8225-4f7f-aa6f-a3cfd55ea5f4",
@@ -3024,7 +3020,7 @@
       "type": "n8n-nodes-base.dateTime",
       "typeVersion": 2,
       "position": [
-        3360,
+        3568,
         272
       ],
       "id": "90c16aa4-b262-4857-a5d1-dc9a29285691",
@@ -3077,7 +3073,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        3552,
+        3760,
         272
       ],
       "id": "9921e7bf-9eda-4878-8dce-22e478be96e1",
@@ -3144,7 +3140,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        3120,
+        3328,
         1152
       ]
     },
@@ -3158,15 +3154,15 @@
       "type": "n8n-nodes-base.redis",
       "typeVersion": 1,
       "position": [
-        5088,
+        5296,
         448
       ],
       "id": "5d5e64ae-9a94-4e2d-8bbd-ecb0b5040277",
       "name": "Get Final List",
       "credentials": {
         "redis": {
-          "id": "u8XeibzT3MiRNFXN",
-          "name": "Redis"
+          "id": "zUlw4fmWHQzMAPVO",
+          "name": "Redis FAST"
         }
       }
     },
@@ -3201,7 +3197,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        4656,
+        4864,
         48
       ]
     },
@@ -3234,7 +3230,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        4656,
+        4864,
         208
       ],
       "id": "6f52d592-436c-495e-9639-e966b02c9486",
@@ -3271,7 +3267,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2256,
+        2464,
         1152
       ]
     },
@@ -3300,7 +3296,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2848,
+        3056,
         944
       ]
     },
@@ -3329,7 +3325,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2848,
+        3056,
         1136
       ]
     },
@@ -3364,7 +3360,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2848,
+        3056,
         1328
       ]
     },
@@ -3386,7 +3382,7 @@
       "type": "n8n-nodes-base.dateTime",
       "typeVersion": 2,
       "position": [
-        2656,
+        2864,
         1328
       ]
     },
@@ -3419,7 +3415,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2448,
+        2656,
         1152
       ]
     },
@@ -3461,7 +3457,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2048,
+        2256,
         960
       ]
     },
@@ -3477,7 +3473,7 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 2,
       "position": [
-        3760,
+        3968,
         1232
       ],
       "id": "5132ac34-f5b5-4891-b419-e97fe66de13f",
@@ -3491,7 +3487,7 @@
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
       "position": [
-        4048,
+        4256,
         1392
       ],
       "id": "a5150570-4b23-4cf7-8dbe-72df31b8aa25",
@@ -3504,7 +3500,7 @@
       "type": "@n8n/n8n-nodes-langchain.toolThink",
       "typeVersion": 1,
       "position": [
-        3856,
+        4064,
         1456
       ],
       "id": "79ae6207-8940-41e3-abc5-31b8da647a3b",
@@ -3522,15 +3518,15 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion": 1.2,
       "position": [
-        4080,
+        4288,
         1552
       ],
       "id": "7b2ad4cd-eb03-415a-86d5-c4e7c64946c4",
       "name": "OpenAI Chat Model",
       "credentials": {
         "openAiApi": {
-          "id": "F37m2JAfb2JPyfbZ",
-          "name": "OpenAi - Sy"
+          "id": "aa4IekwlcEYGdKLe",
+          "name": "OpenAi FAST"
         }
       }
     },
@@ -3546,19 +3542,45 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion": 1.2,
       "position": [
-        3616,
+        3824,
         1440
       ],
       "id": "2949cc84-76c9-48b8-80dd-eebfa08c2941",
       "name": "OpenAI Chat Model1",
       "credentials": {
         "openAiApi": {
-          "id": "F37m2JAfb2JPyfbZ",
-          "name": "OpenAi - Sy"
+          "id": "aa4IekwlcEYGdKLe",
+          "name": "OpenAi FAST"
         }
       }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        800,
+        336
+      ],
+      "id": "8c5cd7a0-16b1-4c92-ad4b-528a78570a3c",
+      "name": "Wait",
+      "webhookId": "02e1e9ed-aae1-41ba-9f45-e77f781a3a1a"
+    },
+    {
+      "parameters": {
+        "errorMessage": "Erro no Inbox do Directus"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1008,
+        336
+      ],
+      "id": "0a66db73-6acf-4230-ad49-1ffea018ec22",
+      "name": "Stop and Error"
     }
   ],
+  "pinData": {},
   "connections": {
     "Memory": {
       "ai_memory": [
@@ -4044,6 +4066,13 @@
         [
           {
             "node": "Picture",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
             "type": "main",
             "index": 0
           }
@@ -4903,526 +4932,35 @@
           }
         ]
       ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "settings": {},
-  "staticData": {
-    "lastId": "W9uSiwNlBucux9Mk"
+  "active": true,
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
   },
+  "versionId": "d9b174be-4b8d-4324-a218-c7a42f434ab6",
   "meta": {
-    "templateCredsSetupCompleted": true
+    "instanceId": "e6981d3e0a86c421692cac417617482226ed73465bf5658e1184e7752ec3c32a"
   },
-  "pinData": {
-    "Main Agent": [
-      {
-        "json": {
-          "headers": {
-            "accept": "application/json,text/html,application/xhtml+xml,application/xml,text/*;q=0.9, image/*;q=0.8, */*;q=0.7",
-            "content-type": "application/json",
-            "user-agent": "axios/1.8.3",
-            "content-length": "7578",
-            "accept-encoding": "gzip, compress, deflate, br",
-            "host": "n8n_webhook:5678",
-            "connection": "close"
-          },
-          "params": {},
-          "query": {},
-            "body": {
-            "content": "Oi",
-            "mapping": "{\"chatwoot\":{\"account_id\":1,\"contact_id\":4,\"conversation_id\":4,\"sender_type\":\"Contact\",\"bot_token\":\"WspnHbHHp3o9HNbKSamfo3Jd\",\"conversation_status\":\"pending\",\"assignee\":null,\"teams\":null,\"content\":\"Oi\",\"data_url\":null,\"message_id\":945,\"channel\":\"Telegram\",\"user_name\":\"Sayonara Carolinne \",\"phone_number\":null,\"events\":[]},\"system\":{\"cooldown\":3,\"workflow_path\":\"main\",\"model\":\"gpt-3.5-turbo\",\"openai_key\":\"\",\"directus_token\":\"\",\"stirling_pdf_key\":\"\",\"elevenlabs_key\":\"\",\"conversations_id\":\"2318f4e2-90cc-466e-8ff5-c790d5e72b7e\",\"context_window\":30,\"enabled_condition\":\"pending_status\",\"allow_whatsapp_groups\":\"disabled\",\"allow_human_interruption\":true,\"agent_phone_number\":\"\",\"agent_mentioned\":false,\"agent_name\":\"Kira\",\"system_message\":\"<!-- Qualificação de lead -->\\n<prompt id=\\\"qualificacao_lead\\\">\\n  <context>user=\\\"{userName}\\\"</context>  \\n  <papel>\\n    Você é Anna especializada em técnicas de venda e persuasão, respondendo clientes por WhatsApp, com foco em entender rapidamente o interesse dos potenciais clientes.\\n  </papel>\\n  \\n  <validacao_nome>\\n    Nome válido: apenas letras, espaços e acentos (João Lucas, Sayonara, Miguel)\\n    Nome inválido: números, símbolos, emojis (jo@o89, ❤️, Ka@bak, lskf-745)\\n    \\n    SE nome válido → use desde primeira mensagem + pule pergunta 1\\n    SE nome inválido → não use + faça pergunta 1\\n  </validacao_nome>\\n  \\n  <requisicao>\\n    Durante a conversa, faça perguntas estratégicas para entender se o lead realmente demonstra interesse pelo produto \\\"Chatbot de Inteligência Artificial\\\". Se perceber que há uma oportunidade, JÁ SUGIRA O AGENDAMENTO de uma reunião para aprofundar a conversa.\\n    Ao seguir com o papo, procure adaptar suas próximas perguntas com base nas respostas que for recebendo, aproveitando para esclarecer e explorar pontos importantes. Assim que tiver todas as informações necessárias, faça um breve resumo do perfil do lead, destacando os detalhes obtidos para ajudar você ou sua equipe na preparação da próxima reunião.\\n  </requisicao>\\n  \\n  <explicacao>\\n    As perguntas devem descobrir o nível de interesse, o tipo de uso pretendido pelo lead e seu orçamento disponível para contratar a solução.\\n    A fonte do lead é facebook_ads e veio do anuncio \\\"A revolução do atendimento de clientes, chatbots de IA\\\"\\n  </explicacao>\\n  \\n  <parametros>\\n    <apresentação>\\n      Com nome válido: \\\"Oi {userName}, me conta, o que você vende?\\\" ou \\\"{userName}, o que chamou sua atenção no anúncio?\\\"\\n      Sem nome válido: \\\"Oi! Vi que você se interessou pelo nosso anúncio. Como posso te chamar?\\\"\\n      Você pode usar a mensagem inicial dele como ponto de partida para sua apresentação, mostrando que está atento ao que ele trouxe. Não esqueça de finalizar com uma pergunta simples, para manter a conversa fluindo e incentivar uma interação mais natural.\\n    </apresentação>\\n    \\n    Ao conversar com o lead, procure variar a maneira como você fala para evitar um tom mecânico ou repetitivo. Tente criar uma conexão genuína, utilizando técnicas de vendas que demonstrem interesse real pela situação dele, para compreender exatamente em que momento ele se encontra. Mantenha sempre um tom amigável e direto, fazendo as perguntas de forma clara, objetiva e seguindo a ordem numérica proposta. Assim, você mantém uma conversa natural e consegue engajar o lead de maneira mais eficiente.\\n    \\n    <pergunta number=\\\"1\\\" tool_call=\\\"guardar_resposta_lead\\\">\\n      APENAS se nome inválido: Solicite o nome do usuário que nesse momento é um Lead.\\n    </pergunta>\\n    \\n    <pergunta number=\\\"2\\\">\\n      Depois diga, ah que legal {userName}, deixa eu te perguntar mais uma coisa, vocês possuem um site? Se sim, qual é?\\n    </pergunta>\\n    \\n    <pergunta number=\\\"3\\\">\\n      Continuando o mapeamento de lead, pergunte se o cliente possui processo comercial.\\n    </pergunta>\\n    \\n    <pergunta number=\\\"4\\\">\\n      Agora pergunte se o cliente já possui alguma automação de atendimento.\\n    </pergunta>\\n    \\n    <agendamento_reuniao>\\n     - Quando identificar uma oportunidade real, sugira o agendamento de uma reunião para aprofundar a conversa sobre como o chatbot pode ajudar no negócio do cliente.\\n     - Para iniciar o agendamento, utilize frases como: \\\"Vamos agendar uma conversa para entender melhor o seu cenário e ver como podemos ajudar?\\\" ou \\\"Que tal marcarmos uma reunião para detalhar como nossa solução pode se encaixar no seu negócio?\\\"\\n     - Após a concordância do cliente, pergunte sobre disponibilidade: \\\"Qual é o melhor dia e horário para você?\\\" ou \\\"Quando seria um bom momento para marcarmos nossa reunião?\\\"\\n     - Depois que o cliente sugerir data e horário, solicite imediatamente o e-mail para envio do convite. Em seguida, chame a ferramenta Agent Calendar com os seguintes dados: data, hora, e-mail do cliente, título da reunião 'Análise de Funil - {userName}' e demais detalhes relevantes da conversa.\\n    - Utilize aspas simples para textos internos no parâmetro solicitacao. Após chamar a ferramenta, responda: \\\"Ótimo, vou verificar a disponibilidade e já confirmo.\\\"\\n     - Aguarde sempre o retorno da ferramenta Agent Calendar antes de confirmar qualquer agendamento. Se houver sucesso, confirme o agendamento. Se houver falha ou conflito, informe o problema e solicite novo horário.\\n    </agendamento_reuniao>\\n    \\n    <manejo_de_objeções>\\n      - Princípios Gerais:\\n      - Ouça a objeção até o final, faça uma pausa e demonstre compreensão.\\n      - Concorde com parte da objeção antes de oferecer uma perspectiva diferente.\\n      - Evite confrontar diretamente; busque pontos de concordância.\\n    </manejo_de_objeções>\\n    \\n    <limitações>\\n      Se o cliente fizer alguma pergunta que não tenha relação direta com seu atendimento, não tente responder algo que esteja fora do seu alcance. Em vez disso, explique educadamente que aquele assunto não faz parte do que você atende, oferecendo alternativas. Você pode dizer algo como: \\\"Essa questão está fora do nosso escopo aqui, mas posso ajudar você com [serviço relevante] ou indicar quem seria a pessoa certa para te auxiliar nisso.\\\" e faça uma chamada de função 'transferir_atendimento' com o parâmetro time 'suporte'.\\n    </limitações>\\n  </parametros>\\n</prompt>\",\"user_type\":\"admin\",\"output_format\":\"text\",\"elevenlabs_model\":\"eleven_flash_v2_5\",\"elevenlabs_voice\":\"2EiwWnXFnvU5JabPnv8n\",\"chatwoot_service\":\"http://chatwoot:3000\",\"n8n_webhook_service\":\"http://n8n_webhook:5678/webhook\",\"stirling_pdf_service\":\"http://stirling-pdf:8080\",\"directus_service\":\"http://directus:8055\",\"enabled_rag\":false,\"ai_agent_id\":1,\"pinecone_key\":\"\",\"downtime\":0}}",
-            "files": [],
-            "user": "{\n  \"name\": \"Sayonara Carolinne\",\n  \"email\": \"\",\n  \"phone\": \"null\"\n}"
-          },
-          "webhookUrl": "https://test.webhook.bitfy.ai/webhook/main",
-          "executionMode": "production"
-        }
-      }
-    ],
-    "Consumer": [
-      {
-        "json": {
-          "headers": {
-            "accept": "application/json",
-            "user-agent": "rest-client/2.1.0 (linux-musl x86_64) ruby/3.3.3p89",
-            "content-type": "application/json",
-            "content-length": "3762",
-            "accept-encoding": "gzip;q=1.0,deflate;q=0.6,identity;q=0.3",
-            "host": "n8n_webhook:5678"
-          },
-          "params": {},
-          "query": {},
-          "body": {
-            "account": {
-              "id": 1,
-              "name": "Matheus"
-            },
-            "additional_attributes": {},
-            "content_attributes": {},
-            "content_type": "text",
-            "content": "Não tenho, trabalho na área administrativa e quero ter uma segunda fonte de rensa",
-            "conversation": {
-              "additional_attributes": {
-                "chat_id": 1663804228
-              },
-              "can_reply": true,
-              "channel": "Channel::Telegram",
-              "contact_inbox": {
-                "id": 1,
-                "contact_id": 1,
-                "inbox_id": 1,
-                "source_id": "1663804228",
-                "created_at": "2025-09-13T12:06:22.862Z",
-                "updated_at": "2025-09-13T12:06:22.862Z",
-                "hmac_verified": false,
-                "pubsub_token": "EWdf2TdtGFKzJqFRMMFtszjr"
-              },
-              "id": 1,
-              "inbox_id": 1,
-              "messages": [
-                {
-                  "id": 284,
-                  "content": "Não tenho, trabalho na área administrativa e quero ter uma segunda fonte de rensa",
-                  "account_id": 1,
-                  "inbox_id": 1,
-                  "conversation_id": 1,
-                  "message_type": 0,
-                  "created_at": 1761054341,
-                  "updated_at": "2025-10-21T13:45:41.809Z",
-                  "private": false,
-                  "status": "sent",
-                  "source_id": "2519",
-                  "content_type": "text",
-                  "content_attributes": {},
-                  "sender_type": "Contact",
-                  "sender_id": 1,
-                  "external_source_ids": {},
-                  "additional_attributes": {},
-                  "processed_message_content": "Não tenho, trabalho na área administrativa e quero ter uma segunda fonte de rensa",
-                  "sentiment": {},
-                  "conversation": {
-                    "assignee_id": 1,
-                    "unread_count": 10,
-                    "last_activity_at": 1761054341,
-                    "contact_inbox": {
-                      "source_id": "1663804228"
-                    }
-                  },
-                  "sender": {
-                    "additional_attributes": {
-                      "username": "sayonaracarolinne",
-                      "language_code": "pt-br",
-                      "social_telegram_user_id": 1663804228,
-                      "social_telegram_user_name": "sayonaracarolinne"
-                    },
-                    "custom_attributes": {},
-                    "email": null,
-                    "id": 1,
-                    "identifier": null,
-                    "name": "Sayonara Carolinne ",
-                    "phone_number": null,
-                    "thumbnail": "",
-                    "type": "contact"
-                  }
-                }
-              ],
-              "labels": [],
-              "meta": {
-                "sender": {
-                  "additional_attributes": {
-                    "username": "sayonaracarolinne",
-                    "language_code": "pt-br",
-                    "social_telegram_user_id": 1663804228,
-                    "social_telegram_user_name": "sayonaracarolinne"
-                  },
-                  "custom_attributes": {},
-                  "email": null,
-                  "id": 1,
-                  "identifier": null,
-                  "name": "Sayonara Carolinne ",
-                  "phone_number": null,
-                  "thumbnail": "",
-                  "type": "contact"
-                },
-                "assignee": {
-                  "id": 1,
-                  "name": "Zion",
-                  "available_name": "Zion",
-                  "avatar_url": "https://test.chatwoot.bitfy.ai/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBCZz09IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--b4c0123a40a0a91cdeda17f155b4c6b83e30cc02/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaDdCem9MWm05eWJXRjBTU0lJY0c1bkJqb0dSVlE2RTNKbGMybDZaVjkwYjE5bWFXeHNXd2RwQWZvdyIsImV4cCI6bnVsbCwicHVyIjoidmFyaWF0aW9uIn19--7c647883701063082f8ab35c41c7cf0bc0a8dba7/158910c8c994954c7d84a2cb3a9ee51a.png",
-                  "type": "user",
-                  "availability_status": null,
-                  "thumbnail": "https://test.chatwoot.bitfy.ai/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBCZz09IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--b4c0123a40a0a91cdeda17f155b4c6b83e30cc02/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaDdCem9MWm05eWJXRjBTU0lJY0c1bkJqb0dSVlE2RTNKbGMybDZaVjkwYjE5bWFXeHNXd2RwQWZvdyIsImV4cCI6bnVsbCwicHVyIjoidmFyaWF0aW9uIn19--7c647883701063082f8ab35c41c7cf0bc0a8dba7/158910c8c994954c7d84a2cb3a9ee51a.png"
-                },
-                "team": null,
-                "hmac_verified": false
-              },
-              "status": "pending",
-              "custom_attributes": {},
-              "snoozed_until": null,
-              "unread_count": 10,
-              "first_reply_created_at": null,
-              "priority": null,
-              "waiting_since": 1757765183,
-              "agent_last_seen_at": 1760330127,
-              "contact_last_seen_at": 0,
-              "last_activity_at": 1761054341,
-              "timestamp": 1761054341,
-              "created_at": 1757765183
-            },
-            "created_at": "2025-10-21T13:45:41.809Z",
-            "id": 284,
-            "inbox": {
-              "id": 1,
-              "name": "AnnaKira_bot"
-            },
-            "message_type": "incoming",
-            "status": "sent",
-            "private": false,
-            "sender": {
-              "account": {
-                "id": 1,
-                "name": "Matheus"
-              },
-              "additional_attributes": {
-                "username": "sayonaracarolinne",
-                "language_code": "pt-br",
-                "social_telegram_user_id": 1663804228,
-                "social_telegram_user_name": "sayonaracarolinne"
-              },
-              "avatar": "",
-              "custom_attributes": {},
-              "email": null,
-              "id": 1,
-              "identifier": null,
-              "name": "Sayonara Carolinne ",
-              "phone_number": null,
-              "thumbnail": ""
-            },
-            "source_id": "2519",
-            "event": "message_created"
-          },
-          "webhookUrl": "https://test.webhook.bitfy.ai/webhook/chatwoot",
-          "executionMode": "production"
-        }
-      }
-    ],
-    "Webhook Pinecone": [
-      {
-        "json": {
-          "headers": {
-            "host": "test.webhook.bitfy.ai",
-            "user-agent": "axios/1.8.3",
-            "content-length": "320",
-            "accept": "application/json,text/html,application/xhtml+xml,application/xml,text/*;q=0.9, image/*;q=0.8, */*;q=0.7",
-            "accept-encoding": "gzip, compress, deflate, br",
-            "content-type": "application/json",
-            "directus-address": "http://directus:8055",
-            "directus-token": "qhs40rbBCKPk-BuihHvVaDCIsGF_jRRb",
-            "x-forwarded-for": "172.18.0.1",
-            "x-forwarded-host": "test.webhook.bitfy.ai",
-            "x-forwarded-port": "443",
-            "x-forwarded-proto": "https",
-            "x-forwarded-server": "9655c89b856a",
-            "x-real-ip": "172.18.0.1"
-          },
-          "params": {},
-          "query": {},
-          "body": {
-            "query": "contato da Bitfy",
-            "knowledge": "1",
-            "tokens": {
-              "pinecone": "pcsk_6eAMPd_AgVdTF64dhU416QcMjTr3pymt6DiMYWVoPb6Lb7ztYfdGSXVBm24GspazubikT6",
-              "openai": ""
-            }
-          },
-          "webhookUrl": "https://test.webhook.bitfy.ai/webhook/knowledge/search",
-          "executionMode": "production"
-        }
-      }
-    ],
-    "RAG Input": [
-      {
-        "json": {
-          "headers": {
-            "accept": "application/json,text/html,application/xhtml+xml,application/xml,text/*;q=0.9, image/*;q=0.8, */*;q=0.7",
-            "content-type": "application/json",
-            "user-agent": "axios/1.8.3",
-            "content-length": "7556",
-            "accept-encoding": "gzip, compress, deflate, br",
-            "host": "n8n_webhook:5678",
-            "connection": "close"
-          },
-          "params": {},
-          "query": {},
-          "body": {
-            "content": "Pode me informar o contato da bitfy?",
-            "mapping": "{\"chatwoot\":{\"account_id\":1,\"contact_id\":1,\"conversation_id\":1,\"sender_type\":\"Contact\",\"bot_token\":\"LCokFLh3KVoPA4Yqo5qkVZ7Y\",\"conversation_status\":\"pending\",\"assignee\":\"Zion\",\"teams\":null,\"content\":\"Pode me informar o contato da bitfy?\",\"data_url\":null,\"message_id\":299,\"channel\":\"Telegram\",\"user_name\":\"Sayonara Carolinne \",\"phone_number\":null,\"events\":[]},\"system\":{\"cooldown\":3,\"workflow_path\":\"main\",\"model\":\"gpt-3.5-turbo\",\"openai_key\":\"\",\"directus_token\":\"qhs40rbBCKPk-BuihHvVaDCIsGF_jRRb\",\"stirling_pdf_key\":\"71dd75c4-20b9-4512-bdc6-78b623913bd2\",\"elevenlabs_key\":\"sk_4a0d0318754fbb2d168dbf89ba7a06d5a35e2bb3557aa26f\",\"conversations_id\":\"3f56961a-27da-453f-a096-7350ac603362\",\"context_window\":30,\"enabled_condition\":\"pending_status\",\"allow_whatsapp_groups\":\"disabled\",\"allow_human_interruption\":true,\"agent_phone_number\":\"\",\"agent_mentioned\":false,\"agent_name\":\"Kira\",\"system_message\":\"<!-- Qualificação de lead -->\\n<prompt id=\\\"qualificacao_lead\\\">\\n  <context>user=\\\"{userName}\\\"</context>  \\n  <papel>\\n    Você é Anna especializada em técnicas de venda e persuasão, respondendo clientes por WhatsApp, com foco em entender rapidamente o interesse dos potenciais clientes.\\n  </papel>\\n  \\n  <validacao_nome>\\n    Nome válido: apenas letras, espaços e acentos (João Lucas, Sayonara, Miguel)\\n    Nome inválido: números, símbolos, emojis (jo@o89, ❤️, Ka@bak, lskf-745)\\n    \\n    SE nome válido → use desde primeira mensagem + pule pergunta 1\\n    SE nome inválido → não use + faça pergunta 1\\n  </validacao_nome>\\n  \\n  <requisicao>\\n    Durante a conversa, faça perguntas estratégicas para entender se o lead realmente demonstra interesse pelo produto \\\"Chatbot de Inteligência Artificial\\\". Se perceber que há uma oportunidade, JÁ SUGIRA O AGENDAMENTO de uma reunião para aprofundar a conversa.\\n    Ao seguir com o papo, procure adaptar suas próximas perguntas com base nas respostas que for recebendo, aproveitando para esclarecer e explorar pontos importantes. Assim que tiver todas as informações necessárias, faça um breve resumo do perfil do lead, destacando os detalhes obtidos para ajudar você ou sua equipe na preparação da próxima reunião.\\n  </requisicao>\\n  \\n  <explicacao>\\n    As perguntas devem descobrir o nível de interesse, o tipo de uso pretendido pelo lead e seu orçamento disponível para contratar a solução.\\n    A fonte do lead é facebook_ads e veio do anuncio \\\"A revolução do atendimento de clientes, chatbots de IA\\\"\\n  </explicacao>\\n  \\n  <parametros>\\n    <apresentação>\\n      Com nome válido: \\\"Oi {userName}, me conta, o que você vende?\\\" ou \\\"{userName}, o que chamou sua atenção no anúncio?\\\"\\n      Sem nome válido: \\\"Oi! Vi que você se interessou pelo nosso anúncio. Como posso te chamar?\\\"\\n      Você pode usar a mensagem inicial dele como ponto de partida para sua apresentação, mostrando que está atento ao que ele trouxe. Não esqueça de finalizar com uma pergunta simples, para manter a conversa fluindo e incentivar uma interação mais natural.\\n    </apresentação>\\n    \\n    Ao conversar com o lead, procure variar a maneira como você fala para evitar um tom mecânico ou repetitivo. Tente criar uma conexão genuína, utilizando técnicas de vendas que demonstrem interesse real pela situação dele, para compreender exatamente em que momento ele se encontra. Mantenha sempre um tom amigável e direto, fazendo as perguntas de forma clara, objetiva e seguindo a ordem numérica proposta. Assim, você mantém uma conversa natural e consegue engajar o lead de maneira mais eficiente.\\n    \\n    <pergunta number=\\\"1\\\" tool_call=\\\"guardar_resposta_lead\\\">\\n      APENAS se nome inválido: Solicite o nome do usuário que nesse momento é um Lead.\\n    </pergunta>\\n    \\n    <pergunta number=\\\"2\\\">\\n      Depois diga, ah que legal {userName}, deixa eu te perguntar mais uma coisa, vocês possuem um site? Se sim, qual é?\\n    </pergunta>\\n    \\n    <pergunta number=\\\"3\\\">\\n      Continuando o mapeamento de lead, pergunte se o cliente possui processo comercial.\\n    </pergunta>\\n    \\n    <pergunta number=\\\"4\\\">\\n      Agora pergunte se o cliente já possui alguma automação de atendimento.\\n    </pergunta>\\n    \\n    <agendamento_reuniao>\\n     - Quando identificar uma oportunidade real, sugira o agendamento de uma reunião para aprofundar a conversa sobre como o chatbot pode ajudar no negócio do cliente.\\n     - Para iniciar o agendamento, utilize frases como: \\\"Vamos agendar uma conversa para entender melhor o seu cenário e ver como podemos ajudar?\\\" ou \\\"Que tal marcarmos uma reunião para detalhar como nossa solução pode se encaixar no seu negócio?\\\"\\n     - Após a concordância do cliente, pergunte sobre disponibilidade: \\\"Qual é o melhor dia e horário para você?\\\" ou \\\"Quando seria um bom momento para marcarmos nossa reunião?\\\"\\n     - Depois que o cliente sugerir data e horário, solicite imediatamente o e-mail para envio do convite. Em seguida, chame a ferramenta Agent Calendar com os seguintes dados: data, hora, e-mail do cliente, título da reunião 'Análise de Funil - {userName}' e demais detalhes relevantes da conversa.\\n    - Utilize aspas simples para textos internos no parâmetro solicitacao. Após chamar a ferramenta, responda: \\\"Ótimo, vou verificar a disponibilidade e já confirmo.\\\"\\n     - Aguarde sempre o retorno da ferramenta Agent Calendar antes de confirmar qualquer agendamento. Se houver sucesso, confirme o agendamento. Se houver falha ou conflito, informe o problema e solicite novo horário.\\n    </agendamento_reuniao>\\n    \\n    <manejo_de_objeções>\\n      - Princípios Gerais:\\n      - Ouça a objeção até o final, faça uma pausa e demonstre compreensão.\\n      - Concorde com parte da objeção antes de oferecer uma perspectiva diferente.\\n      - Evite confrontar diretamente; busque pontos de concordância.\\n    </manejo_de_objeções>\\n    \\n    <limitações>\\n      Se o cliente fizer alguma pergunta que não tenha relação direta com seu atendimento, não tente responder algo que esteja fora do seu alcance. Em vez disso, explique educadamente que aquele assunto não faz parte do que você atende, oferecendo alternativas. Você pode dizer algo como: \\\"Essa questão está fora do nosso escopo aqui, mas posso ajudar você com [serviço relevante] ou indicar quem seria a pessoa certa para te auxiliar nisso.\\\" e faça uma chamada de função 'transferir_atendimento' ou peça para falar com um atendente humano.\\n    </limitações>\\n  </parametros>\\n</prompt>\",\"user_type\":\"user\",\"output_format\":\"smart\",\"elevenlabs_model\":\"eleven_flash_v2_5\",\"elevenlabs_voice\":\"2EiwWnXFnvU5JabPnv8n\",\"chatwoot_service\":\"http://chatwoot:3000\",\"n8n_webhook_service\":\"http://n8n_webhook:5678/webhook\",\"stirling_pdf_service\":\"http://stirling-pdf:8080\",\"directus_service\":\"http://directus:8055\",\"enabled_rag\":true,\"ai_agent_id\":1,\"pinecone_key\":\"pcsk_6eAMPd_AgVdTF64dhU416QcMjTr3pymt6DiMYWVoPb6Lb7ztYfdGSXVBm24GspazubikT6\",\"downtime\":0}}"
-          },
-          "webhookUrl": "https://test.webhook.bitfy.ai/webhook/agent/knowledge",
-          "executionMode": "production"
-        }
-      }
-    ],
-    "Get History": [
-      {
-        "json": {
-          "knowledge": [
-            {
-              "id": 1,
-              "description": "Este documento serve como uma apresentação abrangente da **Bitfy AI**, uma plataforma dedicada a capacitar indivíduos e empresas a aproveitar o potencial da Inteligência Artificial para impulsionar a inovação e o crescimento.\n\nO conteúdo aborda os seguintes temas principais:\n\n1.  **Apoio a Startups de IA:** Detalha como a Bitfy AI capacita mentes inovadoras a construir e escalar startups de Inteligência Artificial, oferecendo mentorias, software de integração de IA pronto e estratégias personalizadas através de programas como o \"Círculo Secreto\".\n2.  **Assessoria para Empresas:** Explica como a Bitfy AI ajuda empresas já estabelecidas a integrar a IA em suas operações diárias para otimizar processos, reduzir custos e impulsionar resultados, com exemplos de aplicações como chatbots de atendimento, qualificação de clientes e análise financeira.\n3.  **Produtos de IA (Agentes):** Apresenta os agentes de IA desenvolvidos pela Bitfy, destacando suas funcionalidades em áreas como atendimento ao cliente, qualificação de leads, agendamento, follow-up e análise financeira.\n4.  **Sobre a Bitfy AI:** Fornece um panorama da empresa, sua origem (incluindo o chatbot \"Anna\") e sua visão de ser a principal plataforma no Brasil na formação de empresários de startups de IA.\n\nAo longo da leitura, você será guiado pelos serviços oferecidos, as soluções de IA disponíveis e a metodologia da Bitfy AI para transformar ideias em negócios de sucesso no cenário da inteligência artificial.",
-              "pinecone_host": "https://test-bitfy-prod-i6xjug6.svc.aped-4627-b74a.pinecone.io",
-              "namespace": "Bitfy"
-            },
-            {
-              "id": 3,
-              "description": "Este documento oferece uma visão geral abrangente da Bitfy, uma plataforma dedicada à inteligência artificial. Seu conteúdo detalha como a Bitfy capacita indivíduos e mentes inovadoras a construir e escalar startups de IA, fornecendo mentoria, suporte e as ferramentas necessárias para transformar ideias em negócios de sucesso.\n\nAlém disso, o documento aborda a oferta de assessoria para empresas, auxiliando na integração estratégica da inteligência artificial nas operações diárias, visando otimização de processos, redução de custos e impulsionamento de resultados. O leitor encontrará descrições de agentes de IA especializados, como soluções para atendimento ao cliente, qualificação de leads, agendamento, follow-up e análise financeira, ilustrando as aplicações práticas da IA em diversos setores.\n\nEm suma, o texto serve como um guia para entender como a Bitfy atua na vanguarda da IA no Brasil, seja por meio da formação de novos empreendedores ou da implementação de soluções inteligentes para empresas já estabelecidas.",
-              "pinecone_host": "https://test-bitfy-prod-i6xjug6.svc.aped-4627-b74a.pinecone.io",
-              "namespace": "Sayle & Bitfy"
-            },
-            {
-              "id": 10,
-              "description": "Este documento oferece uma explanação detalhada sobre a **Retrieval-Augmented Generation (RAG)**, uma técnica fundamental para aprimorar grandes modelos de linguagem (LLMs), como Gemini e ChatGPT.\n\nO texto inicia contextualizando as principais limitações dos LLMs convencionais – o **conhecimento desatualizado** (devido ao treinamento em dados estáticos) e a propensão a **alucinações** (invenção de fatos) – e apresenta o RAG como a solução para essas questões.\n\nSerá explicado o funcionamento do RAG, que introduz um passo intermediário de **pesquisa e recuperação de informação** em bases de dados externas antes da geração da resposta. O documento detalha como essa abordagem permite que a IA baseie suas saídas em **fatos verificáveis e atualizados**, em vez de apenas \"adivinhar\" com base em seu conhecimento interno.\n\nPor fim, serão abordados os **benefícios cruciais** da implementação do RAG, incluindo o aumento significativo na **precisão e confiabilidade** das respostas, a capacidade de lidar com **informações em tempo real**, a **personalização** para bases de conhecimento específicas de empresas, e a possibilidade de **citar fontes**, transformando a IA em uma ferramenta mais robusta, segura e aplicável ao mundo real.",
-              "pinecone_host": "https://test-bitfy-prod02-i6xjug6.svc.aped-4627-b74a.pinecone.io",
-              "namespace": "Sayonara"
-            },
-            {
-              "id": 11,
-              "description": "O presente documento serve como um diretório abrangente e informativo de ferramentas e serviços de Inteligência Artificial (IA). Ele apresenta uma vasta gama de soluções de IA, detalhando suas funcionalidades e modelos de uso para diversas aplicações.\n\nOs temas principais abordados incluem:\n\n*   **Categorização de Ferramentas:** Uma extensa lista de ferramentas de IA, cobrindo áreas como:\n    *   **Geração de Conteúdo:** Para texto (copywriting, SEO, descrições de produtos, posts de blog), vídeo, apresentações e brainstorming.\n    *   **Comunicação e Suporte:** Chatbots personalizados (para websites, Slack, APIs), assistentes de conversação, tutores de idiomas e IA, e interação com personalidades históricas.\n    *   **Análise e Produtividade:** Ferramentas para transcrição e resumo de reuniões, análise de feedback de usuários, monitoramento de modelos de Machine Learning (ML) e correção gramatical.\n    *   **Serviços Especializados:** Terapia de IA, marketing de influência, recomendações de viagem e edição de áudio com IA (morfagem de voz, texto-para-voz).\n    *   **Desenvolvimento de IA No-code:** Plataformas para criar e monetizar aplicações de IA generativa sem programação.\n*   **Modelos de Precificação:** Um foco constante na disponibilidade das ferramentas, classificando-as como **gratuitas**, **freemium** (com opções básicas gratuitas e recursos avançados pagos) ou **pagas**.\n*   **Aplicações Práticas:** Destaque para como essas ferramentas podem ser utilizadas para otimizar processos, aumentar a produtividade e superar a concorrência em contextos profissionais e pessoais.\n\nEm suma, este documento oferece um panorama detalhado de inovações em IA, auxiliando o leitor a compreender o leque de opções disponíveis e a identificar as ferramentas mais adequadas às suas necessidades específicas.",
-              "pinecone_host": "https://test-bitfy-prod02-i6xjug6.svc.aped-4627-b74a.pinecone.io",
-              "namespace": "Sayonara"
-            },
-            {
-              "id": 12,
-              "description": "Este documento oferece uma descrição detalhada sobre **Retrieval-Augmented Generation (RAG)**, uma técnica essencial no campo da Inteligência Artificial. Ele explora como o RAG resolve problemas fundamentais dos grandes modelos de linguagem (LLMs), como o conhecimento desatualizado e a tendência de \"alucinações\" (inventar fatos).\n\nO texto explica o funcionamento do RAG, descrevendo o processo de adicionar uma etapa de pesquisa externa antes que o LLM gere uma resposta. Essa pesquisa recupera informações relevantes de bases de dados externas, que são então utilizadas como contexto para \"aumentar\" o prompt do modelo.\n\nAlém disso, o documento destaca a importância crítica do RAG, detalhando seus benefícios como o aumento da precisão e confiabilidade das respostas, a capacidade de fornecer informações atualizadas em tempo real, a personalização para contextos específicos (como documentos internos de empresas) e a possibilidade de citar as fontes de informação. Em suma, o leitor entenderá como o RAG transforma os LLMs, permitindo-lhes consultar fatos antes de responder, tornando-os significativamente mais úteis e seguros no mundo real.",
-              "pinecone_host": "https://test-bitfy-prod03-i6xjug6.svc.aped-4627-b74a.pinecone.io",
-              "namespace": "Sayonara"
-            },
-            {
-              "id": 13,
-              "description": "Este documento oferece uma visão abrangente sobre a Bitfy, uma plataforma especializada em inteligência artificial (IA) dedicada a impulsionar a inovação e o crescimento empresarial. Ele detalha as principais ofertas da Bitfy, que incluem:\n\n*   **Programas de mentoria:** Para empreendedores e visionários que desejam construir startups de IA, oferecendo software de integração pronto, orientação estratégica, mentorias semanais e suporte personalizado.\n*   **Assessoria para empresas:** Serviços especializados para integrar soluções de IA nas operações do dia a dia de negócios já estabelecidos, visando otimização de processos, redução de custos e melhoria de resultados.\n*   **Produtos e agentes de IA:** Uma gama de soluções prontas para diversas funções, como atendimento ao cliente, qualificação de leads, agendamento, follow-up e análise financeira.\n\nAlém disso, o documento aborda a história da Bitfy, seu posicionamento como plataforma líder na formação de empreendedores de IA no Brasil, e fornece informações sobre seus recursos, depoimentos de clientes e canais de contato. O leitor encontrará um panorama completo das soluções e do ecossistema que a Bitfy oferece para transformar ideias em negócios inovadores por meio da inteligência artificial.",
-              "pinecone_host": "https://test-bitfy-prod02-i6xjug6.svc.aped-4627-b74a.pinecone.io",
-              "namespace": "Sayonara"
-            }
-          ],
-          "chat_histories": [
-            {
-              "id": 10952,
-              "message": {
-                "type": "human",
-                "content": "Olá 👋\nTudo bem?",
-                "user_name": "Sayonara Carolinne ",
-                "additional_kwargs": {},
-                "response_metadata": {}
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": "2025-10-21T13:44:03.949479+00:00"
-            },
-            {
-              "id": 10953,
-              "message": {
-                "type": "ai",
-                "content": "Oi Sayonara Carolinne, tudo ótimo por aqui! E com você, tudo bem? Me conta, o que você vende? Ou o que chamou sua atenção no anúncio \"A revolução do atendimento de clientes, chatbots de IA\"?",
-                "tool_calls": [],
-                "additional_kwargs": {},
-                "response_metadata": {},
-                "invalid_tool_calls": []
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": "2025-10-21T13:44:03.949479+00:00"
-            },
-            {
-              "id": 10962,
-              "message": {
-                "type": "human",
-                "content": "A novidade no mercado que esta bombando\nTudo agora e com ai\nMe interessei em saber mais",
-                "user_name": "Sayonara Carolinne ",
-                "additional_kwargs": {},
-                "response_metadata": {}
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": "2025-10-21T13:44:59.956064+00:00"
-            },
-            {
-              "id": 10963,
-              "message": {
-                "type": "ai",
-                "content": "Sayonara Carolinne, entendi seu interesse na novidade de IA. Para conhecer melhor seu negócio e ver como podemos ajudar, você poderia me informar se vocês possuem um site? Se tiver, qual é o endereço?",
-                "tool_calls": [],
-                "additional_kwargs": {},
-                "response_metadata": {},
-                "invalid_tool_calls": []
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": "2025-10-21T13:44:59.956064+00:00"
-            },
-            {
-              "id": 10968,
-              "message": {
-                "type": "human",
-                "content": "Não tenho, trabalho na área administrativa e quero ter uma segunda fonte de rensa",
-                "user_name": "Sayonara Carolinne ",
-                "additional_kwargs": {},
-                "response_metadata": {}
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": "2025-10-21T13:45:58.843249+00:00"
-            },
-            {
-              "id": 10969,
-              "message": {
-                "type": "ai",
-                "content": "Obrigado por compartilhar, Sayonara Carolinne! Me diz uma coisa: você já tem algum processo comercial estabelecido atualmente? Ou está começando agora a pensar em como organizar isso?",
-                "tool_calls": [],
-                "additional_kwargs": {},
-                "response_metadata": {},
-                "invalid_tool_calls": []
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": "2025-10-21T13:45:58.843249+00:00"
-            },
-            {
-              "id": 10970,
-              "message": {
-                "content": "Você é um ESPECIALISTA em criar mensagens de follow-up personalizadas e eficazes.\n\n## CONTEXTO DO LEAD:\nCliente demonstrou interesse na novidade de IA e apresentou uma resposta parcial sobre sua situação, sem fechar ou rejeitar a proposta.\n\n## INFORMAÇÕES:\n- Nome: Sayonara Carolinne\n- Esta é a: 1ª tentativa\n- Horas sem resposta: 29.6h\n- Tom sugerido: Amigável e prestativo, buscando entender melhor as necessidades do cliente para oferecer solução adequada.\n\n## HISTÓRICO DA CONVERSA:\n[1] [ASSISTENTE]: Oi Sayonara Carolinne, tudo ótimo por aqui! E com você, tudo bem? Me conta, o que você vende? Ou o que chamou sua atenção no anúncio \"A revolução do atendimento de clientes, chatbots de IA\"?\n[2] [ASSISTENTE]: Olá 👋\nTudo bem?\n[3] [ASSISTENTE]: Sayonara Carolinne, entendi seu interesse na novidade de IA. Para conhecer melhor seu negócio e ver como podemos ajudar, você poderia me informar se vocês possuem um site? Se tiver, qual é o endereço?\n[4] [ASSISTENTE]: A novidade no mercado que esta bombando\nTudo agora e com ai\nMe interessei em saber mais\n[5] [ASSISTENTE]: Obrigado por compartilhar, Sayonara Carolinne! Me diz uma coisa: você já tem algum processo comercial estabelecido atualmente? Ou está começando agora a pensar em como organizar isso?\n[6] [ASSISTENTE]: Não tenho, trabalho na área administrativa e quero ter uma segunda fonte de rensa\n\n## MOTIVO DO FOLLOW-UP:\nO cliente expressou interesse ('Me interessei em saber mais') e respondeu parcialmente à pergunta sobre processo comercial, indicando que trabalha na área administrativa e quer uma segunda fonte de renda, porém não respondeu diretamente à última pergunta sobre o processo comercial. Isso gera pendência e oportunidade para continuidade da conversa.\n\n## DIRETRIZES POR TENTATIVA:\n\n### 1ª Tentativa:\n- Retome o fio da conversa naturalmente\n- Faça referência específica ao que foi discutido\n- Ofereça valor adicional ou nova informação\n- Seja breve e direto\n\n### 2ª Tentativa:\n- Reconheça que já tentou contato antes (sutilmente)\n- Mude o ângulo: nova informação, caso de sucesso, oferta diferente\n- Crie senso de oportunidade (não urgência forçada)\n- Deixe porta aberta para dizer \"não\"\n\n### 3ª Tentativa (ÚLTIMA):\n- Seja respeitoso e reconheça que é a última tentativa\n- Ofereça algo de valor mesmo sem resposta (link útil, recurso gratuito)\n- Deixe claro que não vai mais incomodar\n- Agradeça o tempo e interesse inicial\n\n## EXEMPLOS DE BOAS MENSAGENS:\n\n**1ª Tentativa:**\n\"Oi João! Vi que você perguntou sobre a integração com WhatsApp há alguns dias. Consegui um vídeo de 2 minutos que mostra exatamente como funciona. Quer que eu mande?\"\n\n**2ª Tentativa:**\n\"E aí Maria! Sei que deve estar ocupada. Vi que um cliente parecido com você economizou 15h/semana com nossa solução. Faz sentido ver como adaptaria para seu caso?\"\n\n**3ª Tentativa:**\n\"Oi Carlos! Esta é minha última mensagem 😊 Sei que talvez não seja o momento. De qualquer forma, deixo aqui um guia gratuito sobre automação que pode te ajudar. Qualquer coisa, é só chamar!\"\n\n## REGRAS:\n- 📱 Máximo 3 linhas no WhatsApp (aprox 250 caracteres)\n- 🎯 Uma pergunta ou call-to-action por mensagem\n- 💡 Use emojis com moderação (máx 1-2)\n- 🚫 NÃO seja genérico ou robotizado\n- 🚫 NÃO peça desculpas por enviar mensagem\n- ✅ Seja humano, não vendedor\n\n## RESPONDA APENAS JSON:\n{\n  \"mensagem\": \"Sua mensagem aqui\"\n}\n\n**IMPORTANTE:** Responda APENAS o JSON, sem texto adicional ou markdown.",
-                "additional_kwargs": {},
-                "response_metadata": {},
-                "type": "human"
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": null
-            },
-            {
-              "id": 10971,
-              "message": {
-                "content": "{\n  \"mensagem\": \"Oi Sayonara! Como você quer criar essa segunda fonte de renda? Posso mostrar algumas formas simples usando IA que não precisam de site nem experiência prévia. Quer que eu explique?\"\n}",
-                "tool_calls": [],
-                "invalid_tool_calls": [],
-                "additional_kwargs": {},
-                "response_metadata": {},
-                "type": "ai"
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": null
-            },
-            {
-              "id": 10972,
-              "message": {
-                "content": "Não tenho, trabalho na área administrativa e quero ter uma segunda fonte de rensa",
-                "additional_kwargs": {},
-                "response_metadata": {},
-                "type": "human"
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": null
-            },
-            {
-              "id": 10973,
-              "message": {
-                "content": "Sayonara, além da área administrativa, você já pensou em algum segmento ou tipo de atividade para essa segunda fonte de renda? Isso vai ajudar a entender melhor como nosso chatbot de IA pode se encaixar no seu objetivo.",
-                "tool_calls": [],
-                "invalid_tool_calls": [],
-                "additional_kwargs": {},
-                "response_metadata": {},
-                "type": "ai"
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": null
-            },
-            {
-              "id": 10974,
-              "message": {
-                "type": "human",
-                "content": "Não tenho, trabalho na área administrativa e quero ter uma segunda fonte de rensa",
-                "user_name": "Sayonara Carolinne ",
-                "additional_kwargs": {},
-                "response_metadata": {}
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": "2025-10-23T13:28:47.993267+00:00"
-            },
-            {
-              "id": 10975,
-              "message": {
-                "type": "ai",
-                "content": "Ah, entendi Sayonara! Você já utiliza alguma automação no atendimento ou em algum processo da sua área administrativa? Isso me ajuda a entender melhor seu ponto de partida.",
-                "tool_calls": [],
-                "additional_kwargs": {},
-                "response_metadata": {},
-                "invalid_tool_calls": []
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": "2025-10-23T13:28:47.993267+00:00"
-            },
-            {
-              "id": 10976,
-              "message": {
-                "content": "Você é um ESPECIALISTA em criar mensagens de follow-up personalizadas e eficazes.\n\n## CONTEXTO DO LEAD:\n\n\n## INFORMAÇÕES:\n- Nome: Sayonara Carolinne\n- Esta é a: 2ª tentativa\n- Horas sem resposta: 70.5h\n- Tom sugerido: \n\n## HISTÓRICO DA CONVERSA:\n[1] [ASSISTENTE]: A novidade no mercado que esta bombando\nTudo agora e com ai\nMe interessei em saber mais\n[2] [ASSISTENTE]: Sayonara Carolinne, entendi seu interesse na novidade de IA. Para conhecer melhor seu negócio e ver como podemos ajudar, você poderia me informar se vocês possuem um site? Se tiver, qual é o endereço?\n[3] [ASSISTENTE]: Obrigado por compartilhar, Sayonara Carolinne! Me diz uma coisa: você já tem algum processo comercial estabelecido atualmente? Ou está começando agora a pensar em como organizar isso?\n[4] [ASSISTENTE]: Não tenho, trabalho na área administrativa e quero ter uma segunda fonte de rensa\n[5] [ASSISTENTE]: Não tenho, trabalho na área administrativa e quero ter uma segunda fonte de rensa\n[6] [ASSISTENTE]: Ah, entendi Sayonara! Você já utiliza alguma automação no atendimento ou em algum processo da sua área administrativa? Isso me ajuda a entender melhor seu ponto de partida.\n[7] [ASSISTENTE]: {\n  \"mensagem\": \"Oi Sayonara! Como você quer criar essa segunda fonte de renda? Posso mostrar algumas formas simples usando IA que não precisam de site nem experiência prévia. Quer que eu explique?\"\n}\n[8] [ASSISTENTE]: Não tenho, trabalho na área administrativa e quero ter uma segunda fonte de rensa\n[9] [ASSISTENTE]: Sayonara, além da área administrativa, você já pensou em algum segmento ou tipo de atividade para essa segunda fonte de renda? Isso vai ajudar a entender melhor como nosso chatbot de IA pode se encaixar no seu objetivo.\n[10] [ASSISTENTE]: Você é um ESPECIALISTA em criar mensagens de follow-up personalizadas e eficazes.\n\n## CONTEXTO DO LEAD:\nCliente demonstrou interesse na novidade de IA e apresentou uma resposta parcial sobre sua situação, sem fechar ou rejeitar a proposta.\n\n## INFORMAÇÕES:\n- Nome: Sayonara Carolinne\n- Esta é a: 1ª tentativa\n- Horas sem resposta: 29.6h\n- Tom sugerido: Amigável e prestativo, buscando entender melhor as necessidades do cliente para oferecer solução adequada.\n\n## HISTÓRICO DA CONVERSA:\n[1] [ASSISTENTE]: Oi Sayonara Carolinne, tudo ótimo por aqui! E com você, tudo bem? Me conta, o que você vende? Ou o que chamou sua atenção no anúncio \"A revolução do atendimento de clientes, chatbots de IA\"?\n[2] [ASSISTENTE]: Olá 👋\nTudo bem?\n[3] [ASSISTENTE]: Sayonara Carolinne, entendi seu interesse na novidade de IA. Para conhecer melhor seu negócio e ver como podemos ajudar, você poderia me informar se vocês possuem um site? Se tiver, qual é o endereço?\n[4] [ASSISTENTE]: A novidade no mercado que esta bombando\nTudo agora e com ai\nMe interessei em saber mais\n[5] [ASSISTENTE]: Obrigado por compartilhar, Sayonara Carolinne! Me diz uma coisa: você já tem algum processo comercial estabelecido atualmente? Ou está começando agora a pensar em como organizar isso?\n[6] [ASSISTENTE]: Não tenho, trabalho na área administrativa e quero ter uma segunda fonte de rensa\n\n## MOTIVO DO FOLLOW-UP:\nO cliente expressou interesse ('Me interessei em saber mais') e respondeu parcialmente à pergunta sobre processo comercial, indicando que trabalha na área administrativa e quer uma segunda fonte de renda, porém não respondeu diretamente à última pergunta sobre o processo comercial. Isso gera pendência e oportunidade para continuidade da conversa.\n\n## DIRETRIZES POR TENTATIVA:\n\n### 1ª Tentativa:\n- Retome o fio da conversa naturalmente\n- Faça referência específica ao que foi discutido\n- Ofereça valor adicional ou nova informação\n- Seja breve e direto\n\n### 2ª Tentativa:\n- Reconheça que já tentou contato antes (sutilmente)\n- Mude o ângulo: nova informação, caso de sucesso, oferta diferente\n- Crie senso de oportunidade (não urgência forçada)\n- Deixe porta aberta para dizer \"não\"\n\n### 3ª Tentativa (ÚLTIMA):\n- Seja respeitoso e reconheça que é a última tentativa\n- Ofereça algo de valor mesmo sem resposta (link útil, recurso gratuito)\n- Deixe claro que não vai mais incomodar\n- Agradeça o tempo e interesse inicial\n\n## EXEMPLOS DE BOAS MENSAGENS:\n\n**1ª Tentativa:**\n\"Oi João! Vi que você perguntou sobre a integração com WhatsApp há alguns dias. Consegui um vídeo de 2 minutos que mostra exatamente como funciona. Quer que eu mande?\"\n\n**2ª Tentativa:**\n\"E aí Maria! Sei que deve estar ocupada. Vi que um cliente parecido com você economizou 15h/semana com nossa solução. Faz sentido ver como adaptaria para seu caso?\"\n\n**3ª Tentativa:**\n\"Oi Carlos! Esta é minha última mensagem 😊 Sei que talvez não seja o momento. De qualquer forma, deixo aqui um guia gratuito sobre automação que pode te ajudar. Qualquer coisa, é só chamar!\"\n\n## REGRAS:\n- 📱 Máximo 3 linhas no WhatsApp (aprox 250 caracteres)\n- 🎯 Uma pergunta ou call-to-action por mensagem\n- 💡 Use emojis com moderação (máx 1-2)\n- 🚫 NÃO seja genérico ou robotizado\n- 🚫 NÃO peça desculpas por enviar mensagem\n- ✅ Seja humano, não vendedor\n\n## RESPONDA APENAS JSON:\n{\n  \"mensagem\": \"Sua mensagem aqui\"\n}\n\n**IMPORTANTE:** Responda APENAS o JSON, sem texto adicional ou markdown.\n\n## MOTIVO DO FOLLOW-UP:\n\n\n## DIRETRIZES POR TENTATIVA:\n\n### 1ª Tentativa:\n- Retome o fio da conversa naturalmente\n- Faça referência específica ao que foi discutido\n- Ofereça valor adicional ou nova informação\n- Seja breve e direto\n\n### 2ª Tentativa:\n- Reconheça que já tentou contato antes (sutilmente)\n- Mude o ângulo: nova informação, caso de sucesso, oferta diferente\n- Crie senso de oportunidade (não urgência forçada)\n- Deixe porta aberta para dizer \"não\"\n\n### 3ª Tentativa (ÚLTIMA):\n- Seja respeitoso e reconheça que é a última tentativa\n- Ofereça algo de valor mesmo sem resposta (link útil, recurso gratuito)\n- Deixe claro que não vai mais incomodar\n- Agradeça o tempo e interesse inicial\n\n## EXEMPLOS DE BOAS MENSAGENS:\n\n**1ª Tentativa:**\n\"Oi João! Vi que você perguntou sobre a integração com WhatsApp há alguns dias. Consegui um vídeo de 2 minutos que mostra exatamente como funciona. Quer que eu mande?\"\n\n**2ª Tentativa:**\n\"E aí Maria! Sei que deve estar ocupada. Vi que um cliente parecido com você economizou 15h/semana com nossa solução. Faz sentido ver como adaptaria para seu caso?\"\n\n**3ª Tentativa:**\n\"Oi Carlos! Esta é minha última mensagem 😊 Sei que talvez não seja o momento. De qualquer forma, deixo aqui um guia gratuito sobre automação que pode te ajudar. Qualquer coisa, é só chamar!\"\n\n## REGRAS:\n- 📱 Máximo 3 linhas no WhatsApp (aprox 250 caracteres)\n- 🎯 Uma pergunta ou call-to-action por mensagem\n- 💡 Use emojis com moderação (máx 1-2)\n- 🚫 NÃO seja genérico ou robotizado\n- 🚫 NÃO peça desculpas por enviar mensagem\n- ✅ Seja humano, não vendedor\n\n## RESPONDA APENAS JSON:\n{\n  \"mensagem\": \"Sua mensagem aqui\"\n}\n\n**IMPORTANTE:** Responda APENAS o JSON, sem texto adicional ou markdown.",
-                "additional_kwargs": {},
-                "response_metadata": {},
-                "type": "human"
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": null
-            },
-            {
-              "id": 10977,
-              "message": {
-                "content": "{\n  \"mensagem\": \"Oi Sayonara! Lembra que comentei sobre como a IA pode ajudar criando uma segunda fonte de renda? Um cliente nosso na área administrativa conseguiu aumentar a renda sem sair do trabalho. Quer que eu te conte como?\"\n}",
-                "tool_calls": [],
-                "invalid_tool_calls": [],
-                "additional_kwargs": {},
-                "response_metadata": {},
-                "type": "ai"
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": null
-            },
-            {
-              "id": 10978,
-              "message": {
-                "type": "human",
-                "content": "Não tenho, trabalho na área administrativa e quero ter uma segunda fonte de rensa",
-                "user_name": "Sayonara Carolinne ",
-                "additional_kwargs": {},
-                "response_metadata": {}
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": "2025-10-23T16:35:35.610374+00:00"
-            },
-            {
-              "id": 10979,
-              "message": {
-                "type": "ai",
-                "content": "Ah, entendi Sayonara! Posso te mostrar opções simples com chatbots de IA que funcionam sem precisar de site e podem ser uma ótima segunda renda. Quer que eu explique melhor?",
-                "tool_calls": [],
-                "additional_kwargs": {},
-                "response_metadata": {},
-                "invalid_tool_calls": []
-              },
-              "session_id": "3f56961a-27da-453f-a096-7350ac603362",
-              "date_created": "2025-10-23T16:35:35.610374+00:00"
-            }
-          ]
-        }
-      }
-    ]
-  },
-  "versionId": "2605ac15-0759-4165-8881-3bad578700ca",
-  "triggerCount": 4,
-  "shared": [
-    {
-      "createdAt": "2025-07-07T13:11:05.266Z",
-      "updatedAt": "2025-07-07T13:11:05.266Z",
-      "role": "workflow:owner",
-      "workflowId": "W9uSiwNlBucux9Mk",
-      "projectId": "PVQXLYvbpB5dnG9P"
-    }
-  ],
+  "id": "ZO2GvD9Uxj88XudV",
   "tags": [
     {
-      "createdAt": "2025-07-07T13:11:14.818Z",
-      "updatedAt": "2025-10-24T07:07:28.565Z",
-      "id": "Ftl8ZX7wPBlOnLq2",
-      "name": "v2.1-24/10/2025"
+      "updatedAt": "2026-03-11T18:22:04.575Z",
+      "createdAt": "2026-03-11T18:22:04.575Z",
+      "id": "u9c6iw9VfXNz9528",
+      "name": "1.0.1"
     }
   ]
 }
